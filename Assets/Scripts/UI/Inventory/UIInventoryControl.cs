@@ -34,7 +34,9 @@ public class UIInventoryControl : MonoBehaviour
 
     void Update()
     {
-        if (Keyboard.current.tabKey.isPressed)
+        bool canShow = GameManager.Instance.CurrentState == GameManager.GameState.Playing;
+
+        if (canShow && Keyboard.current.tabKey.isPressed)
         {
             if (!UIInventory.IsVisible())
                 UIInventory.ShowInventory();

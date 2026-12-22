@@ -18,7 +18,7 @@ public class PlayerControl : MonoBehaviour
     public Rigidbody2D Rb { get; private set; }
     public Animator Animator { get; private set; }
     public Vector2 MoveInput { get; private set; }
-    public Vector2 LastMoveInput { get; private set; }
+    public Vector2 LastMoveInput { get; private set; } = Vector2.down;
     public StateMachine StateMachine { get; private set; }
     public Health Health { get; private set; }
     public PlayerStats Stats { get; private set; }
