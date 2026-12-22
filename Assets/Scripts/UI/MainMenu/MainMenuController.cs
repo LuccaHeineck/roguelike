@@ -3,9 +3,16 @@ using UnityEngine.SceneManagement;
 
 public class MainMenuController : MonoBehaviour
 {
+    [SerializeField] private SettingsPanel settingsPanel;
+
     public void BotaoNovoJogo()
     {
         SceneManager.LoadScene("FactionSelect");
+    }
+
+    public void BotaoConfigurar()
+    {
+        settingsPanel.Abrir();
     }
 
     public void BotaoSair()
