@@ -12,7 +12,7 @@ public class MainMenuController : MonoBehaviour
 
     public void BotaoConfigurar()
     {
-        settingsPanel.Abrir();
+        settingsPanel.Alternar();
     }
 
     public void BotaoSair()
