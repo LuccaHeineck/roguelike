@@ -14,9 +14,9 @@ public class PauseMenuController : MonoBehaviour
     {
         if (Keyboard.current.escapeKey.wasPressedThisFrame)
         {
-            if (GameManager.Instance.CurrentState == GameManager.GameState.Paused)
+            if (pausePanel.activeSelf)
                 Resume();
-            else
+            else if (GameManager.Instance.CurrentState == GameManager.GameState.Playing)
                 Pause();
         }
     }

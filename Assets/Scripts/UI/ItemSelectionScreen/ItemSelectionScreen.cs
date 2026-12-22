@@ -50,6 +50,9 @@ public class ItemSelectionScreen : MonoBehaviour
 
     public void Open()
     {
+        if (GameManager.Instance.CurrentState != GameManager.GameState.Playing)
+            return;
+
         if (screenRoot == null)
         {
             Debug.LogWarning("[ItemSelectionScreen] screenRoot esta nulo.");

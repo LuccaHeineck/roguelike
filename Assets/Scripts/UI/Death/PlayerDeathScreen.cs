@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using TMPro;
 
 public class PlayerDeathScreen : MonoBehaviour
@@ -27,7 +26,7 @@ public class PlayerDeathScreen : MonoBehaviour
         deathPanel.SetActive(true);
 
         // Pausa o jogo
-        Time.timeScale = 0f;
+        GameManager.Instance.TriggerGameOver();
     }
 
     public void BotaoVoltarMenu()
@@ -35,9 +34,6 @@ public class PlayerDeathScreen : MonoBehaviour
         // Remove o blur
         GlobalUIBlurController.SetBlurActive(this, false);
 
-        // Restaura o tempo
-        Time.timeScale = 1f;
-
-        SceneManager.LoadScene("MainMenu");
+        GameManager.Instance.QuitToMainMenu();
     }
 }
