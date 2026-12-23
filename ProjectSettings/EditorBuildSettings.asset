@@ -18,8 +18,11 @@ EditorBuildSettings:
     path: Assets/Scenes/testeOne.unity
     guid: fb68cb87f0fb9f34f86402db6dcdb2f2
   - enabled: 1
-    path: Assets/Scenes/FactionSelect/CharacterSelect.unity
+    path: Assets/Scenes/FactionSelect/FactionSelect.unity
     guid: 2bfb95cb9fd8e0741a7bd1eb8fe19a51
+  - enabled: 1
+    path: Assets/Scenes/CharacterSelect/CharacterSelect.unity
+    guid: 32fa1405545080a428e6ed60717d25bf
   - enabled: 1
     path: Assets/Scenes/Transitions/LevelLoader.unity
     guid: 9f38a8c0ca6766e40b541f3824eac568

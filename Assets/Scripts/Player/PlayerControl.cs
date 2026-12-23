@@ -1,21 +1,27 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
 
 public class PlayerControl : MonoBehaviour
 {
-    [SerializeField] private float movSpeed = 5f;
+    private const float moveInputDeadZoneSqr = 0.0001f;
+
+    [Header("Movement")]
     [SerializeField] private float dashDistance = 15f;
     [SerializeField] private float dashDuration = 0.15f;
 
-    public float MovSpeed => movSpeed;
+    public float MovSpeed => Stats != null ? Stats.CurrentMoveSpeed : 0f;
+    public float MovSpeedMultiplier { get; private set; }
+
     public float DashDistance => dashDistance;
     public float DashDuration => dashDuration;
     public Rigidbody2D Rb { get; private set; }
     public Animator Animator { get; private set; }
     public Vector2 MoveInput { get; private set; }
-    public Vector2 LastMoveInput { get; private set; }
+    public Vector2 LastMoveInput { get; private set; } = Vector2.down;
     public StateMachine StateMachine { get; private set; }
     public Health Health { get; private set; }
+    public PlayerStats Stats { get; private set; }
     public bool AttackPressed { get; private set; }
     public bool DashPressed { get; private set; }
     public float LastDashAt { get; private set; }
@@ -25,6 +31,11 @@ public class PlayerControl : MonoBehaviour
     public PlayerRunState RunState { get; private set; }
     public PlayerAttackState AttackState { get; private set; }
     public PlayerDashState DashState { get; private set; }
+
+    public bool HasMoveInput => MoveInput.sqrMagnitude > moveInputDeadZoneSqr;
+    public Vector2 MoveDirection => HasMoveInput ? MoveInput.normalized : Vector2.zero;
+
+    private bool attackRequested;
 
     void Awake()
     {
@@ -40,27 +51,43 @@ public class PlayerControl : MonoBehaviour
     {
         Rb = GetComponent<Rigidbody2D>();
         Animator = GetComponent<Animator>();
+        Stats = GetComponent<PlayerStats>();
+
+        Rb.interpolation = RigidbodyInterpolation2D.Interpolate;
 
         StateMachine.ChangeState(IdleState);
     }
 
     void Update()
     {
+        ResolveAttackRequest();
+        UpdateAnimationSpeed();
         StateMachine.Update();
     }
 
     public void Move(InputAction.CallbackContext context)
     {
-        MoveInput = context.ReadValue<Vector2>();
+        Vector2 input = context.ReadValue<Vector2>();
+
+        MoveInput = input.sqrMagnitude > moveInputDeadZoneSqr ? input : Vector2.zero;
 
         if (MoveInput != Vector2.zero)
-            LastMoveInput = MoveInput;
+            LastMoveInput = MoveInput.normalized;
+    }
+
+    private void UpdateAnimationSpeed()
+    {
+        if (Stats != null && Stats.BaseMoveSpeed > 0.0f)
+        {
+            MovSpeedMultiplier = MovSpeed / Stats.BaseMoveSpeed;
+            Animator.SetFloat("moveSpeedMultiplier", MovSpeedMultiplier);
+        }
     }
 
     public void Attack(InputAction.CallbackContext context)
     {
         if (context.performed)
-            AttackPressed = true;
+            attackRequested = true;
     }
 
     public void Dash(InputAction.CallbackContext context)
@@ -97,4 +124,31 @@ public class PlayerControl : MonoBehaviour
     public void ConsumeAttack() => AttackPressed = false;
 
     public void ConsumeDash() => DashPressed = false;
+
+    private void ResolveAttackRequest()
+    {
+        if (!attackRequested)
+        {
+            return;
+        }
+
+        attackRequested = false;
+
+        if (IsPointerOverUI())
+        {
+            return;
+        }
+
+        AttackPressed = true;
+    }
+
+    private static bool IsPointerOverUI()
+    {
+        if (EventSystem.current == null)
+        {
+            return false;
+        }
+
+        return EventSystem.current.IsPointerOverGameObject();
+    }
 }

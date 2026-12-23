@@ -1,8 +1,14 @@
 using UnityEngine;
 
+public interface IDefenseProvider
+{
+    int GetDefense(int baseDefense);
+}
+
 public class DamageDealer : MonoBehaviour
 {
     private DamageSource damageSource;
+    private ItemEffectController sourceEffectController;
 
     private void Awake()
     {
@@ -11,8 +17,7 @@ public class DamageDealer : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        //Debug.Log("Hit something: " + other.name);
-        // Previne o personagem de se atacar
+        // Previne a entidade de se atacar
         if (other.transform.root == transform.root) return;
 
         if (!other.CompareTag("Hurtbox")) return;
@@ -21,8 +26,38 @@ public class DamageDealer : MonoBehaviour
 
         if (health != null)
         {
-            //Debug.Log("damage: " + damageSource.Damage);
-            health.TakeDamage(damageSource.Damage);
+            IDefenseProvider defenseProvider = health.GetComponent<IDefenseProvider>();
+            int defense = defenseProvider != null
+                ? Mathf.Max(0, defenseProvider.GetDefense(0))
+                : 0;
+            int finalDamage = Mathf.Max(1, damageSource.Damage - defense);
+
+            health.TakeDamage(finalDamage);
+
+            sourceEffectController = ResolveSourceEffectController();
+            if (sourceEffectController != null)
+            {
+                Vector2 hitPoint = other.ClosestPoint(transform.position);
+                HitEventData hitEvent = new HitEventData(health, other, finalDamage, hitPoint);
+                sourceEffectController.NotifyHitDealt(hitEvent);
+            }
         }
+    }
+
+    private ItemEffectController ResolveSourceEffectController()
+    {
+        ItemEffectController controller = transform.root.GetComponent<ItemEffectController>();
+        if (controller != null)
+        {
+            return controller;
+        }
+
+        controller = GetComponentInParent<ItemEffectController>();
+        if (controller != null)
+        {
+            return controller;
+        }
+
+        return GetComponentInChildren<ItemEffectController>();
     }
 }
