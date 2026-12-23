@@ -1,0 +1,28 @@
+root = true
+
+[*.cs]
+# Formatação (verificada pelo dotnet format)
+indent_style = space
+indent_size = 4
+trim_trailing_whitespace = true
+csharp_new_line_before_open_brace = all
+
+# Regras da Unity (Microsoft.Unity.Analyzers, mostradas no editor)
+# Mensagem da Unity vazia, como Update() sem código
+dotnet_diagnostic.UNT0001.severity = warning
+# Comparar tag com == em vez de CompareTag
+dotnet_diagnostic.UNT0002.severity = warning
+# Assinatura errada em mensagem da Unity
+dotnet_diagnostic.UNT0006.severity = warning
+# ?? em objeto da Unity
+dotnet_diagnostic.UNT0007.severity = warning
+# ?. em objeto da Unity
+dotnet_diagnostic.UNT0008.severity = warning
+# new em Component, em vez de AddComponent
+dotnet_diagnostic.UNT0010.severity = warning
+# new em ScriptableObject, em vez de CreateInstance
+dotnet_diagnostic.UNT0011.severity = warning
+
+# Código de terceiros: não verificar
+[Assets/{NavMeshComponents,TextMesh Pro,Plugins}/**.cs]
+generated_code = true

@@ -11,8 +11,8 @@ public class HabilidadeData : ScriptableObject
 
     public Sprite icone;
 
-    [Header ("Estado bloqueado")]
-    public bool isLocked = false; 
+    [Header("Estado bloqueado")]
+    public bool isLocked = false;
 
     [TextArea(2, 4)]
     public string descricaoLocked;
