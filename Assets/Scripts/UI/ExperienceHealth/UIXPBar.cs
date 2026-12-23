@@ -5,7 +5,8 @@ using TMPro;
 public class UIXPBar : MonoBehaviour
 {
     [Header("Referências")]
-    public Experience experience;
+    [SerializeField] private PlayerReference playerReference;
+    private Experience experience;
     public Image xpBarFill;
     public TextMeshProUGUI txtXP;
     public TextMeshProUGUI txtNivel;
@@ -28,13 +29,29 @@ public class UIXPBar : MonoBehaviour
 
     private void OnEnable()
     {
-        experience.OnLevelUp += AtualizarNivel;
-        txtNivel.text = $"{experience.Nivel}";
+        playerReference.OnPlayerChanged += HandlePlayerChanged;
+        HandlePlayerChanged(playerReference.Player);
     }
 
     private void OnDisable()
     {
-        experience.OnLevelUp -= AtualizarNivel;
+        playerReference.OnPlayerChanged -= HandlePlayerChanged;
+        HandlePlayerChanged(null);
+    }
+
+    private void HandlePlayerChanged(PlayerControl player)
+    {
+        // solta o player antigo
+        if (experience != null)
+            experience.OnLevelUp -= AtualizarNivel;
+
+        experience = player != null ? player.GetComponent<Experience>() : null;
+
+        if (experience == null) return;
+
+        // segue o player novo
+        experience.OnLevelUp += AtualizarNivel;
+        AtualizarNivel(experience.Nivel);
     }
 
     private void Update()
@@ -74,7 +91,6 @@ public class UIXPBar : MonoBehaviour
         if (!isInventoryBar)
             inventory = FindFirstObjectByType<UIInventory>(FindObjectsInactive.Include);
 
-        txtNivel.text = $"{experience.Nivel}";
         AtualizarBarra();
     }
 }

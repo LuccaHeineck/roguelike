@@ -11250,17 +11250,6 @@ Transform:
   - {fileID: 679936695}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &510956558 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7570947310982022949, guid: c4270ddaaafe81947a8467a9b5a6c446, type: 3}
-  m_PrefabInstance: {fileID: 1072588400109980940}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1001 &577216413
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -44076,43 +44065,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 008ae4d97464310408f6528f53989a68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Experience
---- !u!114 &1670240247 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4782780546768085113, guid: c4270ddaaafe81947a8467a9b5a6c446, type: 3}
-  m_PrefabInstance: {fileID: 1072588400109980940}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
---- !u!1 &1753401591 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6877633947779610934, guid: c4270ddaaafe81947a8467a9b5a6c446, type: 3}
-  m_PrefabInstance: {fileID: 1072588400109980940}
-  m_PrefabAsset: {fileID: 0}
 --- !u!224 &1753401592 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 8800365118736917975, guid: c4270ddaaafe81947a8467a9b5a6c446, type: 3}
   m_PrefabInstance: {fileID: 1072588400109980940}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1753401593
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1753401591}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b54fef2ba47e5d14aa5eb46b41343c5e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::XPBarUI
-  experience: {fileID: 1664756896}
-  xpBarFill: {fileID: 1670240247}
-  txtXP: {fileID: 510956558}
-  txtNivel: {fileID: 1997609969}
 --- !u!1 &1754516256
 GameObject:
   m_ObjectHideFlags: 0
@@ -50646,17 +50603,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac0b09e7857660247b1477e93731de29, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Cinemachine::Cinemachine.CinemachinePipeline
---- !u!114 &1997609969 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6026564522102680470, guid: c4270ddaaafe81947a8467a9b5a6c446, type: 3}
-  m_PrefabInstance: {fileID: 1072588400109980940}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &2025632716
 GameObject:
   m_ObjectHideFlags: 0
@@ -51349,10 +51295,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6877633947779610934, guid: c4270ddaaafe81947a8467a9b5a6c446, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1753401593}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c4270ddaaafe81947a8467a9b5a6c446, type: 3}
 --- !u!1001 &5754232793345368430
 PrefabInstance:

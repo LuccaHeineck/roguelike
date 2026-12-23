@@ -1639,7 +1639,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 995e5dcea4292bb49818c80226f7ebbe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIHPBar
-  health: {fileID: 0}
+  playerStats: {fileID: 0}
   hpBarFill: {fileID: 3203400410148989562}
   txtHP: {fileID: 2529064027747172209}
 --- !u!1 &4550488857630992195
@@ -4668,7 +4668,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b54fef2ba47e5d14aa5eb46b41343c5e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::XPBarUI
-  experience: {fileID: 0}
+  playerReference: {fileID: 11400000, guid: 89d6fd6f774b2704991de6383660894b, type: 2}
   xpBarFill: {fileID: 2771369944022931212}
   txtXP: {fileID: 6105258698691226947}
   txtNivel: {fileID: 7891595069782013167}
