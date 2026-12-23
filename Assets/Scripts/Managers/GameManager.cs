@@ -34,8 +34,15 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 1f;
     }
 
+    public void TriggerGameOver()
+    {
+        CurrentState = GameState.GameOver;
+        Time.timeScale = 0f;
+    }
+
     public void LoadScene(string sceneName)
     {
+        CurrentState = GameState.Playing;
         Time.timeScale = 1f;
         SceneManager.LoadScene(sceneName);
     }

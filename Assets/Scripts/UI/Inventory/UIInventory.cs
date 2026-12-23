@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using NUnit.Framework;
 using UnityEngine;
 
 
@@ -10,6 +9,8 @@ public class UIInventory : MonoBehaviour
     [SerializeField] private UIDescription UIDescription;
     [SerializeField] private UIStats UIStats;
     [HideInInspector] public UIInventoryControl UIInvControl;
+
+    private UIXPBar UIXPBar;
 
     public Sprite defaultSlotSprite;
 
@@ -78,6 +79,8 @@ public class UIInventory : MonoBehaviour
             ListUIItems[itemIndex].UpdateData(UIInvControl.pInventory.Stacks[itemIndex]);
             itemIndex++;
         }
+
+
     }
 
     //==============================================================================

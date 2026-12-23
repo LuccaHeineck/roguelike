@@ -403,6 +403,8 @@ GameObject:
   - component: {fileID: 2881263092270960316}
   - component: {fileID: 6901279677359738688}
   - component: {fileID: 7499290473648088060}
+  - component: {fileID: 2824431243306105113}
+  - component: {fileID: 4866638694686460379}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
