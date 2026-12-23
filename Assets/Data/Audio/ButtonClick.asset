@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ButtonClick
   m_EditorClassIdentifier: Assembly-CSharp::SoundData
   clips:
-  - {fileID: 8300000, guid: 6015677b86f1d2448bffc130c89d7380, type: 3}
+  - {fileID: 8300000, guid: fab8ebe62f192374dafc735d744148e0, type: 3}
   volume: 0.8
   pitchVariation: 0
   outputGroup: {fileID: 0}

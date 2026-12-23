@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ButtonHover
   m_EditorClassIdentifier: Assembly-CSharp::SoundData
   clips:
-  - {fileID: 8300000, guid: 6015677b86f1d2448bffc130c89d7380, type: 3}
-  volume: 0.8
-  pitchVariation: 0
+  - {fileID: 8300000, guid: eb59297144962784a861016cd3363c60, type: 3}
+  volume: 0.3
+  pitchVariation: 0.05
   outputGroup: {fileID: 0}
