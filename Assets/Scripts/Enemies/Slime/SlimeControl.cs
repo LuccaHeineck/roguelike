@@ -7,6 +7,7 @@ public class SlimeControl : MonoBehaviour
 {
     [SerializeField] private PlayerReference playerReference;
     public Transform Target => playerReference.Player != null ? playerReference.Player.transform : null;
+    public bool HasPatrolPoint => CurrentPointIndex < patrolPoints.Length && patrolPoints[CurrentPointIndex] != null;
     public float walkMoveSpeed = 3f;
     public float chaseMoveSpeed = 7f;
     public Vector2 MoveDirection { get; private set; }
