@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -42,9 +41,12 @@ public class GameManager : MonoBehaviour
 
     public void LoadScene(string sceneName)
     {
-        CurrentState = GameState.Playing;
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(sceneName);
+        // Só despausa com a tela já preta, para o jogo não voltar a rodar durante o fade
+        LevelLoader.Instance.LoadScene(sceneName, () =>
+        {
+            CurrentState = GameState.Playing;
+            Time.timeScale = 1f;
+        });
     }
 
     public void QuitToMainMenu()
