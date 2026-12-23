@@ -22,7 +22,7 @@ public class SlimeControl : MonoBehaviour
     [HideInInspector] public bool IsAttacking { get; set; }
     [HideInInspector] public int CurrentPointIndex { get; set; }
 
-    [Header ("Recompensa")]
+    [Header("Recompensa")]
     [SerializeField] private int xpRecompensa = 150;
 
     public SlimeIdleState IdleState { get; private set; }

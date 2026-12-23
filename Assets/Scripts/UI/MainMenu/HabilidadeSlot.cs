@@ -17,40 +17,40 @@ public class HabilidadeSlot : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     private RectTransform tooltipRt;
 
     void Awake()
-{
-    if (iconeImage == null)
     {
-        Transform iconeTransform = transform.Find("Icone");
-        if (iconeTransform != null)
-            iconeImage = iconeTransform.GetComponent<Image>();
+        if (iconeImage == null)
+        {
+            Transform iconeTransform = transform.Find("Icone");
+            if (iconeTransform != null)
+                iconeImage = iconeTransform.GetComponent<Image>();
+        }
+
+        if (tooltipObj != null)
+            tooltipRt = tooltipObj.GetComponent<RectTransform>();
     }
 
-    if (tooltipObj != null)
-        tooltipRt = tooltipObj.GetComponent<RectTransform>();
-}
-
-public void Preencher(HabilidadeData dados)
-{
-    dadosAtuais = dados;
-    gameObject.SetActive(true);
-
-    if (iconeImage == null) return;
-
-    if (dados.isLocked)
+    public void Preencher(HabilidadeData dados)
     {
-        // Ícone genérico cinza
-        iconeImage.color = new Color(0.4f, 0.4f, 0.4f, 1f);
-        iconeImage.sprite = null;
-    }
-    else
-    {
-        // Ícone normal branco
-        iconeImage.color = Color.white;
+        dadosAtuais = dados;
+        gameObject.SetActive(true);
 
-        if (dados.icone != null)
-            iconeImage.sprite = dados.icone;
+        if (iconeImage == null) return;
+
+        if (dados.isLocked)
+        {
+            // Ícone genérico cinza
+            iconeImage.color = new Color(0.4f, 0.4f, 0.4f, 1f);
+            iconeImage.sprite = null;
+        }
+        else
+        {
+            // Ícone normal branco
+            iconeImage.color = Color.white;
+
+            if (dados.icone != null)
+                iconeImage.sprite = dados.icone;
+        }
     }
-}
 
     public void Limpar()
     {

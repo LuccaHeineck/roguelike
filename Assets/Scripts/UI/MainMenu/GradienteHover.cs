@@ -37,7 +37,7 @@ public class GradienteHover : MonoBehaviour
 
             // Aplica a velocidade na curva do seno
             float alpha = Mathf.Pow(
-                Mathf.Sin(centro * Mathf.PI), 
+                Mathf.Sin(centro * Mathf.PI),
                 velocidade  // quanto maior, mais rápido cai nas bordas
             ) * intensidade;
 

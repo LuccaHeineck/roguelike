@@ -1,0 +1,24 @@
+#!/bin/sh
+export LC_ALL=C.UTF-8
+msg=$(head -n 1 "$1" | tr -d '\r')
+
+erro() {
+  echo "Commit recusado: $1" >&2
+  echo "Exemplo: feat(#93): implementa inimigos novos" >&2
+  echo "Exceção: comece com ! para pular a regra (!fix: mensagem)" >&2
+  exit 1
+}
+
+# Vale sempre, até com !
+if grep -qi '^co-authored-by:' "$1"; then erro "remova a linha Co-authored-by"; fi
+
+# Merges, reverts e exceções com ! passam direto
+case "$msg" in
+  "Merge "*|"Revert "*|"!"*) exit 0 ;;
+esac
+
+# Issue obrigatória, exceto em docs e chore
+echo "$msg" | grep -qE '^((feat|fix|refactor|art|test)\(#[0-9]+\)|(docs|chore)(\(#[0-9]+\))?): [^ ]' ||
+  erro "use tipo(#issue): mensagem (issue opcional em docs e chore)"
+
+[ "$(printf '%s' "$msg" | wc -m)" -le 100 ] || erro "a primeira linha passa de 100 caracteres"

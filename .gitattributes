@@ -1,0 +1,10 @@
+# Detecta arquivos de texto e guarda em LF no repositório
+* text=auto
+
+# O hook precisa de LF para rodar em qualquer sistema
+.githooks/* text eol=lf
+
+# Nunca converter
+*.png binary
+*.aseprite binary
+*.ttf binary

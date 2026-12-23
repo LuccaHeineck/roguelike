@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using TMPro;
 
@@ -67,11 +66,11 @@ public class FactionSelectorController : MonoBehaviour
     {
         // Salva índice da facção para a próxima cena ler
         PlayerPrefs.SetInt("FaccaoEscolhida", indiceAtual);
-        SceneManager.LoadScene("CharacterSelect");
+        LevelLoader.Instance.LoadScene("CharacterSelect");
     }
 
     public void BotaoVoltar()
     {
-        SceneManager.LoadScene("MainMenu");
+        LevelLoader.Instance.LoadScene("MainMenu");
     }
 }
