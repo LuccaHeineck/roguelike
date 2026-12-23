@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using TMPro;
 
@@ -87,11 +86,11 @@ public class CharacterSelectController : MonoBehaviour
         return;
     }
     PlayerPrefs.SetInt("PersonagemEscolhido", personagemSelecionado);
-    SceneManager.LoadScene("testeOne");
+    LevelLoader.Instance.LoadScene("testeOne");
 }
 
     public void BotaoVoltar()
     {
-        SceneManager.LoadScene("FactionSelect");
+        LevelLoader.Instance.LoadScene("FactionSelect");
     }
 }
