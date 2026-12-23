@@ -24,9 +24,6 @@ public class SlimeControl : MonoBehaviour
     [HideInInspector] public bool IsAttacking { get; set; }
     [HideInInspector] public int CurrentPointIndex { get; set; }
 
-    [Header("Recompensa")]
-    [SerializeField] private int xpRecompensa = 150;
-
     public SlimeIdleState IdleState { get; private set; }
     public SlimeWalkState WalkState { get; private set; }
     public SlimeChaseState ChaseState { get; private set; }
@@ -151,13 +148,6 @@ public class SlimeControl : MonoBehaviour
 
     public void Die()
     {
-        if (Target != null)
-        {
-            Experience playerExperience = Target.GetComponent<Experience>();
-            if (playerExperience != null)
-                playerExperience.AddXP(xpRecompensa);
-        }
-
         StateMachine.ChangeState(DeadState);
     }
 
