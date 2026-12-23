@@ -5,7 +5,8 @@ using UnityEngine.Scripting.APIUpdating;
 
 public class SlimeControl : MonoBehaviour
 {
-    public Transform player;
+    [SerializeField] private PlayerReference playerReference;
+    public Transform Target => playerReference.Player != null ? playerReference.Player.transform : null;
     public float walkMoveSpeed = 3f;
     public float chaseMoveSpeed = 7f;
     public Vector2 MoveDirection { get; private set; }
@@ -94,13 +95,10 @@ public class SlimeControl : MonoBehaviour
 
     public bool CloseToPlayer()
     {
-        float distance = Vector2.Distance(player.transform.position, this.transform.position);
+        if (Target == null) return false;
 
-        if (distance <= 0.5 * attackHitbox.radius)
-        {
-            return true;
-        }
-        return false;
+        float distance = Vector2.Distance(Target.position, transform.position);
+        return distance <= 0.5f * attackHitbox.radius;
     }
 
     public bool CanSeePlayer()
@@ -115,7 +113,9 @@ public class SlimeControl : MonoBehaviour
 
     public bool DoesPathExist(NavMeshPath path)
     {
-        if (Agent.CalculatePath(player.position, path))
+        if (Target == null) return false;
+
+        if (Agent.CalculatePath(Target.position, path))
             if (path.status == NavMeshPathStatus.PathComplete)
                 return true;
         return false;
@@ -150,9 +150,13 @@ public class SlimeControl : MonoBehaviour
 
     public void Die()
     {
-        Experience playerExperience = player.GetComponent<Experience>();
-        if (playerExperience != null)
-            playerExperience.AddXP(xpRecompensa);
+        if (Target != null)
+        {
+            Experience playerExperience = Target.GetComponent<Experience>();
+            if (playerExperience != null)
+                playerExperience.AddXP(xpRecompensa);
+        }
+
         StateMachine.ChangeState(DeadState);
     }
 

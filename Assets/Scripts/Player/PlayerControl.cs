@@ -6,6 +6,8 @@ public class PlayerControl : MonoBehaviour
 {
     private const float moveInputDeadZoneSqr = 0.0001f;
 
+    [SerializeField] private PlayerReference playerReference;
+
     [Header("Movement")]
     [SerializeField] private float dashDistance = 15f;
     [SerializeField] private float dashDuration = 0.15f;
@@ -45,6 +47,16 @@ public class PlayerControl : MonoBehaviour
         RunState = new PlayerRunState(this);
         AttackState = new PlayerAttackState(this);
         DashState = new PlayerDashState(this);
+    }
+
+    void OnEnable()
+    {
+        playerReference.Register(this);
+    }
+
+    void OnDisable()
+    {
+        playerReference.Unregister(this);
     }
 
     void Start()

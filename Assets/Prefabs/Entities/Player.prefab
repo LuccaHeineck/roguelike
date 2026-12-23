@@ -762,10 +762,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87e91426bf9d6c846a76b8add64919d4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerControl
-  baseMoveSpeed: 10
-  baseMaxHealth: 10
-  baseDamage: 1
-  baseDefense: 0
+  playerReference: {fileID: 11400000, guid: 89d6fd6f774b2704991de6383660894b, type: 2}
   dashDistance: 5
   dashDuration: 0.15
 --- !u!114 &1219147516959553264
@@ -809,7 +806,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23549f5b98c51904aab5ed3705b5066b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 25
+  debugCurrentHealth: 0
+  debugMaxHealth: 0
 --- !u!114 &2881263092270960316
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -822,10 +820,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0366d6a3498b5924cbb0ce6636153765, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
+  baseMoveSpeed: 10
+  baseMaxHealth: 10
+  baseDamage: 1
+  baseDefense: 0
+  baseAttackSpeed: 1
+  debugCurrentHealth: 0
   debugMoveSpeed: 0
   debugMaxHealth: 0
   debugDefense: 0
   debugDamage: 0
+  debugAttackSpeed: 0
 --- !u!114 &6901279677359738688
 MonoBehaviour:
   m_ObjectHideFlags: 0
