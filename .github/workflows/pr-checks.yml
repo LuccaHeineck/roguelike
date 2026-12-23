@@ -1,0 +1,45 @@
+name: Checagens do PR
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  mensagens-de-commit:
+    name: Mensagens de commit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Valida cada commit com o hook do projeto
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          commits=$(git rev-list --reverse --no-merges "$BASE..$HEAD")
+          falhou=0
+          for commit in $commits; do
+            git log -1 --format=%B "$commit" > "$RUNNER_TEMP/mensagem"
+            git log -1 --format='%h %s' "$commit"
+            sh .githooks/commit-msg "$RUNNER_TEMP/mensagem" || falhou=1
+          done
+          exit $falhou
+
+  formatacao:
+    name: Formatação do C#
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 9.0.x
+
+      # Para corrigir: rode o mesmo comando sem --verify-no-changes
+      - name: Verifica a formatação dos scripts
+        run: dotnet format whitespace Assets/Scripts --folder --verify-no-changes

@@ -42,21 +42,21 @@ public class CharacterSelectController : MonoBehaviour
     }
 
     void AtualizarUI()
-{
-    if (faccaoAtual == null) return;
-
-    txtNomeFaccao.text = faccaoAtual.nomeFaccao;
-
-    for (int i = 0; i < cards.Length; i++)
     {
-        if (i < faccaoAtual.personagens.Length && faccaoAtual.personagens[i] != null)
+        if (faccaoAtual == null) return;
+
+        txtNomeFaccao.text = faccaoAtual.nomeFaccao;
+
+        for (int i = 0; i < cards.Length; i++)
+        {
+            if (i < faccaoAtual.personagens.Length && faccaoAtual.personagens[i] != null)
             {
                 cards[i].Preencher(faccaoAtual.personagens[i], SelecionarPersonagem, i);
             }
             else
                 cards[i].Limpar();
+        }
     }
-}
 
     // Chamado pelo PersonagemCard ao ser clicado
     public void SelecionarPersonagem(int indice)
@@ -80,14 +80,14 @@ public class CharacterSelectController : MonoBehaviour
     }
 
     public void BotaoConfirmar()
-{
-    if (personagemSelecionado == -1)
     {
-        return;
+        if (personagemSelecionado == -1)
+        {
+            return;
+        }
+        PlayerPrefs.SetInt("PersonagemEscolhido", personagemSelecionado);
+        LevelLoader.Instance.LoadScene("testeOne");
     }
-    PlayerPrefs.SetInt("PersonagemEscolhido", personagemSelecionado);
-    LevelLoader.Instance.LoadScene("testeOne");
-}
 
     public void BotaoVoltar()
     {
