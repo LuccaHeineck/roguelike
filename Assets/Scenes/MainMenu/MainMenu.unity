@@ -970,8 +970,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 583065234}
-        m_TargetAssemblyTypeName: OpcaoResolucao, Assembly-CSharp
-        m_MethodName: Proximo
+        m_TargetAssemblyTypeName: ResolutionOption, Assembly-CSharp
+        m_MethodName: Next
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1085,8 +1085,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 601281169}
-        m_TargetAssemblyTypeName: OpcaoModoTela, Assembly-CSharp
-        m_MethodName: Anterior
+        m_TargetAssemblyTypeName: ScreenModeOption, Assembly-CSharp
+        m_MethodName: Previous
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1824,7 +1824,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1819927221}
         m_TargetAssemblyTypeName: SettingsPanel, Assembly-CSharp
-        m_MethodName: Fechar
+        m_MethodName: Close
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2272,8 +2272,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5dce4b5083085db40b0f0825245c34ab, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OpcaoResolucao
-  txtValor: {fileID: 1631033434}
+  m_EditorClassIdentifier: Assembly-CSharp::ResolutionOption
+  valueText: {fileID: 1631033434}
 --- !u!1 &601281167
 GameObject:
   m_ObjectHideFlags: 0
@@ -2325,8 +2325,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dd8ceeecc6741ac4593dc5f6dde78de2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OpcaoModoTela
-  txtValor: {fileID: 1361086961}
+  m_EditorClassIdentifier: Assembly-CSharp::ScreenModeOption
+  valueText: {fileID: 1361086961}
 --- !u!1 &627197884
 GameObject:
   m_ObjectHideFlags: 0
@@ -5503,8 +5503,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 583065234}
-        m_TargetAssemblyTypeName: OpcaoResolucao, Assembly-CSharp
-        m_MethodName: Anterior
+        m_TargetAssemblyTypeName: ResolutionOption, Assembly-CSharp
+        m_MethodName: Previous
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5959,8 +5959,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 601281169}
-        m_TargetAssemblyTypeName: OpcaoModoTela, Assembly-CSharp
-        m_MethodName: Proximo
+        m_TargetAssemblyTypeName: ScreenModeOption, Assembly-CSharp
+        m_MethodName: Next
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -7436,7 +7436,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 2083219238}
         m_TargetAssemblyTypeName: MainMenuController, Assembly-CSharp
-        m_MethodName: BotaoConfigurar
+        m_MethodName: ToggleSettings
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

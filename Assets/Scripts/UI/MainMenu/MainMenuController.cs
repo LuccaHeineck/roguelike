@@ -10,9 +10,9 @@ public class MainMenuController : MonoBehaviour
         SceneManager.LoadScene("FactionSelect");
     }
 
-    public void BotaoConfigurar()
+    public void ToggleSettings()
     {
-        settingsPanel.Alternar();
+        settingsPanel.Toggle();
     }
 
     public void BotaoSair()

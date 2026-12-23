@@ -6,24 +6,24 @@ public class SettingsPanel : MonoBehaviour
     private void Update()
     {
         if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
-            Fechar();
+            Close();
     }
 
-    public void Abrir()
+    public void Open()
     {
         gameObject.SetActive(true);
     }
 
-    public void Fechar()
+    public void Close()
     {
         gameObject.SetActive(false);
     }
 
-    public void Alternar()
+    public void Toggle()
     {
         if (gameObject.activeSelf)
-            Fechar();
+            Close();
         else
-            Abrir();
+            Open();
     }
 }
