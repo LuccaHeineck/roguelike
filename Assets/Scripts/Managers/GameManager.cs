@@ -7,11 +7,21 @@ public class GameManager : MonoBehaviour
     public GameState CurrentState { get; private set; }
     public bool CanPause { get; private set; } = true;
 
+    // Precisamos disso, porque o GameManager é necessário em todas cenas, então ele precisa ser criado
+    // antes de qualquer cena ser carregada. Se não fizermos isso, o GameManager só será criado quando a primeira cena que o contém for carregada.
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void Bootstrap()
+    {
+        if (Instance != null) return;
+
+        new GameObject("GameManager").AddComponent<GameManager>();
+    }
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
         {
-            Destroy(gameObject);
+            Destroy(this);
             return;
         }
 
