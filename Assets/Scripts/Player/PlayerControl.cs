@@ -41,6 +41,11 @@ public class PlayerControl : MonoBehaviour
 
     void Awake()
     {
+        Rb = GetComponent<Rigidbody2D>();
+        Animator = GetComponent<Animator>();
+        Stats = GetComponent<PlayerStats>();
+        Health = GetComponent<Health>();
+
         StateMachine = new StateMachine();
 
         IdleState = new PlayerIdleState(this);
@@ -61,12 +66,7 @@ public class PlayerControl : MonoBehaviour
 
     void Start()
     {
-        Rb = GetComponent<Rigidbody2D>();
-        Animator = GetComponent<Animator>();
-        Stats = GetComponent<PlayerStats>();
-
         Rb.interpolation = RigidbodyInterpolation2D.Interpolate;
-
         StateMachine.ChangeState(IdleState);
     }
 
