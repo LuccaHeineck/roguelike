@@ -575,8 +575,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -1}
-  m_Size: {x: 1.12, y: 0.3}
+  m_Offset: {x: -0.0062609892, y: -0.97761935}
+  m_Size: {x: 1.3499507, y: 0.5735962}
   m_Direction: 1
 --- !u!114 &1975646896462483760
 MonoBehaviour:
@@ -860,6 +860,39 @@ MonoBehaviour:
   pHealth: {fileID: 0}
   pStats: {fileID: 0}
   MaxSlots: 0
+--- !u!114 &2824431243306105113
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7220173918255507538}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 008ae4d97464310408f6528f53989a68, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Experience
+  xpBaseParaPrimeiroNivel: 100
+  multiplicador: 1.4
+  debugNivel: 0
+  debugXpAtual: 0
+  debugXpNecessario: 0
+--- !u!114 &4866638694686460379
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7220173918255507538}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb04a1f8e8c8a2b4a948025dd7d1ffd6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerLevelUp
+  bonusMaxHealth: 5
+  bonusDamage: 1
+  bonusDefense: 0.5
+  bonusMoveSpeed: 0.1
 --- !u!1 &7721481249557805268
 GameObject:
   m_ObjectHideFlags: 0
