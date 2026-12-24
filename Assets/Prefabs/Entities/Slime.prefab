@@ -381,6 +381,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Health
   debugCurrentHealth: 0
   debugMaxHealth: 0
+  baseMaxHealth: 10
 --- !u!114 &24079950380958629
 MonoBehaviour:
   m_ObjectHideFlags: 0

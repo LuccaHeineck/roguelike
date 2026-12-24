@@ -807,6 +807,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Health
   debugCurrentHealth: 0
   debugMaxHealth: 0
+  baseMaxHealth: 10
 --- !u!114 &2881263092270960316
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -821,8 +822,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
   baseMoveSpeed: 10
   baseMaxHealth: 10
-  baseDamage: 1
-  baseDefense: 0
+  baseDamage: 2
+  baseDefense: 1
   baseAttackSpeed: 1
   debugCurrentHealth: 0
   debugMoveSpeed: 0
