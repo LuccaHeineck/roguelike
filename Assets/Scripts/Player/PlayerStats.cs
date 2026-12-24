@@ -129,7 +129,7 @@ public class PlayerStats : MonoBehaviour, IMaxHealthProvider, ICurrentHealthStat
                 newValue = CurrentDefense;
                 break;
             case StatType.Damage:
-                CurrentDamage = GetDamage(baseDamage);
+                CurrentDamage = GetDamage();
                 newValue = CurrentDamage;
                 break;
             case StatType.AttackSpeed:
@@ -178,7 +178,7 @@ public class PlayerStats : MonoBehaviour, IMaxHealthProvider, ICurrentHealthStat
         return Mathf.Max(1, Mathf.RoundToInt(GetStat(StatType.MaxHealth, baseMaxHealth)));
     }
 
-    public int GetDamage(int baseDamage)
+    public int GetDamage()
     {
         return Mathf.Max(1, Mathf.RoundToInt(GetStat(StatType.Damage, baseDamage)));
     }
@@ -211,7 +211,7 @@ public class PlayerStats : MonoBehaviour, IMaxHealthProvider, ICurrentHealthStat
         CurrentMoveSpeed = GetStat(StatType.MoveSpeed, baseMoveSpeed);
         CurrentMaxHealth = GetMaxHealth();
         CurrentDefense = GetDefense(baseDefense);
-        CurrentDamage = GetDamage(baseDamage);
+        CurrentDamage = GetDamage();
         CurrentAttackSpeed = GetAttackSpeed(baseAttackSpeed);
 
         if (healthComponent != null)
