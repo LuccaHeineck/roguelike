@@ -10964,14 +10964,6 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1877721898610270353, guid: 25f98930fa0750c4699cb1942da43133, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 674927329}
-    - target: {fileID: 1877721898610270353, guid: 25f98930fa0750c4699cb1942da43133, type: 3}
-      propertyPath: xpRecompensa
-      value: 150
-      objectReference: {fileID: 0}
-    - target: {fileID: 1877721898610270353, guid: 25f98930fa0750c4699cb1942da43133, type: 3}
       propertyPath: patrolPoints.Array.size
       value: 3
       objectReference: {fileID: 0}
@@ -10987,17 +10979,9 @@ PrefabInstance:
       propertyPath: 'patrolPoints.Array.data[2]'
       value: 
       objectReference: {fileID: 21971975}
-    - target: {fileID: 1877721898610270353, guid: 25f98930fa0750c4699cb1942da43133, type: 3}
-      propertyPath: 'patrolPoints.Array.data[3]'
-      value: 
-      objectReference: {fileID: 1162839462}
     - target: {fileID: 2155014274791773937, guid: 25f98930fa0750c4699cb1942da43133, type: 3}
       propertyPath: m_StoppingDistance
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6121378230187879743, guid: 25f98930fa0750c4699cb1942da43133, type: 3}
-      propertyPath: maxHealth
-      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 7220173918255507538, guid: 25f98930fa0750c4699cb1942da43133, type: 3}
       propertyPath: m_Name
@@ -11103,14 +11087,6 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1877721898610270353, guid: 25f98930fa0750c4699cb1942da43133, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 674927329}
-    - target: {fileID: 1877721898610270353, guid: 25f98930fa0750c4699cb1942da43133, type: 3}
-      propertyPath: xpRecompensa
-      value: 150
-      objectReference: {fileID: 0}
-    - target: {fileID: 1877721898610270353, guid: 25f98930fa0750c4699cb1942da43133, type: 3}
       propertyPath: 'patrolPoints.Array.data[0]'
       value: 
       objectReference: {fileID: 1538838649}
@@ -11125,10 +11101,6 @@ PrefabInstance:
     - target: {fileID: 2155014274791773937, guid: 25f98930fa0750c4699cb1942da43133, type: 3}
       propertyPath: m_StoppingDistance
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6121378230187879743, guid: 25f98930fa0750c4699cb1942da43133, type: 3}
-      propertyPath: maxHealth
-      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 7220173918255507538, guid: 25f98930fa0750c4699cb1942da43133, type: 3}
       propertyPath: m_Name
@@ -11179,11 +11151,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 25f98930fa0750c4699cb1942da43133, type: 3}
---- !u!4 &674927329 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 8130280897739518581, guid: d17e90559a18f4148a21647faf905c37, type: 3}
-  m_PrefabInstance: {fileID: 7270877572294805047}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &679936694
 GameObject:
   m_ObjectHideFlags: 0
@@ -32006,14 +31973,6 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1877721898610270353, guid: 25f98930fa0750c4699cb1942da43133, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 674927329}
-    - target: {fileID: 1877721898610270353, guid: 25f98930fa0750c4699cb1942da43133, type: 3}
-      propertyPath: xpRecompensa
-      value: 150
-      objectReference: {fileID: 0}
-    - target: {fileID: 1877721898610270353, guid: 25f98930fa0750c4699cb1942da43133, type: 3}
       propertyPath: patrolPoints.Array.size
       value: 3
       objectReference: {fileID: 0}
@@ -32029,21 +31988,9 @@ PrefabInstance:
       propertyPath: 'patrolPoints.Array.data[2]'
       value: 
       objectReference: {fileID: 1464911276}
-    - target: {fileID: 1877721898610270353, guid: 25f98930fa0750c4699cb1942da43133, type: 3}
-      propertyPath: 'patrolPoints.Array.data[3]'
-      value: 
-      objectReference: {fileID: 403967215}
-    - target: {fileID: 1877721898610270353, guid: 25f98930fa0750c4699cb1942da43133, type: 3}
-      propertyPath: 'patrolPoints.Array.data[4]'
-      value: 
-      objectReference: {fileID: 403967215}
     - target: {fileID: 2155014274791773937, guid: 25f98930fa0750c4699cb1942da43133, type: 3}
       propertyPath: m_StoppingDistance
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6121378230187879743, guid: 25f98930fa0750c4699cb1942da43133, type: 3}
-      propertyPath: maxHealth
-      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 7220173918255507538, guid: 25f98930fa0750c4699cb1942da43133, type: 3}
       propertyPath: m_Name
@@ -42898,17 +42845,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2025632717}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1651946475 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6775381810230234079, guid: ba5e733cdcc40fc43b40a430f26a4bab, type: 3}
-  m_PrefabInstance: {fileID: 5716737156263550271}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2a07255eaeed0f649904cb96c284c89d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UIInventory
 --- !u!1 &1660951548
 GameObject:
   m_ObjectHideFlags: 0
@@ -50495,10 +50431,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    - target: {fileID: 7499290473648088060, guid: d17e90559a18f4148a21647faf905c37, type: 3}
-      propertyPath: UIInventory
-      value: 
-      objectReference: {fileID: 1651946475}
     - target: {fileID: 8130280897739518581, guid: d17e90559a18f4148a21647faf905c37, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3.61
