@@ -5,19 +5,22 @@ public class UIInventoryControl : MonoBehaviour
 {
     [SerializeField] private UIInventory UIInventory;
 
-    void Update()
+    private void OnEnable() => GameManager.Instance.OnStateChanged += HandleStateChanged;
+    private void OnDisable() => GameManager.Instance.OnStateChanged -= HandleStateChanged;
+
+    private void Update()
     {
-        bool canShow = GameManager.Instance.CurrentState == GameManager.GameState.Playing;
+        if (Keyboard.current.tabKey.isPressed)
+            GameManager.Instance.OpenInventory();
+        else
+            GameManager.Instance.CloseInventory();
+    }
 
-        if (canShow && Keyboard.current.tabKey.isPressed)
-        {
-            if (!UIInventory.IsVisible())
-                UIInventory.ShowInventory();
-            return;
-        }
-
-        if (UIInventory.IsVisible())
+    private void HandleStateChanged(GameManager.GameState newState)
+    {
+        if (newState == GameManager.GameState.Inventory)
+            UIInventory.ShowInventory();
+        else if (UIInventory.IsVisible())
             UIInventory.HideInventory();
-
     }
 }

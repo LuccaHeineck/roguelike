@@ -4,7 +4,7 @@ using System;
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
-    public enum GameState { Playing, Paused, GameOver }
+    public enum GameState { Playing, Paused, GameOver, Inventory }
     public GameState CurrentState { get; private set; }
     public bool CanPause { get; private set; } = true;
 
@@ -36,7 +36,8 @@ public class GameManager : MonoBehaviour
     private void ChangeState(GameState newState)
     {
         CurrentState = newState;
-        Time.timeScale = newState == GameState.Playing ? 1f : 0f;
+        bool isRunning = newState == GameState.Playing || newState == GameState.Inventory;
+        Time.timeScale = isRunning ? 1f : 0f;
         OnStateChanged?.Invoke(newState);
     }
 
@@ -48,6 +49,18 @@ public class GameManager : MonoBehaviour
     }
 
     public void ResumeGame() => ChangeState(GameState.Playing);
+
+    public void OpenInventory()
+    {
+        if (CurrentState == GameState.Playing)
+            ChangeState(GameState.Inventory);
+    }
+
+    public void CloseInventory()
+    {
+        if (CurrentState == GameState.Inventory)
+            ChangeState(GameState.Playing);
+    }
 
     public void TriggerGameOver() => ChangeState(GameState.GameOver);
 
