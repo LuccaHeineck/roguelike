@@ -4,7 +4,7 @@ public class MainMenuController : MonoBehaviour
 {
     [SerializeField] private SettingsPanel settingsPanel;
 
-    public void BotaoNovoJogo()
+    public void OnNewGameClicked()
     {
         LevelLoader.Instance.LoadScene("FactionSelect");
     }
@@ -14,9 +14,9 @@ public class MainMenuController : MonoBehaviour
         settingsPanel.Toggle();
     }
 
-    public void BotaoSair()
+    public void OnQuitClicked()
     {
         Application.Quit();
-        Debug.Log("Quit não funciona em editor, então por enquanto esse log representa OK");
+        Debug.Log("Quit does not work in the Editor, so for now this log means it is OK");
     }
 }

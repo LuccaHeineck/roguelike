@@ -33,7 +33,7 @@ public class SoundData : ScriptableObject
     {
         if (!Application.isPlaying)
         {
-            Debug.LogWarning($"[SoundData] Entre no Play Mode para tocar '{name}'.", this);
+            Debug.LogWarning($"[SoundData] Enter Play Mode to play '{name}'.", this);
             return;
         }
 

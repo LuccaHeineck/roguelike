@@ -3,54 +3,54 @@ using System;
 
 public class Experience : MonoBehaviour
 {
-    [Header("Configuração")]
-    [SerializeField] private int xpBaseParaPrimeiroNivel = 100;
-    [SerializeField] private float multiplicador = 1.4f;
+    [Header("Settings")]
+    [SerializeField] private int baseXpForFirstLevel = 100;
+    [SerializeField] private float multiplier = 1.4f;
 
     [Header("DEBUG (Read Only)")]
-    [SerializeField] private int debugNivel;
-    [SerializeField] private int debugXpAtual;
-    [SerializeField] private int debugXpNecessario;
+    [SerializeField] private int debugLevel;
+    [SerializeField] private int debugCurrentXp;
+    [SerializeField] private int debugRequiredXp;
 
-    public int Nivel { get; private set; } = 1;
-    public int XpAtual { get; private set; } = 0;
-    public int XpNecessario { get; private set; }
+    public int Level { get; private set; } = 1;
+    public int CurrentXp { get; private set; } = 0;
+    public int RequiredXp { get; private set; }
 
     // Outros sistemas assinam esse evento para reagir ao level up
     public event Action<int> OnLevelUp; // int = novo nível
 
     private void Awake()
     {
-        XpNecessario = CalcularXpNecessario(Nivel);
-        AtualizarDebug();
+        RequiredXp = CalculateRequiredXp(Level);
+        UpdateDebug();
     }
 
-    public void AddXP(int quantidade)
+    public void AddXP(int amount)
     {
-        XpAtual += quantidade;
+        CurrentXp += amount;
 
         // Verifica se subiu mais de um nível de uma vez
-        while (XpAtual >= XpNecessario)
+        while (CurrentXp >= RequiredXp)
         {
-            XpAtual -= XpNecessario;
-            Nivel++;
-            XpNecessario = CalcularXpNecessario(Nivel);
-            OnLevelUp?.Invoke(Nivel);
+            CurrentXp -= RequiredXp;
+            Level++;
+            RequiredXp = CalculateRequiredXp(Level);
+            OnLevelUp?.Invoke(Level);
         }
 
-        AtualizarDebug();
+        UpdateDebug();
     }
 
     // XP necessário cresce 1.4x a cada nível
-    private int CalcularXpNecessario(int nivel)
+    private int CalculateRequiredXp(int level)
     {
-        return Mathf.RoundToInt(xpBaseParaPrimeiroNivel * Mathf.Pow(multiplicador, nivel - 1));
+        return Mathf.RoundToInt(baseXpForFirstLevel * Mathf.Pow(multiplier, level - 1));
     }
 
-    private void AtualizarDebug()
+    private void UpdateDebug()
     {
-        debugNivel = Nivel;
-        debugXpAtual = XpAtual;
-        debugXpNecessario = XpNecessario;
+        debugLevel = Level;
+        debugCurrentXp = CurrentXp;
+        debugRequiredXp = RequiredXp;
     }
 }

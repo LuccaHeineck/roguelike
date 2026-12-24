@@ -26,9 +26,9 @@ public class UIItem : MonoBehaviour
         image = item.GetComponent<Image>();
 
         ResetData();
-        desactivateMarker();
-        desactivateSelector();
-        desactivateBackground();
+        deactivateMarker();
+        deactivateSelector();
+        deactivateBackground();
     }
 
     // ======================================================
@@ -62,11 +62,11 @@ public class UIItem : MonoBehaviour
     public void selectItemFromInventory() => this.activateSelector();
 
     public void activateSelector() => this.itemSelector.gameObject.SetActive(true);
-    public void desactivateSelector() => this.itemSelector.gameObject.SetActive(false);
+    public void deactivateSelector() => this.itemSelector.gameObject.SetActive(false);
 
     public void activateMarker() => this.itemMarker.gameObject.SetActive(true);
-    public void desactivateMarker() => this.itemMarker.gameObject.SetActive(false);
-    private void desactivateBackground() => this.backgroundQuantityText.SetActive(false);
+    public void deactivateMarker() => this.itemMarker.gameObject.SetActive(false);
+    private void deactivateBackground() => this.backgroundQuantityText.SetActive(false);
 
 
     // ======================================================
@@ -82,7 +82,7 @@ public class UIItem : MonoBehaviour
     {
         if (empty || Mouse.current.leftButton.isPressed || Mouse.current.rightButton.isPressed)
             return;
-        desactivateMarker();
+        deactivateMarker();
         OnPointerExitItem?.Invoke(this);
     }
 

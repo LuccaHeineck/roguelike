@@ -4,5 +4,5 @@ public interface IInteractable
     bool CanInteract();
 
     void ActivatePopUp();
-    void DesactivatePopUp();
+    void DeactivatePopUp();
 }

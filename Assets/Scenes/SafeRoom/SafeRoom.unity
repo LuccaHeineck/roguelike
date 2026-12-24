@@ -1495,7 +1495,7 @@ GameObject:
   - component: {fileID: 813960640}
   - component: {fileID: 813960639}
   m_Layer: 0
-  m_Name: CM Principal
+  m_Name: CM Main
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1860,7 +1860,7 @@ GameObject:
   - component: {fileID: 1159962399}
   - component: {fileID: 1159962398}
   m_Layer: 0
-  m_Name: Chao
+  m_Name: Ground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

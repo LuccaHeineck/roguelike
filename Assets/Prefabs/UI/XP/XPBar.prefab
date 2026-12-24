@@ -162,7 +162,7 @@ GameObject:
   - component: {fileID: 8059584984456992507}
   - component: {fileID: 6026564522102680470}
   m_Layer: 5
-  m_Name: TxtNivel
+  m_Name: TxtLevel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -481,7 +481,7 @@ MonoBehaviour:
   playerReference: {fileID: 11400000, guid: 89d6fd6f774b2704991de6383660894b, type: 2}
   xpBarFill: {fileID: 4782780546768085113}
   txtXP: {fileID: 7570947310982022949}
-  txtNivel: {fileID: 6026564522102680470}
+  txtLevel: {fileID: 6026564522102680470}
 --- !u!225 &9148575062545160899
 CanvasGroup:
   m_ObjectHideFlags: 0

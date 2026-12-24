@@ -4,48 +4,48 @@ using TMPro;
 
 public class UIXPBar : PlayerBoundUI
 {
-    [Header("Referências")]
+    [Header("References")]
     private Experience experience;
     public Image xpBarFill;
     public TextMeshProUGUI txtXP;
-    public TextMeshProUGUI txtNivel;
+    public TextMeshProUGUI txtLevel;
 
     protected override void Bind(PlayerControl player)
     {
         experience = player.GetComponent<Experience>();
-        experience.OnLevelUp += AtualizarNivel;
-        AtualizarNivel(experience.Nivel);
+        experience.OnLevelUp += UpdateLevel;
+        UpdateLevel(experience.Level);
     }
 
     protected override void Unbind(PlayerControl player)
     {
-        experience.OnLevelUp -= AtualizarNivel;
+        experience.OnLevelUp -= UpdateLevel;
         experience = null;
     }
 
     private void Update()
     {
-        AtualizarBarra();
+        UpdateBar();
     }
 
-    private void AtualizarBarra()
+    private void UpdateBar()
     {
         if (experience == null) return;
 
-        float progresso = (float)experience.XpAtual / experience.XpNecessario;
-        xpBarFill.fillAmount = progresso;
+        float progress = (float)experience.CurrentXp / experience.RequiredXp;
+        xpBarFill.fillAmount = progress;
 
-        txtXP.text = $"{experience.XpAtual}/{experience.XpNecessario}";
+        txtXP.text = $"{experience.CurrentXp}/{experience.RequiredXp}";
     }
 
 
-    public void AtualizarNivel(int novoNivel)
+    public void UpdateLevel(int newLevel)
     {
-        txtNivel.text = $"{novoNivel}";
+        txtLevel.text = $"{newLevel}";
     }
 
     private void Start()
     {
-        AtualizarBarra();
+        UpdateBar();
     }
 }

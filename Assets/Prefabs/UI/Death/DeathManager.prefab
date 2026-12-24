@@ -201,7 +201,7 @@ GameObject:
   - component: {fileID: 3907406319128332640}
   - component: {fileID: 2320235476746355932}
   m_Layer: 5
-  m_Name: BtnVoltarMenu
+  m_Name: BtnBackToMenu
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -311,7 +311,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 5407070525620087659}
         m_TargetAssemblyTypeName: PlayerDeathScreen, Assembly-CSharp
-        m_MethodName: BotaoVoltarMenu
+        m_MethodName: OnBackToMenuClicked
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -333,7 +333,7 @@ GameObject:
   - component: {fileID: 4993541328920352796}
   - component: {fileID: 4094602839127571758}
   m_Layer: 5
-  m_Name: txtMorte
+  m_Name: txtDeath
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

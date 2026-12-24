@@ -39,10 +39,10 @@ TagManager:
   - 
   - 
   m_SortingLayers:
-  - name: cercas
+  - name: fences
     uniqueID: 2439185437
     locked: 0
-  - name: chao
+  - name: ground
     uniqueID: 2307893291
     locked: 0
   - name: player

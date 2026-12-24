@@ -4,72 +4,72 @@ using TMPro;
 
 public class FactionSelectorController : MonoBehaviour
 {
-    [Header("Facções cadastradas")]
-    public FaccaoData[] faccoes;
+    [Header("Registered factions")]
+    public FactionData[] factions;
 
     [Header("UI — Header")]
-    public TextMeshProUGUI txtFaccaoNome;
+    public TextMeshProUGUI txtFactionName;
 
-    [Header("UI — Painel Esquerdo")]
-    public Image imgFaccao;
-    public TextMeshProUGUI txtDescricao;
+    [Header("UI — Left Panel")]
+    public Image imgFaction;
+    public TextMeshProUGUI txtDescription;
 
-    [Header("UI — Habilidades")]
-    public HabilidadeSlot[] habilidadeSlots;
+    [Header("UI — Abilities")]
+    public AbilitySlot[] abilitySlots;
 
-    private int indiceAtual = 0;
+    private int currentIndex = 0;
 
     void Start()
     {
-        AtualizarUI();
+        UpdateUI();
     }
 
-    public void BotaoAnterior()
+    public void OnPreviousClicked()
     {
-        indiceAtual--;
-        if (indiceAtual < 0)
-            indiceAtual = faccoes.Length - 1;
-        AtualizarUI();
+        currentIndex--;
+        if (currentIndex < 0)
+            currentIndex = factions.Length - 1;
+        UpdateUI();
     }
 
-    public void BotaoProximo()
+    public void OnNextClicked()
     {
-        indiceAtual++;
-        if (indiceAtual >= faccoes.Length)
-            indiceAtual = 0;
-        AtualizarUI();
+        currentIndex++;
+        if (currentIndex >= factions.Length)
+            currentIndex = 0;
+        UpdateUI();
     }
 
-    void AtualizarUI()
+    void UpdateUI()
     {
-        if (faccoes.Length == 0) return;
+        if (factions.Length == 0) return;
 
-        FaccaoData faccao = faccoes[indiceAtual];
+        FactionData faction = factions[currentIndex];
 
-        txtFaccaoNome.text = faccao.nomeFaccao;
-        txtDescricao.text = faccao.descricao;
+        txtFactionName.text = faction.factionName;
+        txtDescription.text = faction.description;
 
-        if (faccao.imagem != null)
-            imgFaccao.sprite = faccao.imagem;
+        if (faction.image != null)
+            imgFaction.sprite = faction.image;
 
         // Preenche todos os 9 slots sempre
-        for (int i = 0; i < habilidadeSlots.Length; i++)
+        for (int i = 0; i < abilitySlots.Length; i++)
         {
-            if (i < faccao.habilidades.Length && faccao.habilidades[i] != null)
-                habilidadeSlots[i].Preencher(faccao.habilidades[i]);
+            if (i < faction.abilities.Length && faction.abilities[i] != null)
+                abilitySlots[i].Fill(faction.abilities[i]);
             else
-                habilidadeSlots[i].Limpar(); // oculta slots sem habilidade
+                abilitySlots[i].Clear(); // oculta slots sem habilidade
         }
     }
 
-    public void BotaoEscolher()
+    public void OnChooseClicked()
     {
         // Salva índice da facção para a próxima cena ler
-        PlayerPrefs.SetInt("FaccaoEscolhida", indiceAtual);
+        PlayerPrefs.SetInt("SelectedFaction", currentIndex);
         LevelLoader.Instance.LoadScene("CharacterSelect");
     }
 
-    public void BotaoVoltar()
+    public void OnBackClicked()
     {
         LevelLoader.Instance.LoadScene("MainMenu");
     }

@@ -857,11 +857,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 008ae4d97464310408f6528f53989a68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Experience
-  xpBaseParaPrimeiroNivel: 100
-  multiplicador: 1.4
-  debugNivel: 0
-  debugXpAtual: 0
-  debugXpNecessario: 0
+  baseXpForFirstLevel: 100
+  multiplier: 1.4
+  debugLevel: 0
+  debugCurrentXp: 0
+  debugRequiredXp: 0
 --- !u!114 &4866638694686460379
 MonoBehaviour:
   m_ObjectHideFlags: 0

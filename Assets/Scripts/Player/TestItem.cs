@@ -31,7 +31,7 @@ public class ItemTester : MonoBehaviour
             int added = inventory.TryAddItem(itemData, addAmountPerPress);
             int total = inventory.GetTotalQuantity(itemData);
             int damageStat = stats.CurrentDamage;
-            Debug.Log($"[ADICIONADO] +{added} {itemData.ItemName} | Total: {total} | DamageStat: {damageStat}");
+            Debug.Log($"[ADDED] +{added} {itemData.ItemName} | Total: {total} | DamageStat: {damageStat}");
         }
 
         if (Keyboard.current.rKey.wasPressedThisFrame)
@@ -39,7 +39,7 @@ public class ItemTester : MonoBehaviour
             int removed = inventory.TryRemoveItem(itemData, removeAmountPerPress);
             int total = inventory.GetTotalQuantity(itemData);
             int damageStat = stats.CurrentDamage;
-            Debug.Log($"[REMOVIDO] -{removed} {itemData.ItemName} | Total: {total} | DamageStat: {damageStat}");
+            Debug.Log($"[REMOVED] -{removed} {itemData.ItemName} | Total: {total} | DamageStat: {damageStat}");
         }
 
         if (Keyboard.current.qKey.wasPressedThisFrame)

@@ -3,14 +3,14 @@ using TMPro;
 
 public class PlayerDeathScreen : PlayerBoundUI
 {
-    [Header("Referências")]
+    [Header("References")]
     public GameObject deathPanel;
 
-    protected override void Bind(PlayerControl player) => player.Health.OnDeath += MostrarTelaMorte;
+    protected override void Bind(PlayerControl player) => player.Health.OnDeath += ShowDeathScreen;
 
-    protected override void Unbind(PlayerControl player) => player.Health.OnDeath -= MostrarTelaMorte;
+    protected override void Unbind(PlayerControl player) => player.Health.OnDeath -= ShowDeathScreen;
 
-    private void MostrarTelaMorte()
+    private void ShowDeathScreen()
     {
         // Ativa o blur
         GlobalUIBlurController.SetBlurActive(this, true);
@@ -22,7 +22,7 @@ public class PlayerDeathScreen : PlayerBoundUI
         GameManager.Instance.TriggerGameOver();
     }
 
-    public void BotaoVoltarMenu()
+    public void OnBackToMenuClicked()
     {
         // Remove o blur
         GlobalUIBlurController.SetBlurActive(this, false);

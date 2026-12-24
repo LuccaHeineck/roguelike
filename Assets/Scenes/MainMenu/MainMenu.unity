@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 14129697}
   - component: {fileID: 14129698}
   m_Layer: 5
-  m_Name: LinhaVolumeGeral
+  m_Name: MasterVolumeRow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -187,7 +187,7 @@ GameObject:
   - component: {fileID: 78736984}
   - component: {fileID: 78736983}
   m_Layer: 5
-  m_Name: btnProximo
+  m_Name: btnNext
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -238,7 +238,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f08b6a9df9d0e5e4b8eb221ec5a9ec62, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DesselecionarBotao
+  m_EditorClassIdentifier: Assembly-CSharp::DeselectButton
 --- !u!114 &78736985
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -361,11 +361,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c0a10da40afbaf84a95b3d36f4be05fb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GradienteHover
-  velocidade: 3
-  intensidade: 0.3
-  largura: 1
-  cor: {r: 1, g: 1, b: 1, a: 1}
+  m_EditorClassIdentifier: Assembly-CSharp::HoverGradient
+  falloff: 3
+  intensity: 0.3
+  width: 1
+  color: {r: 1, g: 1, b: 1, a: 1}
 --- !u!114 &100686661
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1124,11 +1124,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c0a10da40afbaf84a95b3d36f4be05fb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GradienteHover
-  velocidade: 3
-  intensidade: 0.3
-  largura: 1
-  cor: {r: 1, g: 1, b: 1, a: 1}
+  m_EditorClassIdentifier: Assembly-CSharp::HoverGradient
+  falloff: 3
+  intensity: 0.3
+  width: 1
+  color: {r: 1, g: 1, b: 1, a: 1}
 --- !u!114 &227622520
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1318,7 +1318,7 @@ GameObject:
   - component: {fileID: 250761749}
   - component: {fileID: 250761750}
   m_Layer: 5
-  m_Name: btnBiblioteca
+  m_Name: btnLibrary
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1407,7 +1407,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f08b6a9df9d0e5e4b8eb221ec5a9ec62, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DesselecionarBotao
+  m_EditorClassIdentifier: Assembly-CSharp::DeselectButton
 --- !u!114 &250761750
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1573,7 +1573,7 @@ GameObject:
   - component: {fileID: 290736746}
   - component: {fileID: 290736749}
   m_Layer: 5
-  m_Name: btnProximo
+  m_Name: btnNext
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1610,7 +1610,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f08b6a9df9d0e5e4b8eb221ec5a9ec62, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DesselecionarBotao
+  m_EditorClassIdentifier: Assembly-CSharp::DeselectButton
 --- !u!114 &290736747
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1703,7 +1703,7 @@ GameObject:
   - component: {fileID: 292356718}
   - component: {fileID: 292356721}
   m_Layer: 5
-  m_Name: btnAnterior
+  m_Name: btnPrevious
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1740,7 +1740,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f08b6a9df9d0e5e4b8eb221ec5a9ec62, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DesselecionarBotao
+  m_EditorClassIdentifier: Assembly-CSharp::DeselectButton
 --- !u!114 &292356719
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2014,7 +2014,7 @@ GameObject:
   - component: {fileID: 390919408}
   - component: {fileID: 390919407}
   m_Layer: 5
-  m_Name: Rotulo
+  m_Name: Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2189,11 +2189,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c0a10da40afbaf84a95b3d36f4be05fb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GradienteHover
-  velocidade: 3
-  intensidade: 0.3
-  largura: 1
-  cor: {r: 1, g: 1, b: 1, a: 1}
+  m_EditorClassIdentifier: Assembly-CSharp::HoverGradient
+  falloff: 3
+  intensity: 0.3
+  width: 1
+  color: {r: 1, g: 1, b: 1, a: 1}
 --- !u!114 &437986011
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2246,7 +2246,7 @@ GameObject:
   - component: {fileID: 439727111}
   - component: {fileID: 439727114}
   m_Layer: 5
-  m_Name: btnFechar
+  m_Name: btnClose
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2283,7 +2283,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f08b6a9df9d0e5e4b8eb221ec5a9ec62, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DesselecionarBotao
+  m_EditorClassIdentifier: Assembly-CSharp::DeselectButton
 --- !u!114 &439727112
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2376,7 +2376,7 @@ GameObject:
   - component: {fileID: 447278782}
   - component: {fileID: 447278783}
   m_Layer: 5
-  m_Name: btnContinuar
+  m_Name: btnContinue
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2465,7 +2465,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f08b6a9df9d0e5e4b8eb221ec5a9ec62, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DesselecionarBotao
+  m_EditorClassIdentifier: Assembly-CSharp::DeselectButton
 --- !u!114 &447278783
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2832,11 +2832,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c0a10da40afbaf84a95b3d36f4be05fb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GradienteHover
-  velocidade: 3
-  intensidade: 0.3
-  largura: 1
-  cor: {r: 1, g: 1, b: 1, a: 1}
+  m_EditorClassIdentifier: Assembly-CSharp::HoverGradient
+  falloff: 3
+  intensity: 0.3
+  width: 1
+  color: {r: 1, g: 1, b: 1, a: 1}
 --- !u!114 &538626991
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2887,7 +2887,7 @@ GameObject:
   - component: {fileID: 550802140}
   - component: {fileID: 550802139}
   m_Layer: 5
-  m_Name: Rotulo
+  m_Name: Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3070,7 +3070,7 @@ GameObject:
   - component: {fileID: 575189875}
   - component: {fileID: 575189874}
   m_Layer: 5
-  m_Name: txtValor
+  m_Name: txtValue
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3206,7 +3206,7 @@ GameObject:
   - component: {fileID: 583065233}
   - component: {fileID: 583065234}
   m_Layer: 5
-  m_Name: LinhaResolucao
+  m_Name: ResolutionRow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3259,7 +3259,7 @@ GameObject:
   - component: {fileID: 601281168}
   - component: {fileID: 601281169}
   m_Layer: 5
-  m_Name: LinhaModoTela
+  m_Name: ScreenModeRow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3430,11 +3430,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c0a10da40afbaf84a95b3d36f4be05fb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GradienteHover
-  velocidade: 3
-  intensidade: 0.3
-  largura: 1
-  cor: {r: 1, g: 1, b: 1, a: 1}
+  m_EditorClassIdentifier: Assembly-CSharp::HoverGradient
+  falloff: 3
+  intensity: 0.3
+  width: 1
+  color: {r: 1, g: 1, b: 1, a: 1}
 --- !u!114 &672996231
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3576,7 +3576,7 @@ GameObject:
   - component: {fileID: 765572059}
   - component: {fileID: 765572060}
   m_Layer: 5
-  m_Name: LinhaEfeitos
+  m_Name: EffectsRow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3841,7 +3841,7 @@ GameObject:
   - component: {fileID: 875801987}
   - component: {fileID: 875801986}
   m_Layer: 5
-  m_Name: Rotulo
+  m_Name: Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4117,7 +4117,7 @@ GameObject:
   - component: {fileID: 909761020}
   - component: {fileID: 909761019}
   m_Layer: 5
-  m_Name: btnAnterior
+  m_Name: btnPrevious
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4168,7 +4168,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f08b6a9df9d0e5e4b8eb221ec5a9ec62, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DesselecionarBotao
+  m_EditorClassIdentifier: Assembly-CSharp::DeselectButton
 --- !u!114 &909761021
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4245,7 +4245,7 @@ GameObject:
   - component: {fileID: 927004957}
   - component: {fileID: 927004956}
   m_Layer: 5
-  m_Name: Rotulo
+  m_Name: Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4504,11 +4504,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c0a10da40afbaf84a95b3d36f4be05fb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GradienteHover
-  velocidade: 3
-  intensidade: 0.3
-  largura: 1
-  cor: {r: 1, g: 1, b: 1, a: 1}
+  m_EditorClassIdentifier: Assembly-CSharp::HoverGradient
+  falloff: 3
+  intensity: 0.3
+  width: 1
+  color: {r: 1, g: 1, b: 1, a: 1}
 --- !u!28 &970601490
 Texture2D:
   m_ObjectHideFlags: 0
@@ -4779,7 +4779,7 @@ GameObject:
   - component: {fileID: 979578876}
   - component: {fileID: 979578877}
   m_Layer: 5
-  m_Name: btnNovoJogo
+  m_Name: btnNewGame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4851,7 +4851,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 2083219238}
         m_TargetAssemblyTypeName: MainMenuController, Assembly-CSharp
-        m_MethodName: BotaoNovoJogo
+        m_MethodName: OnNewGameClicked
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4880,7 +4880,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f08b6a9df9d0e5e4b8eb221ec5a9ec62, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DesselecionarBotao
+  m_EditorClassIdentifier: Assembly-CSharp::DeselectButton
 --- !u!114 &979578877
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5259,11 +5259,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c0a10da40afbaf84a95b3d36f4be05fb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GradienteHover
-  velocidade: 3
-  intensidade: 0.3
-  largura: 1
-  cor: {r: 1, g: 1, b: 1, a: 1}
+  m_EditorClassIdentifier: Assembly-CSharp::HoverGradient
+  falloff: 3
+  intensity: 0.3
+  width: 1
+  color: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &1017641936
 GameObject:
   m_ObjectHideFlags: 0
@@ -5314,11 +5314,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c0a10da40afbaf84a95b3d36f4be05fb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GradienteHover
-  velocidade: 3
-  intensidade: 0.3
-  largura: 1
-  cor: {r: 1, g: 1, b: 1, a: 1}
+  m_EditorClassIdentifier: Assembly-CSharp::HoverGradient
+  falloff: 3
+  intensity: 0.3
+  width: 1
+  color: {r: 1, g: 1, b: 1, a: 1}
 --- !u!114 &1017641939
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5369,7 +5369,7 @@ GameObject:
   - component: {fileID: 1063762210}
   - component: {fileID: 1063762209}
   m_Layer: 5
-  m_Name: txtValor
+  m_Name: txtValue
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5800,11 +5800,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c0a10da40afbaf84a95b3d36f4be05fb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GradienteHover
-  velocidade: 3
-  intensidade: 0.3
-  largura: 1
-  cor: {r: 1, g: 1, b: 1, a: 1}
+  m_EditorClassIdentifier: Assembly-CSharp::HoverGradient
+  falloff: 3
+  intensity: 0.3
+  width: 1
+  color: {r: 1, g: 1, b: 1, a: 1}
 --- !u!114 &1183192976
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5977,11 +5977,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c0a10da40afbaf84a95b3d36f4be05fb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GradienteHover
-  velocidade: 3
-  intensidade: 0.3
-  largura: 1
-  cor: {r: 1, g: 1, b: 1, a: 1}
+  m_EditorClassIdentifier: Assembly-CSharp::HoverGradient
+  falloff: 3
+  intensity: 0.3
+  width: 1
+  color: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &1279571100
 GameObject:
   m_ObjectHideFlags: 0
@@ -6484,11 +6484,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c0a10da40afbaf84a95b3d36f4be05fb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GradienteHover
-  velocidade: 3
-  intensidade: 0.3
-  largura: 1
-  cor: {r: 0.64705884, g: 0.1882353, b: 0.1882353, a: 1}
+  m_EditorClassIdentifier: Assembly-CSharp::HoverGradient
+  falloff: 3
+  intensity: 0.3
+  width: 1
+  color: {r: 0.64705884, g: 0.1882353, b: 0.1882353, a: 1}
 --- !u!114 &1360751715
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6539,7 +6539,7 @@ GameObject:
   - component: {fileID: 1361086962}
   - component: {fileID: 1361086961}
   m_Layer: 5
-  m_Name: txtValor
+  m_Name: txtValue
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7000,7 +7000,7 @@ GameObject:
   - component: {fileID: 1507814707}
   - component: {fileID: 1507814710}
   m_Layer: 5
-  m_Name: btnAnterior
+  m_Name: btnPrevious
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7037,7 +7037,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f08b6a9df9d0e5e4b8eb221ec5a9ec62, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DesselecionarBotao
+  m_EditorClassIdentifier: Assembly-CSharp::DeselectButton
 --- !u!114 &1507814708
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7634,11 +7634,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c0a10da40afbaf84a95b3d36f4be05fb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GradienteHover
-  velocidade: 3
-  intensidade: 0.3
-  largura: 1
-  cor: {r: 1, g: 1, b: 1, a: 1}
+  m_EditorClassIdentifier: Assembly-CSharp::HoverGradient
+  falloff: 3
+  intensity: 0.3
+  width: 1
+  color: {r: 1, g: 1, b: 1, a: 1}
 --- !u!114 &1575626766
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7895,7 +7895,7 @@ GameObject:
   - component: {fileID: 1612194232}
   - component: {fileID: 1612194235}
   m_Layer: 5
-  m_Name: btnProximo
+  m_Name: btnNext
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7932,7 +7932,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f08b6a9df9d0e5e4b8eb221ec5a9ec62, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DesselecionarBotao
+  m_EditorClassIdentifier: Assembly-CSharp::DeselectButton
 --- !u!114 &1612194233
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8160,7 +8160,7 @@ GameObject:
   - component: {fileID: 1631033435}
   - component: {fileID: 1631033434}
   m_Layer: 5
-  m_Name: txtValor
+  m_Name: txtValue
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8436,7 +8436,7 @@ GameObject:
   - component: {fileID: 1659701826}
   - component: {fileID: 1659701825}
   m_Layer: 5
-  m_Name: "T\xEDtulo"
+  m_Name: Title
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9936,11 +9936,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c0a10da40afbaf84a95b3d36f4be05fb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GradienteHover
-  velocidade: 3
-  intensidade: 0.3
-  largura: 1
-  cor: {r: 1, g: 1, b: 1, a: 1}
+  m_EditorClassIdentifier: Assembly-CSharp::HoverGradient
+  falloff: 3
+  intensity: 0.3
+  width: 1
+  color: {r: 1, g: 1, b: 1, a: 1}
 --- !u!114 &1832822828
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9993,7 +9993,7 @@ GameObject:
   - component: {fileID: 1839219924}
   - component: {fileID: 1839219923}
   m_Layer: 5
-  m_Name: btnProximo
+  m_Name: btnNext
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10044,7 +10044,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f08b6a9df9d0e5e4b8eb221ec5a9ec62, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DesselecionarBotao
+  m_EditorClassIdentifier: Assembly-CSharp::DeselectButton
 --- !u!114 &1839219925
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10159,11 +10159,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c0a10da40afbaf84a95b3d36f4be05fb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GradienteHover
-  velocidade: 3
-  intensidade: 0.3
-  largura: 1
-  cor: {r: 1, g: 1, b: 1, a: 1}
+  m_EditorClassIdentifier: Assembly-CSharp::HoverGradient
+  falloff: 3
+  intensity: 0.3
+  width: 1
+  color: {r: 1, g: 1, b: 1, a: 1}
 --- !u!114 &1927817702
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10213,7 +10213,7 @@ GameObject:
   - component: {fileID: 1951054495}
   - component: {fileID: 1951054496}
   m_Layer: 5
-  m_Name: SairPanel
+  m_Name: QuitPanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10416,7 +10416,7 @@ GameObject:
   - component: {fileID: 2025389556}
   - component: {fileID: 2025389555}
   m_Layer: 5
-  m_Name: btnAnterior
+  m_Name: btnPrevious
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10467,7 +10467,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f08b6a9df9d0e5e4b8eb221ec5a9ec62, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DesselecionarBotao
+  m_EditorClassIdentifier: Assembly-CSharp::DeselectButton
 --- !u!114 &2025389557
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10683,7 +10683,7 @@ GameObject:
   - component: {fileID: 2049244172}
   - component: {fileID: 2049244173}
   m_Layer: 5
-  m_Name: btnConfiguracoes
+  m_Name: btnSettings
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10784,7 +10784,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f08b6a9df9d0e5e4b8eb221ec5a9ec62, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DesselecionarBotao
+  m_EditorClassIdentifier: Assembly-CSharp::DeselectButton
 --- !u!114 &2049244173
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10858,7 +10858,7 @@ GameObject:
   - component: {fileID: 2126033223}
   - component: {fileID: 2126033226}
   m_Layer: 5
-  m_Name: btnSair
+  m_Name: btnQuit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10895,7 +10895,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f08b6a9df9d0e5e4b8eb221ec5a9ec62, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DesselecionarBotao
+  m_EditorClassIdentifier: Assembly-CSharp::DeselectButton
 --- !u!114 &2126033224
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10942,7 +10942,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 2083219238}
         m_TargetAssemblyTypeName: MainMenuController, Assembly-CSharp
-        m_MethodName: BotaoSair
+        m_MethodName: OnQuitClicked
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

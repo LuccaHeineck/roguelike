@@ -268,7 +268,7 @@ GameObject:
   - component: {fileID: 85602149}
   - component: {fileID: 85602148}
   m_Layer: 5
-  m_Name: Icone
+  m_Name: Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -360,13 +360,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d4f9eb5aad196048943375409d67abe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterSelectController
-  faccoes:
+  factions:
   - {fileID: 11400000, guid: 51fd905112375554d9d1109a826d80c3, type: 2}
   - {fileID: 11400000, guid: 74c7c85ee848ad841af4ec474be574cb, type: 2}
-  txtFaccaoNome: {fileID: 403644799}
-  imgFaccao: {fileID: 1638615665}
-  txtDescricao: {fileID: 1535494899}
-  habilidadeSlots:
+  txtFactionName: {fileID: 403644799}
+  imgFaction: {fileID: 1638615665}
+  txtDescription: {fileID: 1535494899}
+  abilitySlots:
   - {fileID: 232224507}
   - {fileID: 1137144575}
   - {fileID: 592316714}
@@ -403,7 +403,7 @@ GameObject:
   - component: {fileID: 112564031}
   - component: {fileID: 112564029}
   m_Layer: 5
-  m_Name: hab_7
+  m_Name: ability_7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -440,11 +440,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 888539db329525c46afaba9ba9dcf381, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HabilidadeSlot
-  iconeImage: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::AbilitySlot
+  iconImage: {fileID: 0}
   tooltipObj: {fileID: 2144039007}
   tooltipText: {fileID: 327103945}
-  iconeLockedPadrao: {fileID: 0}
+  defaultLockedIcon: {fileID: 0}
 --- !u!222 &112564031
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -511,7 +511,7 @@ GameObject:
   - component: {fileID: 166218597}
   - component: {fileID: 166218595}
   m_Layer: 5
-  m_Name: hab_4
+  m_Name: ability_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -548,11 +548,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 888539db329525c46afaba9ba9dcf381, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HabilidadeSlot
-  iconeImage: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::AbilitySlot
+  iconImage: {fileID: 0}
   tooltipObj: {fileID: 2144039007}
   tooltipText: {fileID: 327103945}
-  iconeLockedPadrao: {fileID: 0}
+  defaultLockedIcon: {fileID: 0}
 --- !u!222 &166218597
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -710,7 +710,7 @@ GameObject:
   - component: {fileID: 232224509}
   - component: {fileID: 232224507}
   m_Layer: 5
-  m_Name: hab_1
+  m_Name: ability_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -747,11 +747,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 888539db329525c46afaba9ba9dcf381, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HabilidadeSlot
-  iconeImage: {fileID: 1553755454}
+  m_EditorClassIdentifier: Assembly-CSharp::AbilitySlot
+  iconImage: {fileID: 1553755454}
   tooltipObj: {fileID: 2144039007}
   tooltipText: {fileID: 327103945}
-  iconeLockedPadrao: {fileID: 0}
+  defaultLockedIcon: {fileID: 0}
 --- !u!222 &232224509
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -772,7 +772,7 @@ GameObject:
   - component: {fileID: 288364628}
   - component: {fileID: 288364627}
   m_Layer: 5
-  m_Name: Icone
+  m_Name: Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -984,7 +984,7 @@ GameObject:
   - component: {fileID: 351882499}
   - component: {fileID: 351882498}
   m_Layer: 5
-  m_Name: Icone
+  m_Name: Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1060,7 +1060,7 @@ GameObject:
   - component: {fileID: 368820680}
   - component: {fileID: 368820679}
   m_Layer: 5
-  m_Name: txtHabilidades
+  m_Name: txtAbilities
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1219,7 +1219,7 @@ GameObject:
   - component: {fileID: 373422191}
   - component: {fileID: 373422192}
   m_Layer: 5
-  m_Name: btnEscolher
+  m_Name: btnChoose
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1291,7 +1291,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 90703230}
         m_TargetAssemblyTypeName: CharacterSelectController, Assembly-CSharp
-        m_MethodName: BotaoEscolher
+        m_MethodName: OnChooseClicked
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1320,7 +1320,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f08b6a9df9d0e5e4b8eb221ec5a9ec62, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DesselecionarBotao
+  m_EditorClassIdentifier: Assembly-CSharp::DeselectButton
 --- !u!114 &373422192
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1347,7 +1347,7 @@ GameObject:
   - component: {fileID: 390804162}
   - component: {fileID: 390804160}
   m_Layer: 5
-  m_Name: hab_5
+  m_Name: ability_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1384,11 +1384,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 888539db329525c46afaba9ba9dcf381, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HabilidadeSlot
-  iconeImage: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::AbilitySlot
+  iconImage: {fileID: 0}
   tooltipObj: {fileID: 2144039007}
   tooltipText: {fileID: 327103945}
-  iconeLockedPadrao: {fileID: 0}
+  defaultLockedIcon: {fileID: 0}
 --- !u!222 &390804162
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1642,7 +1642,7 @@ GameObject:
   - component: {fileID: 567451293}
   - component: {fileID: 567451291}
   m_Layer: 5
-  m_Name: hab_9
+  m_Name: ability_9
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1679,11 +1679,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 888539db329525c46afaba9ba9dcf381, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HabilidadeSlot
-  iconeImage: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::AbilitySlot
+  iconImage: {fileID: 0}
   tooltipObj: {fileID: 2144039007}
   tooltipText: {fileID: 327103945}
-  iconeLockedPadrao: {fileID: 0}
+  defaultLockedIcon: {fileID: 0}
 --- !u!222 &567451293
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1841,7 +1841,7 @@ GameObject:
   - component: {fileID: 576214590}
   - component: {fileID: 576214588}
   m_Layer: 5
-  m_Name: hab_6
+  m_Name: ability_6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1878,11 +1878,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 888539db329525c46afaba9ba9dcf381, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HabilidadeSlot
-  iconeImage: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::AbilitySlot
+  iconImage: {fileID: 0}
   tooltipObj: {fileID: 2144039007}
   tooltipText: {fileID: 327103945}
-  iconeLockedPadrao: {fileID: 0}
+  defaultLockedIcon: {fileID: 0}
 --- !u!222 &576214590
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1903,7 +1903,7 @@ GameObject:
   - component: {fileID: 592316716}
   - component: {fileID: 592316714}
   m_Layer: 5
-  m_Name: hab_3
+  m_Name: ability_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1940,11 +1940,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 888539db329525c46afaba9ba9dcf381, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HabilidadeSlot
-  iconeImage: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::AbilitySlot
+  iconImage: {fileID: 0}
   tooltipObj: {fileID: 2144039007}
   tooltipText: {fileID: 327103945}
-  iconeLockedPadrao: {fileID: 0}
+  defaultLockedIcon: {fileID: 0}
 --- !u!222 &592316716
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1967,7 +1967,7 @@ GameObject:
   - component: {fileID: 654824601}
   - component: {fileID: 654824602}
   m_Layer: 5
-  m_Name: btnVoltar
+  m_Name: btnBack
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2039,7 +2039,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 90703230}
         m_TargetAssemblyTypeName: CharacterSelectController, Assembly-CSharp
-        m_MethodName: BotaoVoltar
+        m_MethodName: OnBackClicked
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2068,7 +2068,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f08b6a9df9d0e5e4b8eb221ec5a9ec62, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DesselecionarBotao
+  m_EditorClassIdentifier: Assembly-CSharp::DeselectButton
 --- !u!114 &654824602
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2133,11 +2133,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c0a10da40afbaf84a95b3d36f4be05fb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GradienteHover
-  velocidade: 3
-  intensidade: 0.3
-  largura: 1
-  cor: {r: 0.64705884, g: 0.1882353, b: 0.1882353, a: 1}
+  m_EditorClassIdentifier: Assembly-CSharp::HoverGradient
+  falloff: 3
+  intensity: 0.3
+  width: 1
+  color: {r: 0.64705884, g: 0.1882353, b: 0.1882353, a: 1}
 --- !u!114 &656815428
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2188,7 +2188,7 @@ GameObject:
   - component: {fileID: 675209451}
   - component: {fileID: 675209450}
   m_Layer: 5
-  m_Name: Icone
+  m_Name: Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2301,11 +2301,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c0a10da40afbaf84a95b3d36f4be05fb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GradienteHover
-  velocidade: 3
-  intensidade: 0.3
-  largura: 1
-  cor: {r: 1, g: 1, b: 1, a: 1}
+  m_EditorClassIdentifier: Assembly-CSharp::HoverGradient
+  falloff: 3
+  intensity: 0.3
+  width: 1
+  color: {r: 1, g: 1, b: 1, a: 1}
 --- !u!114 &677817872
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2355,7 +2355,7 @@ GameObject:
   - component: {fileID: 706038392}
   - component: {fileID: 706038393}
   m_Layer: 5
-  m_Name: PanelEsquerdo
+  m_Name: LeftPanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2759,7 +2759,7 @@ GameObject:
   - component: {fileID: 844202593}
   - component: {fileID: 844202594}
   m_Layer: 5
-  m_Name: btnProximo
+  m_Name: btnNext
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2851,7 +2851,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 90703230}
         m_TargetAssemblyTypeName: CharacterSelectController, Assembly-CSharp
-        m_MethodName: BotaoProximo
+        m_MethodName: OnNextClicked
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2945,7 +2945,7 @@ GameObject:
   - component: {fileID: 1034245697}
   - component: {fileID: 1034245696}
   m_Layer: 5
-  m_Name: Icone
+  m_Name: Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3020,7 +3020,7 @@ GameObject:
   - component: {fileID: 1125085460}
   - component: {fileID: 1125085459}
   m_Layer: 5
-  m_Name: Icone
+  m_Name: Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3095,7 +3095,7 @@ GameObject:
   - component: {fileID: 1137144577}
   - component: {fileID: 1137144575}
   m_Layer: 5
-  m_Name: hab_2
+  m_Name: ability_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3132,11 +3132,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 888539db329525c46afaba9ba9dcf381, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HabilidadeSlot
-  iconeImage: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::AbilitySlot
+  iconImage: {fileID: 0}
   tooltipObj: {fileID: 2144039007}
   tooltipText: {fileID: 327103945}
-  iconeLockedPadrao: {fileID: 0}
+  defaultLockedIcon: {fileID: 0}
 --- !u!222 &1137144577
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -3157,7 +3157,7 @@ GameObject:
   - component: {fileID: 1177519972}
   - component: {fileID: 1177519971}
   m_Layer: 5
-  m_Name: GridHabilidades
+  m_Name: AbilitiesGrid
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3250,7 +3250,7 @@ GameObject:
   - component: {fileID: 1241470169}
   - component: {fileID: 1241470173}
   m_Layer: 5
-  m_Name: btnAnterior
+  m_Name: btnPrevious
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3342,7 +3342,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 90703230}
         m_TargetAssemblyTypeName: CharacterSelectController, Assembly-CSharp
-        m_MethodName: BotaoAnterior
+        m_MethodName: OnPreviousClicked
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3416,7 +3416,7 @@ GameObject:
   - component: {fileID: 1268766426}
   - component: {fileID: 1268766425}
   m_Layer: 5
-  m_Name: Icone
+  m_Name: Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3737,7 +3737,7 @@ GameObject:
   - component: {fileID: 1535494899}
   - component: {fileID: 1535494898}
   m_Layer: 5
-  m_Name: txtDescricao
+  m_Name: txtDescription
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3894,7 +3894,7 @@ GameObject:
   - component: {fileID: 1549839927}
   - component: {fileID: 1549839926}
   m_Layer: 5
-  m_Name: Icone
+  m_Name: Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3969,7 +3969,7 @@ GameObject:
   - component: {fileID: 1553755455}
   - component: {fileID: 1553755454}
   m_Layer: 5
-  m_Name: Icone
+  m_Name: Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4140,7 +4140,7 @@ GameObject:
   - component: {fileID: 1821267556}
   - component: {fileID: 1821267554}
   m_Layer: 5
-  m_Name: hab_8
+  m_Name: ability_8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4177,11 +4177,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 888539db329525c46afaba9ba9dcf381, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HabilidadeSlot
-  iconeImage: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::AbilitySlot
+  iconImage: {fileID: 0}
   tooltipObj: {fileID: 2144039007}
   tooltipText: {fileID: 327103945}
-  iconeLockedPadrao: {fileID: 0}
+  defaultLockedIcon: {fileID: 0}
 --- !u!222 &1821267556
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -4201,7 +4201,7 @@ GameObject:
   - component: {fileID: 1834162462}
   - component: {fileID: 1834162463}
   m_Layer: 5
-  m_Name: PanelDireito
+  m_Name: RightPanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

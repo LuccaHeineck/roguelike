@@ -47,7 +47,7 @@ public class AudioManager : MonoBehaviour
 
         mixer = Resources.Load<AudioMixer>("MainMixer");
         if (mixer == null)
-            Debug.LogWarning("[AudioManager] MainMixer não encontrado em Resources. O controle de volume não vai funcionar.");
+            Debug.LogWarning("[AudioManager] MainMixer not found in Resources. Volume control will not work.");
     }
 
     // No Awake a Unity ignora o SetFloat do mixer, por isso os volumes salvos são aplicados aqui
@@ -82,21 +82,21 @@ public class AudioManager : MonoBehaviour
         float decibels = percent <= 0 ? MinDecibels : 20f * Mathf.Log10(percent / 100f);
 
         if (!mixer.SetFloat(parameter, decibels))
-            Debug.LogWarning($"[AudioManager] Parâmetro '{parameter}' não está exposto no MainMixer.");
+            Debug.LogWarning($"[AudioManager] Parameter '{parameter}' is not exposed in MainMixer.");
     }
 
     public void Play(SoundData sound)
     {
         if (sound == null)
         {
-            Debug.LogWarning("[AudioManager] Play chamado sem SoundData.");
+            Debug.LogWarning("[AudioManager] Play called without SoundData.");
             return;
         }
 
         AudioClip clip = sound.GetRandomClip();
         if (clip == null)
         {
-            Debug.LogWarning($"[AudioManager] '{sound.name}' não tem nenhum clip.", sound);
+            Debug.LogWarning($"[AudioManager] '{sound.name}' has no clips.", sound);
             return;
         }
 

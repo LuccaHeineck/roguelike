@@ -76,8 +76,8 @@ public class UIInventory : PlayerBoundUI
     {
         if (ListUIItems.Count > 0)
         {
-            ListUIItems[lastItemSelected].desactivateSelector();
-            ListUIItems[lastItemMarked].desactivateMarker();
+            ListUIItems[lastItemSelected].deactivateSelector();
+            ListUIItems[lastItemMarked].deactivateMarker();
         }
         gameObject.SetActive(false);
     }
@@ -86,7 +86,7 @@ public class UIInventory : PlayerBoundUI
     {
         if (item == null) return;
 
-        ListUIItems[lastItemSelected].desactivateSelector();
+        ListUIItems[lastItemSelected].deactivateSelector();
         lastItemSelected = item.transform.GetSiblingIndex();
         ListUIItems[lastItemSelected].activateSelector();
 

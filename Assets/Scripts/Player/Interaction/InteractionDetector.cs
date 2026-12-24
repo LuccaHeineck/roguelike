@@ -24,7 +24,7 @@ public class InteractionDetector : MonoBehaviour
     {
         if (collision.TryGetComponent(out IInteractable interactable) && interactable == closestInteractableInRange)
         {
-            closestInteractableInRange.DesactivatePopUp();
+            closestInteractableInRange.DeactivatePopUp();
             closestInteractableInRange = null;
         }
     }

@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class PlayerLevelUp : MonoBehaviour
 {
-    [Header("Bônus por nível")]
+    [Header("Bonus per level")]
     [SerializeField] private float bonusMaxHealth = 5f; //esses valores aqui cpa podem alterar depenendo do
     [SerializeField] private float bonusDamage = 1f;
     [SerializeField] private float bonusDefense = 0.5f;
@@ -21,15 +21,15 @@ public class PlayerLevelUp : MonoBehaviour
 
     private void OnEnable()
     {
-        experience.OnLevelUp += AplicarLevelUp;
+        experience.OnLevelUp += ApplyLevelUp;
     }
 
     private void OnDisable()
     {
-        experience.OnLevelUp -= AplicarLevelUp;
+        experience.OnLevelUp -= ApplyLevelUp;
     }
 
-    private void AplicarLevelUp(int novoNivel)
+    private void ApplyLevelUp(int newLevel)
     {
         // Aplica bônus flat em cada stat via PlayerStats
         stats.AddBonus(StatType.MaxHealth, StatModifierType.Flat, bonusMaxHealth);
@@ -40,6 +40,6 @@ public class PlayerLevelUp : MonoBehaviour
         // Restaura vida completa
         health.Heal(health.MaxHealth);
 
-        Debug.Log($"Level Up! Nível {novoNivel}");
+        Debug.Log($"Level Up! Level {newLevel}");
     }
 }

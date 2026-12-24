@@ -305,7 +305,7 @@ GameObject:
   - component: {fileID: 148854975408344076}
   - component: {fileID: 7247948047689955854}
   m_Layer: 5
-  m_Name: btnConfig
+  m_Name: btnSettings
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -504,7 +504,7 @@ GameObject:
   - component: {fileID: 4874123184385107192}
   - component: {fileID: 6084451641795088081}
   m_Layer: 5
-  m_Name: btnRetomar
+  m_Name: btnResume
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
