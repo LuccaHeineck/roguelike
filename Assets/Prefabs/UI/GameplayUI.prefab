@@ -466,7 +466,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2775051546182749273, guid: da1314470c42cfa4eafe639e2c9bcb7a, type: 3}
       propertyPath: m_Name
-      value: InventoryMenu
+      value: InventoryScreen
       objectReference: {fileID: 0}
     - target: {fileID: 2826664718519013063, guid: da1314470c42cfa4eafe639e2c9bcb7a, type: 3}
       propertyPath: m_AnchorMax.y
@@ -1018,7 +1018,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2916910588781834051, guid: 2551ee57ab43bcf43980085eb29dc1d1, type: 3}
       propertyPath: m_Name
-      value: DeathManager
+      value: DeathScreen
       objectReference: {fileID: 0}
     - target: {fileID: 3636630934475314926, guid: 2551ee57ab43bcf43980085eb29dc1d1, type: 3}
       propertyPath: m_Pivot.x
@@ -1228,7 +1228,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2728305160301168127, guid: 138757cc09a673c45ae335e568f2b4cc, type: 3}
       propertyPath: m_Name
-      value: ItemSelectionScreen
+      value: ItemSelectScreen
       objectReference: {fileID: 0}
     - target: {fileID: 2983249288582778977, guid: 138757cc09a673c45ae335e568f2b4cc, type: 3}
       propertyPath: m_AnchorMax.y
@@ -1727,7 +1727,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7500055394875141305, guid: b87c0a7f8c9baad45bab02b8291a0e1a, type: 3}
       propertyPath: m_Name
-      value: PauseMenu
+      value: PauseScreen
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:

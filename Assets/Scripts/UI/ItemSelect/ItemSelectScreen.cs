@@ -1,0 +1,133 @@
+// ItemSelectScreen.cs
+using UnityEngine;
+using UnityEngine.InputSystem;
+using System.Collections.Generic;
+
+public class ItemSelectScreen : MonoBehaviour
+{
+    [Header("References")]
+    [SerializeField] private GameObject screenRoot;
+    [SerializeField] private ItemCard[] cards;         // arrasta os 3 cards aqui
+    [SerializeField] private PlayerReference playerReference;
+
+    [Header("Item pool")]
+    [SerializeField] private ItemPool pool;      // lista única de itens, igual em todas as cenas
+
+    [Header("Debug Input")]
+    [SerializeField] private Key openSelectionKey = Key.B;
+
+    private const int DefaultCardCount = 3;
+
+    private void Awake()
+    {
+        if (screenRoot == null)
+        {
+            Debug.LogError("[ItemSelectScreen] screenRoot was not assigned.");
+            return;
+        }
+
+        // Se screenRoot for este mesmo objeto, desativar ele aqui mata o Update e o atalho B nunca dispara.
+        if (screenRoot == gameObject)
+        {
+            Debug.LogWarning("[ItemSelectScreen] screenRoot points to the same object as the script. Use a child/panel as root so it can be opened with B.");
+            return;
+        }
+
+        Close();
+    }
+
+    private void Update()
+    {
+        if (screenRoot != null && screenRoot.activeSelf)
+        {
+            return;
+        }
+
+        // botão temporário para abrir — depois você troca por outro gatilho
+        if (Keyboard.current != null && Keyboard.current[openSelectionKey].wasPressedThisFrame)
+            Open();
+    }
+
+    public void Open()
+    {
+        if (GameManager.Instance.CurrentState != GameManager.GameState.Playing)
+            return;
+
+        if (screenRoot == null)
+        {
+            Debug.LogWarning("[ItemSelectScreen] screenRoot is null.");
+            return;
+        }
+
+        if (playerReference.Player == null)
+        {
+            Debug.LogWarning("[ItemSelectScreen] No player in the scene to receive the item.");
+            return;
+        }
+
+        if (cards == null || cards.Length == 0)
+        {
+            Debug.LogWarning("[ItemSelectScreen] No card was assigned.");
+            return;
+        }
+
+        int cardCount = Mathf.Min(DefaultCardCount, cards.Length);
+
+        if (pool == null || pool.Count < cardCount)
+        {
+            Debug.LogWarning($"The item pool needs at least {cardCount} items.");
+            return;
+        }
+
+        List<ItemData> selected = pool.PickRandom(cardCount);
+
+        for (int i = 0; i < cardCount; i++)
+        {
+            if (cards[i] == null)
+            {
+                Debug.LogWarning($"[ItemSelectScreen] Card {i} is null.");
+                continue;
+            }
+
+            cards[i].Setup(selected[i], OnItemSelected);
+        }
+
+        screenRoot.SetActive(true);
+
+        GlobalUIBlurController.SetBlurActive(this, true);
+        GameManager.Instance.PauseGame();
+    }
+
+    private void OnItemSelected(ItemData itemData)
+    {
+        if (itemData == null)
+        {
+            Debug.LogWarning("[ItemSelectScreen] The selected item is null.");
+            return;
+        }
+
+        PlayerControl player = playerReference.Player;
+
+        if (player == null || !player.TryGetComponent(out PlayerInventory inventory))
+        {
+            Debug.LogWarning("[ItemSelectScreen] The player has no inventory to receive the selected item.");
+            return;
+        }
+
+        inventory.TryAddItem(itemData, 1);
+        Debug.Log($"[SELECTED] {itemData.ItemName}");
+
+        Close();
+
+        GlobalUIBlurController.SetBlurActive(this, false);
+        GameManager.Instance.ResumeGame();
+    }
+
+    public void Close()
+    {
+        if (screenRoot != null)
+        {
+            screenRoot.SetActive(false);
+        }
+    }
+}
