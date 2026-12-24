@@ -1,38 +1,14 @@
 using UnityEngine;
 using TMPro;
 
-public class PlayerDeathScreen : MonoBehaviour
+public class PlayerDeathScreen : PlayerBoundUI
 {
     [Header("Referências")]
-    [SerializeField] private PlayerReference playerReference;
     public GameObject deathPanel;
-    private Health playerHealth;
 
-    private void OnEnable()
-    {
-        playerReference.OnPlayerChanged += HandlePlayerChanged;
-        HandlePlayerChanged(playerReference.Player);
-    }
+    protected override void Bind(PlayerControl player) => player.Health.OnDeath += MostrarTelaMorte;
 
-    private void OnDisable()
-    {
-        playerReference.OnPlayerChanged -= HandlePlayerChanged;
-        HandlePlayerChanged(null);
-    }
-
-    private void HandlePlayerChanged(PlayerControl player)
-    {
-        // solta o player antigo
-        if (playerHealth != null)
-            playerHealth.OnDeath -= MostrarTelaMorte;
-
-        playerHealth = player != null ? player.Health : null;
-
-        if (playerHealth == null) return;
-
-        // segue o player novo
-        playerHealth.OnDeath += MostrarTelaMorte;
-    }
+    protected override void Unbind(PlayerControl player) => player.Health.OnDeath -= MostrarTelaMorte;
 
     private void MostrarTelaMorte()
     {

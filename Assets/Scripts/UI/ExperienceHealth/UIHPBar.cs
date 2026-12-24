@@ -2,39 +2,24 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-public class UIHPBar : MonoBehaviour
+public class UIHPBar : PlayerBoundUI
 {
     [Header("Referências")]
-    [SerializeField] private PlayerReference playerReference;
     public Image hpBarFill;
     public TextMeshProUGUI txtHP;
     private PlayerStats playerStats;
 
-    private void OnEnable()
+    protected override void Bind(PlayerControl player)
     {
-        playerReference.OnPlayerChanged += HandlePlayerChanged;
-        HandlePlayerChanged(playerReference.Player);
-    }
-
-    private void OnDisable()
-    {
-        playerReference.OnPlayerChanged -= HandlePlayerChanged;
-        HandlePlayerChanged(null);
-    }
-
-    private void HandlePlayerChanged(PlayerControl player)
-    {
-        // solta o player antigo
-        if (playerStats != null)
-            playerStats.OnHealthChanged -= OnHealthChanged;
-
-        playerStats = player != null ? player.Stats : null;
-
-        if (playerStats == null) return;
-
-        // segue o player novo
+        playerStats = player.Stats;
         playerStats.OnHealthChanged += OnHealthChanged;
         AtualizarBarra();
+    }
+
+    protected override void Unbind(PlayerControl player)
+    {
+        playerStats.OnHealthChanged -= OnHealthChanged;
+        playerStats = null;
     }
 
     private void Start()

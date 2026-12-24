@@ -2,10 +2,9 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-public class UIXPBar : MonoBehaviour
+public class UIXPBar : PlayerBoundUI
 {
     [Header("Referências")]
-    [SerializeField] private PlayerReference playerReference;
     private Experience experience;
     public Image xpBarFill;
     public TextMeshProUGUI txtXP;
@@ -27,31 +26,17 @@ public class UIXPBar : MonoBehaviour
         }
     }
 
-    private void OnEnable()
+    protected override void Bind(PlayerControl player)
     {
-        playerReference.OnPlayerChanged += HandlePlayerChanged;
-        HandlePlayerChanged(playerReference.Player);
-    }
-
-    private void OnDisable()
-    {
-        playerReference.OnPlayerChanged -= HandlePlayerChanged;
-        HandlePlayerChanged(null);
-    }
-
-    private void HandlePlayerChanged(PlayerControl player)
-    {
-        // solta o player antigo
-        if (experience != null)
-            experience.OnLevelUp -= AtualizarNivel;
-
-        experience = player != null ? player.GetComponent<Experience>() : null;
-
-        if (experience == null) return;
-
-        // segue o player novo
+        experience = player.GetComponent<Experience>();
         experience.OnLevelUp += AtualizarNivel;
         AtualizarNivel(experience.Nivel);
+    }
+
+    protected override void Unbind(PlayerControl player)
+    {
+        experience.OnLevelUp -= AtualizarNivel;
+        experience = null;
     }
 
     private void Update()
