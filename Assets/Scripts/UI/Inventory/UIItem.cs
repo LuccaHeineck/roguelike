@@ -47,31 +47,14 @@ public class UIItem : MonoBehaviour
         this.description = itemInv.ItemDescription;
         this.effects = itemInv.ItemEffectText;
         this.image.sprite = itemInv.ItemSprite;
+
+        this.backgroundQuantityText.SetActive(stack.Quantity > 1);
     }
 
     public void ResetData()
     {
         item.SetActive(false);
         empty = true;
-    }
-
-    public void ConvertItemIntoUIItem(InventoryStack stack)
-    {
-        ItemData item = stack.Item;
-
-        this.ID = item.ItemId;
-        this.title = item.ItemName;
-        this.quantityText.text = stack.Quantity.ToString();
-        this.description = item.ItemDescription;
-        this.effects = item.ItemEffectText;
-        this.image.sprite = item.ItemSprite;
-    }
-
-    public void UpdateData(InventoryStack stack)
-    {
-        this.quantityText.text = stack.Quantity.ToString();
-        if (this.quantityText.text != "1")
-            activateBackground();
     }
 
     // ======================================================
@@ -83,8 +66,6 @@ public class UIItem : MonoBehaviour
 
     public void activateMarker() => this.itemMarker.gameObject.SetActive(true);
     public void desactivateMarker() => this.itemMarker.gameObject.SetActive(false);
-
-    private void activateBackground() => this.backgroundQuantityText.SetActive(true);
     private void desactivateBackground() => this.backgroundQuantityText.SetActive(false);
 
 
