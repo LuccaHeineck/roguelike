@@ -2,7 +2,7 @@ using UnityEngine;
 
 public interface IDefenseProvider
 {
-    int GetDefense(int baseDefense);
+    int GetDefense();
 }
 
 public class DamageDealer : MonoBehaviour
@@ -28,7 +28,7 @@ public class DamageDealer : MonoBehaviour
         {
             IDefenseProvider defenseProvider = health.GetComponent<IDefenseProvider>();
             int defense = defenseProvider != null
-                ? Mathf.Max(0, defenseProvider.GetDefense(0))
+                ? Mathf.Max(0, defenseProvider.GetDefense())
                 : 0;
             int finalDamage = Mathf.Max(1, damageSource.Damage - defense);
 
