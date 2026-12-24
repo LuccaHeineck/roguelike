@@ -53,8 +53,7 @@ public class InventoryPanel : PlayerBoundUI
     {
         while (slots.Count < inventory.MaxSlots)
         {
-            InventorySlot slot = Instantiate(slotPrefab, Vector3.zero, Quaternion.identity);
-            slot.transform.SetParent(slotGrid);
+            InventorySlot slot = Instantiate(slotPrefab, slotGrid);
             slots.Add(slot);
 
             slot.OnItemClicked += HandleItemSelection;
