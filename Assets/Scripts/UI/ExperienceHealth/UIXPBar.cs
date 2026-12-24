@@ -10,22 +10,6 @@ public class UIXPBar : PlayerBoundUI
     public TextMeshProUGUI txtXP;
     public TextMeshProUGUI txtNivel;
 
-    private CanvasGroup canvasGroup;
-    private UIInventory inventory;
-    private bool isInventoryBar;
-
-    private void Awake()
-    {
-        isInventoryBar = GetComponentInParent<UIInventory>(true) != null;
-
-        if (!isInventoryBar)
-        {
-            canvasGroup = GetComponent<CanvasGroup>();
-            if (canvasGroup == null)
-                canvasGroup = gameObject.AddComponent<CanvasGroup>();
-        }
-    }
-
     protected override void Bind(PlayerControl player)
     {
         experience = player.GetComponent<Experience>();
@@ -41,18 +25,7 @@ public class UIXPBar : PlayerBoundUI
 
     private void Update()
     {
-        AtualizarVisibilidade();
         AtualizarBarra();
-    }
-
-    private void AtualizarVisibilidade()
-    {
-        if (isInventoryBar) return;
-
-        bool inventarioAberto = inventory != null && inventory.IsVisible();
-        bool jogando = GameManager.Instance.CurrentState == GameManager.GameState.Playing;
-
-        canvasGroup.alpha = (jogando && !inventarioAberto) ? 1f : 0f;
     }
 
     private void AtualizarBarra()
@@ -73,9 +46,6 @@ public class UIXPBar : PlayerBoundUI
 
     private void Start()
     {
-        if (!isInventoryBar)
-            inventory = FindFirstObjectByType<UIInventory>(FindObjectsInactive.Include);
-
         AtualizarBarra();
     }
 }
