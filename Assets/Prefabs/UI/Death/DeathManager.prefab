@@ -186,7 +186,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 12d9a1efee9585741bfbf5b3664c9f07, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDeathScreen
-  playerHealth: {fileID: 0}
+  playerReference: {fileID: 11400000, guid: 89d6fd6f774b2704991de6383660894b, type: 2}
   deathPanel: {fileID: 5669927445889671589}
 --- !u!1 &3140993046294115998
 GameObject:

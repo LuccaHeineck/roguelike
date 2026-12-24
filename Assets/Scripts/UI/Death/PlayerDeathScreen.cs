@@ -4,17 +4,34 @@ using TMPro;
 public class PlayerDeathScreen : MonoBehaviour
 {
     [Header("Referências")]
-    public Health playerHealth;
+    [SerializeField] private PlayerReference playerReference;
     public GameObject deathPanel;
+    private Health playerHealth;
 
     private void OnEnable()
     {
-        playerHealth.OnDeath += MostrarTelaMorte;
+        playerReference.OnPlayerChanged += HandlePlayerChanged;
+        HandlePlayerChanged(playerReference.Player);
     }
 
     private void OnDisable()
     {
-        playerHealth.OnDeath -= MostrarTelaMorte;
+        playerReference.OnPlayerChanged -= HandlePlayerChanged;
+        HandlePlayerChanged(null);
+    }
+
+    private void HandlePlayerChanged(PlayerControl player)
+    {
+        // solta o player antigo
+        if (playerHealth != null)
+            playerHealth.OnDeath -= MostrarTelaMorte;
+
+        playerHealth = player != null ? player.Health : null;
+
+        if (playerHealth == null) return;
+
+        // segue o player novo
+        playerHealth.OnDeath += MostrarTelaMorte;
     }
 
     private void MostrarTelaMorte()
