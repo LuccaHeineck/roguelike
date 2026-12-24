@@ -1,9 +1,9 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class UIInventoryControl : MonoBehaviour
+public class InventoryScreen : MonoBehaviour
 {
-    [SerializeField] private UIInventory UIInventory;
+    [SerializeField] private InventoryPanel inventoryPanel;
 
     private void OnEnable() => GameManager.Instance.OnStateChanged += HandleStateChanged;
     private void OnDisable() => GameManager.Instance.OnStateChanged -= HandleStateChanged;
@@ -19,8 +19,8 @@ public class UIInventoryControl : MonoBehaviour
     private void HandleStateChanged(GameManager.GameState newState)
     {
         if (newState == GameManager.GameState.Inventory)
-            UIInventory.ShowInventory();
-        else if (UIInventory.IsVisible())
-            UIInventory.HideInventory();
+            inventoryPanel.ShowInventory();
+        else if (inventoryPanel.IsVisible())
+            inventoryPanel.HideInventory();
     }
 }

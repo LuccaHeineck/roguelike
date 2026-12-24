@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-public class UIXPBar : PlayerBoundUI
+public class XPBar : PlayerBoundUI
 {
     [Header("References")]
     private Experience experience;

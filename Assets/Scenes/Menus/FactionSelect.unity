@@ -359,7 +359,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7d4f9eb5aad196048943375409d67abe, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CharacterSelectController
+  m_EditorClassIdentifier: Assembly-CSharp::FactionSelectScreen
   factions:
   - {fileID: 11400000, guid: 51fd905112375554d9d1109a826d80c3, type: 2}
   - {fileID: 11400000, guid: 74c7c85ee848ad841af4ec474be574cb, type: 2}
@@ -1244,7 +1244,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 90703230}
-        m_TargetAssemblyTypeName: CharacterSelectController, Assembly-CSharp
+        m_TargetAssemblyTypeName: FactionSelectScreen, Assembly-CSharp
         m_MethodName: OnChooseClicked
         m_Mode: 1
         m_Arguments:
@@ -1992,7 +1992,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 90703230}
-        m_TargetAssemblyTypeName: CharacterSelectController, Assembly-CSharp
+        m_TargetAssemblyTypeName: FactionSelectScreen, Assembly-CSharp
         m_MethodName: OnBackClicked
         m_Mode: 1
         m_Arguments:
@@ -2469,7 +2469,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 90703230}
-        m_TargetAssemblyTypeName: CharacterSelectController, Assembly-CSharp
+        m_TargetAssemblyTypeName: FactionSelectScreen, Assembly-CSharp
         m_MethodName: OnNextClicked
         m_Mode: 1
         m_Arguments:
@@ -3006,7 +3006,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 90703230}
-        m_TargetAssemblyTypeName: CharacterSelectController, Assembly-CSharp
+        m_TargetAssemblyTypeName: FactionSelectScreen, Assembly-CSharp
         m_MethodName: OnPreviousClicked
         m_Mode: 1
         m_Arguments:

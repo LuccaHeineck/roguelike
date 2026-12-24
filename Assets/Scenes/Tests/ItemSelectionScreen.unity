@@ -797,7 +797,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2728305160301168127, guid: 138757cc09a673c45ae335e568f2b4cc, type: 3}
       propertyPath: m_Name
-      value: ItemSelectionScreen
+      value: ItemSelectScreen
       objectReference: {fileID: 0}
     - target: {fileID: 2751716251369411178, guid: 138757cc09a673c45ae335e568f2b4cc, type: 3}
       propertyPath: m_AnchorMax.y

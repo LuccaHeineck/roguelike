@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-public class CharacterSelectController : MonoBehaviour
+public class CharacterSelectScreen : MonoBehaviour
 {
     [Header("All factions — same list as FactionSelect")]
     public FactionData[] factions;

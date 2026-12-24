@@ -2,9 +2,9 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class UIDescription : MonoBehaviour
+public class DescriptionPanel : MonoBehaviour
 {
-    [SerializeField] private UIInventory UIInv;
+    [SerializeField] private InventoryPanel inventoryPanel;
 
     [SerializeField] private GameObject itemImage;
     [SerializeField] private TMP_Text itemTitle;
@@ -13,12 +13,12 @@ public class UIDescription : MonoBehaviour
 
     public void ResetDescription()
     {
-        this.itemImage.GetComponent<Image>().sprite = UIInv.defaultSlotSprite;
+        this.itemImage.GetComponent<Image>().sprite = inventoryPanel.defaultSlotSprite;
         this.itemTitle.text = "";
         this.itemDescription.text = "";
         this.itemEffects.text = "";
     }
-    public void SetDescription(UIItem item)
+    public void SetDescription(InventorySlot item)
     {
         this.itemImage.GetComponent<Image>().sprite = item.image.sprite;
         this.itemTitle.text = item.title;

@@ -329,7 +329,7 @@ GameObject:
   - component: {fileID: 5690556120564229404}
   - component: {fileID: 3540980393194410785}
   m_Layer: 5
-  m_Name: UIItem
+  m_Name: InventorySlot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -404,7 +404,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5efc61596e98e9c4ebc220514d5ab26a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InventoryItem
+  m_EditorClassIdentifier: Assembly-CSharp::InventorySlot
   itemSelector: {fileID: 8231804034886255127}
   itemMarker: {fileID: 1437111704319203705}
   item: {fileID: 8780446347403193041}
@@ -433,7 +433,7 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls:
         - m_Target: {fileID: 5690556120564229404}
-          m_TargetAssemblyTypeName: InventoryItem, Assembly-CSharp
+          m_TargetAssemblyTypeName: InventorySlot, Assembly-CSharp
           m_MethodName: OnPointerEnter
           m_Mode: 1
           m_Arguments:
@@ -449,7 +449,7 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls:
         - m_Target: {fileID: 5690556120564229404}
-          m_TargetAssemblyTypeName: InventoryItem, Assembly-CSharp
+          m_TargetAssemblyTypeName: InventorySlot, Assembly-CSharp
           m_MethodName: OnPointerExit
           m_Mode: 1
           m_Arguments:
@@ -465,7 +465,7 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls:
         - m_Target: {fileID: 5690556120564229404}
-          m_TargetAssemblyTypeName: InventoryItem, Assembly-CSharp
+          m_TargetAssemblyTypeName: InventorySlot, Assembly-CSharp
           m_MethodName: OnPointerClick
           m_Mode: 0
           m_Arguments:
@@ -481,7 +481,7 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls:
         - m_Target: {fileID: 5690556120564229404}
-          m_TargetAssemblyTypeName: InventoryItem, Assembly-CSharp
+          m_TargetAssemblyTypeName: InventorySlot, Assembly-CSharp
           m_MethodName: OnBeginDrag
           m_Mode: 1
           m_Arguments:
@@ -497,7 +497,7 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls:
         - m_Target: {fileID: 5690556120564229404}
-          m_TargetAssemblyTypeName: InventoryItem, Assembly-CSharp
+          m_TargetAssemblyTypeName: InventorySlot, Assembly-CSharp
           m_MethodName: OnEndDrag
           m_Mode: 1
           m_Arguments:
@@ -513,7 +513,7 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls:
         - m_Target: {fileID: 5690556120564229404}
-          m_TargetAssemblyTypeName: InventoryItem, Assembly-CSharp
+          m_TargetAssemblyTypeName: InventorySlot, Assembly-CSharp
           m_MethodName: OnDroppedOn
           m_Mode: 1
           m_Arguments:

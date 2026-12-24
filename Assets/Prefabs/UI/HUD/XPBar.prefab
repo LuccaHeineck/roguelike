@@ -477,7 +477,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b54fef2ba47e5d14aa5eb46b41343c5e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::XPBarUI
+  m_EditorClassIdentifier: Assembly-CSharp::XPBar
   playerReference: {fileID: 11400000, guid: 89d6fd6f774b2704991de6383660894b, type: 2}
   xpBarFill: {fileID: 4782780546768085113}
   txtXP: {fileID: 7570947310982022949}

@@ -1,7 +1,7 @@
 using UnityEngine;
 using TMPro;
 
-public class PlayerDeathScreen : PlayerBoundUI
+public class DeathScreen : PlayerBoundUI
 {
     [Header("References")]
     public GameObject deathPanel;

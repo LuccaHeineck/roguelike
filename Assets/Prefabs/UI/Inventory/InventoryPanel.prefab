@@ -1162,12 +1162,12 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2a07255eaeed0f649904cb96c284c89d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UIInventory
+  m_EditorClassIdentifier: Assembly-CSharp::InventoryPanel
   playerReference: {fileID: 11400000, guid: 89d6fd6f774b2704991de6383660894b, type: 2}
   defaultSlotSprite: {fileID: 4584038428357148285, guid: 5614896276c62f34b867c545459e0222, type: 3}
-  UIItemPrefab: {fileID: 5690556120564229404, guid: 76f05d8806727d04e87f6836928bd12f, type: 3}
-  UIInventoryGrid: {fileID: 4064663235469229846}
-  UIDescription: {fileID: 6363780640207222256}
+  slotPrefab: {fileID: 5690556120564229404, guid: 76f05d8806727d04e87f6836928bd12f, type: 3}
+  slotGrid: {fileID: 4064663235469229846}
+  descriptionPanel: {fileID: 6363780640207222256}
 --- !u!1 &3130938031844912622
 GameObject:
   m_ObjectHideFlags: 0
@@ -1496,7 +1496,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b217514c70bff7d48ae68a3114d334a2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UIStats
+  m_EditorClassIdentifier: Assembly-CSharp::StatsPanel
   playerReference: {fileID: 11400000, guid: 89d6fd6f774b2704991de6383660894b, type: 2}
   leftList: {fileID: 3161684541154700420}
   rightList: {fileID: 4973388109756902052}
@@ -1637,7 +1637,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 995e5dcea4292bb49818c80226f7ebbe, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UIHPBar
+  m_EditorClassIdentifier: Assembly-CSharp::HPBar
   playerReference: {fileID: 11400000, guid: 89d6fd6f774b2704991de6383660894b, type: 2}
   hpBarFill: {fileID: 3203400410148989562}
   txtHP: {fileID: 2529064027747172209}
@@ -3344,8 +3344,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 580c0173c7442744294458325f63dcfe, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UIDescription
-  UIInv: {fileID: 3943793615203467661}
+  m_EditorClassIdentifier: Assembly-CSharp::DescriptionPanel
+  inventoryPanel: {fileID: 3943793615203467661}
   itemImage: {fileID: 7781398974898201900}
   itemTitle: {fileID: 1502740964202533681}
   itemDescription: {fileID: 1036093929059239894}
@@ -4666,7 +4666,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b54fef2ba47e5d14aa5eb46b41343c5e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::XPBarUI
+  m_EditorClassIdentifier: Assembly-CSharp::XPBar
   playerReference: {fileID: 11400000, guid: 89d6fd6f774b2704991de6383660894b, type: 2}
   xpBarFill: {fileID: 2771369944022931212}
   txtXP: {fileID: 6105258698691226947}

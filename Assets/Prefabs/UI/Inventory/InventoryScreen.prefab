@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2363302455312161320}
   - component: {fileID: 6968802749657386150}
   m_Layer: 5
-  m_Name: InventoryMenu
+  m_Name: InventoryScreen
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -48,8 +48,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4bc02701f2312e459efc5694e00706e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UIInventoryControl
-  UIInventory: {fileID: 8476224418019651573}
+  m_EditorClassIdentifier: Assembly-CSharp::InventoryScreen
+  inventoryPanel: {fileID: 8476224418019651573}
 --- !u!1001 &4835373236082814584
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -778,4 +778,4 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2a07255eaeed0f649904cb96c284c89d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UIInventory
+  m_EditorClassIdentifier: Assembly-CSharp::InventoryPanel

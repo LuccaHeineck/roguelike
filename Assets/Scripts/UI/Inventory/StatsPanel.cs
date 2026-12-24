@@ -2,7 +2,7 @@ using System;
 using TMPro;
 using UnityEngine;
 
-public class UIStats : PlayerBoundUI
+public class StatsPanel : PlayerBoundUI
 {
     private PlayerStats playerStats;
     [SerializeField] private TMP_Text leftList, rightList;

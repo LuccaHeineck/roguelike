@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PauseMenuController : MonoBehaviour
+public class PauseScreen : MonoBehaviour
 {
     [SerializeField] private GameObject pausePanel;
 

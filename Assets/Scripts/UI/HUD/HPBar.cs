@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-public class UIHPBar : PlayerBoundUI
+public class HPBar : PlayerBoundUI
 {
     [Header("References")]
     public Image hpBarFill;

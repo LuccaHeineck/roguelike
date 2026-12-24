@@ -1,13 +1,13 @@
-// ItemSelectionScreen.cs
+// ItemSelectScreen.cs
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
 
-public class ItemSelectionScreen : MonoBehaviour
+public class ItemSelectScreen : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private GameObject screenRoot;
-    [SerializeField] private ItemCardUI[] cards;         // arrasta os 3 cards aqui
+    [SerializeField] private ItemCard[] cards;         // arrasta os 3 cards aqui
     [SerializeField] private PlayerReference playerReference;
 
     [Header("Item pool")]
@@ -22,14 +22,14 @@ public class ItemSelectionScreen : MonoBehaviour
     {
         if (screenRoot == null)
         {
-            Debug.LogError("[ItemSelectionScreen] screenRoot was not assigned.");
+            Debug.LogError("[ItemSelectScreen] screenRoot was not assigned.");
             return;
         }
 
         // Se screenRoot for este mesmo objeto, desativar ele aqui mata o Update e o atalho B nunca dispara.
         if (screenRoot == gameObject)
         {
-            Debug.LogWarning("[ItemSelectionScreen] screenRoot points to the same object as the script. Use a child/panel as root so it can be opened with B.");
+            Debug.LogWarning("[ItemSelectScreen] screenRoot points to the same object as the script. Use a child/panel as root so it can be opened with B.");
             return;
         }
 
@@ -55,19 +55,19 @@ public class ItemSelectionScreen : MonoBehaviour
 
         if (screenRoot == null)
         {
-            Debug.LogWarning("[ItemSelectionScreen] screenRoot is null.");
+            Debug.LogWarning("[ItemSelectScreen] screenRoot is null.");
             return;
         }
 
         if (playerReference.Player == null)
         {
-            Debug.LogWarning("[ItemSelectionScreen] No player in the scene to receive the item.");
+            Debug.LogWarning("[ItemSelectScreen] No player in the scene to receive the item.");
             return;
         }
 
         if (cards == null || cards.Length == 0)
         {
-            Debug.LogWarning("[ItemSelectionScreen] No card was assigned.");
+            Debug.LogWarning("[ItemSelectScreen] No card was assigned.");
             return;
         }
 
@@ -85,7 +85,7 @@ public class ItemSelectionScreen : MonoBehaviour
         {
             if (cards[i] == null)
             {
-                Debug.LogWarning($"[ItemSelectionScreen] Card {i} is null.");
+                Debug.LogWarning($"[ItemSelectScreen] Card {i} is null.");
                 continue;
             }
 
@@ -102,7 +102,7 @@ public class ItemSelectionScreen : MonoBehaviour
     {
         if (itemData == null)
         {
-            Debug.LogWarning("[ItemSelectionScreen] The selected item is null.");
+            Debug.LogWarning("[ItemSelectScreen] The selected item is null.");
             return;
         }
 
@@ -110,7 +110,7 @@ public class ItemSelectionScreen : MonoBehaviour
 
         if (player == null || !player.TryGetComponent(out PlayerInventory inventory))
         {
-            Debug.LogWarning("[ItemSelectionScreen] The player has no inventory to receive the selected item.");
+            Debug.LogWarning("[ItemSelectScreen] The player has no inventory to receive the selected item.");
             return;
         }
 

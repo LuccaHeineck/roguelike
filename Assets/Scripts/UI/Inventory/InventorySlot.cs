@@ -5,7 +5,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-public class UIItem : MonoBehaviour
+public class InventorySlot : MonoBehaviour
 {
     [SerializeField] private GameObject itemSelector;
     [SerializeField] private GameObject itemMarker;
@@ -17,7 +17,7 @@ public class UIItem : MonoBehaviour
     [SerializeField] private GameObject backgroundQuantityText;
     [SerializeField] private TMP_Text quantityText;
 
-    public event Action<UIItem>
+    public event Action<InventorySlot>
     OnItemClicked, OnItemRightClicked, OnPointerExitItem;
     private bool empty = true;
 
@@ -100,7 +100,7 @@ public class UIItem : MonoBehaviour
     }
 
     // Arrastar itens ainda não existe; ao implementar, reative os eventos e os métodos abaixo
-    // public event Action<UIItem> OnItemDroppedOn, OnItemBeginDrag, OnItemEndDrag;
+    // public event Action<InventorySlot> OnItemDroppedOn, OnItemBeginDrag, OnItemEndDrag;
 
     // public void OnBeginDrag()
     // {
