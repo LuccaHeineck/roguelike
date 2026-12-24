@@ -5,12 +5,12 @@ using System.Collections.Generic;
 
 public class ItemSelectionScreen : MonoBehaviour
 {
-    [Header("Referências")]
+    [Header("References")]
     [SerializeField] private GameObject screenRoot;
     [SerializeField] private ItemCardUI[] cards;         // arrasta os 3 cards aqui
-    [SerializeField] private PlayerInventory inventory;
+    [SerializeField] private PlayerReference playerReference;
 
-    [Header("Pool de itens")]
+    [Header("Item pool")]
     [SerializeField] private List<ItemData> itemPool;      // arrasta todos os ItemData aqui
 
     [Header("Debug Input")]
@@ -22,14 +22,14 @@ public class ItemSelectionScreen : MonoBehaviour
     {
         if (screenRoot == null)
         {
-            Debug.LogError("[ItemSelectionScreen] screenRoot nao foi atribuido.");
+            Debug.LogError("[ItemSelectionScreen] screenRoot was not assigned.");
             return;
         }
 
         // Se screenRoot for este mesmo objeto, desativar ele aqui mata o Update e o atalho B nunca dispara.
         if (screenRoot == gameObject)
         {
-            Debug.LogWarning("[ItemSelectionScreen] screenRoot aponta para o mesmo objeto do script. Use um filho/painel como root para poder abrir com B.");
+            Debug.LogWarning("[ItemSelectionScreen] screenRoot points to the same object as the script. Use a child/panel as root so it can be opened with B.");
             return;
         }
 
@@ -55,23 +55,19 @@ public class ItemSelectionScreen : MonoBehaviour
 
         if (screenRoot == null)
         {
-            Debug.LogWarning("[ItemSelectionScreen] screenRoot esta nulo.");
+            Debug.LogWarning("[ItemSelectionScreen] screenRoot is null.");
             return;
         }
 
-        if (inventory == null)
+        if (playerReference.Player == null)
         {
-            inventory = FindFirstObjectByType<PlayerInventory>();
-            if (inventory == null)
-            {
-                Debug.LogWarning("[ItemSelectionScreen] PlayerInventory nao encontrado para receber o item selecionado.");
-                return;
-            }
+            Debug.LogWarning("[ItemSelectionScreen] No player in the scene to receive the item.");
+            return;
         }
 
         if (cards == null || cards.Length == 0)
         {
-            Debug.LogWarning("[ItemSelectionScreen] Nenhum card foi atribuido.");
+            Debug.LogWarning("[ItemSelectionScreen] No card was assigned.");
             return;
         }
 
@@ -79,7 +75,7 @@ public class ItemSelectionScreen : MonoBehaviour
 
         if (itemPool == null || itemPool.Count < cardCount)
         {
-            Debug.LogWarning($"Pool de itens precisa ter pelo menos {cardCount} itens.");
+            Debug.LogWarning($"The item pool needs at least {cardCount} items.");
             return;
         }
 
@@ -89,7 +85,7 @@ public class ItemSelectionScreen : MonoBehaviour
         {
             if (cards[i] == null)
             {
-                Debug.LogWarning($"[ItemSelectionScreen] Card {i} esta nulo.");
+                Debug.LogWarning($"[ItemSelectionScreen] Card {i} is null.");
                 continue;
             }
 
@@ -106,18 +102,20 @@ public class ItemSelectionScreen : MonoBehaviour
     {
         if (itemData == null)
         {
-            Debug.LogWarning("[ItemSelectionScreen] Item selecionado veio nulo.");
+            Debug.LogWarning("[ItemSelectionScreen] The selected item is null.");
             return;
         }
 
-        if (inventory == null)
+        PlayerControl player = playerReference.Player;
+
+        if (player == null || !player.TryGetComponent(out PlayerInventory inventory))
         {
-            Debug.LogWarning("[ItemSelectionScreen] Inventory nulo ao selecionar item.");
+            Debug.LogWarning("[ItemSelectionScreen] The player has no inventory to receive the selected item.");
             return;
         }
 
         inventory.TryAddItem(itemData, 1);
-        Debug.Log($"[SELECIONADO] {itemData.ItemName}");
+        Debug.Log($"[SELECTED] {itemData.ItemName}");
 
         Close();
 

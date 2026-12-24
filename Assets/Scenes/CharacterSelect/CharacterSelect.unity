@@ -131,7 +131,7 @@ GameObject:
   - component: {fileID: 96006228}
   - component: {fileID: 96006227}
   m_Layer: 5
-  m_Name: txtNomeFaccao
+  m_Name: txtFactionName
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -306,11 +306,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c0a10da40afbaf84a95b3d36f4be05fb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GradienteHover
-  velocidade: 3
-  intensidade: 0.3
-  largura: 1
-  cor: {r: 1, g: 1, b: 1, a: 1}
+  m_EditorClassIdentifier: Assembly-CSharp::HoverGradient
+  falloff: 3
+  intensity: 0.3
+  width: 1
+  color: {r: 1, g: 1, b: 1, a: 1}
 --- !u!114 &117354837
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -362,7 +362,7 @@ GameObject:
   - component: {fileID: 136011922}
   - component: {fileID: 136011920}
   m_Layer: 5
-  m_Name: txtNome
+  m_Name: txtName
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -520,7 +520,7 @@ GameObject:
   - component: {fileID: 312682789}
   - component: {fileID: 312682787}
   m_Layer: 5
-  m_Name: TxtDescricao
+  m_Name: TxtDescription
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -773,8 +773,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 320305997}
-        m_TargetAssemblyTypeName: PersonagemCard, Assembly-CSharp
-        m_MethodName: AoClicar
+        m_TargetAssemblyTypeName: CharacterCard, Assembly-CSharp
+        m_MethodName: OnClick
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -833,9 +833,9 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c3ea3630a1ca45f478e89f9f5eb88b20, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PersonagemCard
-  imgPersonagem: {fileID: 859373964}
-  txtNome: {fileID: 1107509609}
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterCard
+  imgCharacter: {fileID: 859373964}
+  txtName: {fileID: 1107509609}
 --- !u!114 &320305998
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1047,7 +1047,7 @@ GameObject:
   - component: {fileID: 358462661}
   - component: {fileID: 358462660}
   m_Layer: 5
-  m_Name: btnJogar
+  m_Name: btnPlay
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1098,7 +1098,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f08b6a9df9d0e5e4b8eb221ec5a9ec62, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DesselecionarBotao
+  m_EditorClassIdentifier: Assembly-CSharp::DeselectButton
 --- !u!114 &358462662
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1145,7 +1145,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1410830625}
         m_TargetAssemblyTypeName: CharacterSelectController, Assembly-CSharp
-        m_MethodName: BotaoConfirmar
+        m_MethodName: OnConfirmClicked
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1282,7 +1282,7 @@ GameObject:
   - component: {fileID: 551854116}
   - component: {fileID: 551854115}
   m_Layer: 5
-  m_Name: PanelArma
+  m_Name: WeaponPanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1367,7 +1367,7 @@ GameObject:
   - component: {fileID: 644477160}
   - component: {fileID: 644477159}
   m_Layer: 5
-  m_Name: txtNome
+  m_Name: txtName
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1504,7 +1504,7 @@ GameObject:
   - component: {fileID: 730164819}
   - component: {fileID: 730164820}
   m_Layer: 5
-  m_Name: ImgArma
+  m_Name: ImgWeapon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1579,7 +1579,7 @@ GameObject:
   - component: {fileID: 802278732}
   - component: {fileID: 802278731}
   m_Layer: 5
-  m_Name: ImgPersonagem
+  m_Name: ImgCharacter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1654,7 +1654,7 @@ GameObject:
   - component: {fileID: 859373965}
   - component: {fileID: 859373964}
   m_Layer: 5
-  m_Name: ImgPersonagem
+  m_Name: ImgCharacter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1729,7 +1729,7 @@ GameObject:
   - component: {fileID: 1004216412}
   - component: {fileID: 1004216411}
   m_Layer: 5
-  m_Name: ImgPersonagem
+  m_Name: ImgCharacter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2014,7 +2014,7 @@ GameObject:
   - component: {fileID: 1107509610}
   - component: {fileID: 1107509609}
   m_Layer: 5
-  m_Name: txtNome
+  m_Name: txtName
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2189,11 +2189,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c0a10da40afbaf84a95b3d36f4be05fb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GradienteHover
-  velocidade: 3
-  intensidade: 0.3
-  largura: 1
-  cor: {r: 0.64705884, g: 0.1882353, b: 0.1882353, a: 1}
+  m_EditorClassIdentifier: Assembly-CSharp::HoverGradient
+  falloff: 3
+  intensity: 0.3
+  width: 1
+  color: {r: 0.64705884, g: 0.1882353, b: 0.1882353, a: 1}
 --- !u!114 &1120940428
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2245,7 +2245,7 @@ GameObject:
   - component: {fileID: 1139333213}
   - component: {fileID: 1139333214}
   m_Layer: 5
-  m_Name: TxtDescricaoArma
+  m_Name: TxtWeaponDescription
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2402,7 +2402,7 @@ GameObject:
   - component: {fileID: 1180099521}
   - component: {fileID: 1180099520}
   m_Layer: 5
-  m_Name: txtNome
+  m_Name: txtName
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2970,8 +2970,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1307240712}
-        m_TargetAssemblyTypeName: PersonagemCard, Assembly-CSharp
-        m_MethodName: AoClicar
+        m_TargetAssemblyTypeName: CharacterCard, Assembly-CSharp
+        m_MethodName: OnClick
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3030,9 +3030,9 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c3ea3630a1ca45f478e89f9f5eb88b20, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PersonagemCard
-  imgPersonagem: {fileID: 802278731}
-  txtNome: {fileID: 1180099520}
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterCard
+  imgCharacter: {fileID: 802278731}
+  txtName: {fileID: 1180099520}
 --- !u!114 &1307240713
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3060,7 +3060,7 @@ GameObject:
   - component: {fileID: 1355481239}
   - component: {fileID: 1355481237}
   m_Layer: 5
-  m_Name: ImgPersonagem
+  m_Name: ImgCharacter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3154,7 +3154,7 @@ GameObject:
   - component: {fileID: 1410830626}
   - component: {fileID: 1410830625}
   m_Layer: 0
-  m_Name: PersonagemSelectManager
+  m_Name: CharacterSelectManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3172,22 +3172,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0709c9cf45702a43b25654be9337f6a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterSelectController
-  faccoes:
+  factions:
   - {fileID: 11400000, guid: 51fd905112375554d9d1109a826d80c3, type: 2}
   - {fileID: 11400000, guid: 74c7c85ee848ad841af4ec474be574cb, type: 2}
-  txtNomeFaccao: {fileID: 96006227}
+  txtFactionName: {fileID: 96006227}
   cards:
   - {fileID: 320305997}
   - {fileID: 1307240712}
   - {fileID: 2124300069}
-  btnJogar: {fileID: 358462662}
-  painelDireito: {fileID: 2073623559}
-  imgPersonagem: {fileID: 1355481239}
-  txtNomePersonagem: {fileID: 136011922}
-  txtDescricaoPersonagem: {fileID: 312682789}
-  imgArma: {fileID: 730164820}
-  txtNomeArma: {fileID: 1940437927}
-  txtDescricaoArma: {fileID: 1139333213}
+  btnPlay: {fileID: 358462662}
+  rightPanel: {fileID: 2073623559}
+  imgCharacter: {fileID: 1355481239}
+  txtCharacterName: {fileID: 136011922}
+  txtCharacterDescription: {fileID: 312682789}
+  imgWeapon: {fileID: 730164820}
+  txtWeaponName: {fileID: 1940437927}
+  txtWeaponDescription: {fileID: 1139333213}
 --- !u!4 &1410830626
 Transform:
   m_ObjectHideFlags: 0
@@ -3387,7 +3387,7 @@ GameObject:
   - component: {fileID: 1612622741}
   - component: {fileID: 1612622742}
   m_Layer: 5
-  m_Name: PanelEsquerdo
+  m_Name: LeftPanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3592,7 +3592,7 @@ GameObject:
   - component: {fileID: 1774751924}
   - component: {fileID: 1774751923}
   m_Layer: 5
-  m_Name: btnVoltar
+  m_Name: btnBack
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3643,7 +3643,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f08b6a9df9d0e5e4b8eb221ec5a9ec62, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DesselecionarBotao
+  m_EditorClassIdentifier: Assembly-CSharp::DeselectButton
 --- !u!114 &1774751925
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3690,7 +3690,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1410830625}
         m_TargetAssemblyTypeName: CharacterSelectController, Assembly-CSharp
-        m_MethodName: BotaoVoltar
+        m_MethodName: OnBackClicked
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3721,7 +3721,7 @@ GameObject:
   - component: {fileID: 1940437927}
   - component: {fileID: 1940437925}
   m_Layer: 5
-  m_Name: TxtNomeArma
+  m_Name: TxtWeaponName
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3878,7 +3878,7 @@ GameObject:
   - component: {fileID: 2070934240}
   - component: {fileID: 2070934239}
   m_Layer: 5
-  m_Name: PanelTextoArma
+  m_Name: WeaponTextPanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3962,7 +3962,7 @@ GameObject:
   - component: {fileID: 2073623560}
   - component: {fileID: 2073623561}
   m_Layer: 5
-  m_Name: PanelDireito
+  m_Name: RightPanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4125,8 +4125,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 2124300069}
-        m_TargetAssemblyTypeName: PersonagemCard, Assembly-CSharp
-        m_MethodName: AoClicar
+        m_TargetAssemblyTypeName: CharacterCard, Assembly-CSharp
+        m_MethodName: OnClick
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4185,9 +4185,9 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c3ea3630a1ca45f478e89f9f5eb88b20, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PersonagemCard
-  imgPersonagem: {fileID: 1004216411}
-  txtNome: {fileID: 644477159}
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterCard
+  imgCharacter: {fileID: 1004216411}
+  txtName: {fileID: 644477159}
 --- !u!114 &2124300070
 MonoBehaviour:
   m_ObjectHideFlags: 0

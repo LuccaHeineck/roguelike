@@ -4,92 +4,92 @@ using TMPro;
 
 public class CharacterSelectController : MonoBehaviour
 {
-    [Header("Todas as facções — mesma lista do CharacterSelect")]
-    public FaccaoData[] faccoes;
+    [Header("All factions — same list as FactionSelect")]
+    public FactionData[] factions;
 
     [Header("UI — Header")]
-    public TextMeshProUGUI txtNomeFaccao;
+    public TextMeshProUGUI txtFactionName;
 
-    [Header("UI — Cards de personagem (3 slots)")]
-    public PersonagemCard[] cards;
+    [Header("UI — Character cards (3 slots)")]
+    public CharacterCard[] cards;
 
-    [Header("UI — Botões")]
-    public UnityEngine.UI.Button btnJogar;
+    [Header("UI — Buttons")]
+    public UnityEngine.UI.Button btnPlay;
 
-    [Header("UI — Painel Direito")]
-    public GameObject painelDireito;
-    public Image imgPersonagem;
-    public TextMeshProUGUI txtNomePersonagem;
-    public TextMeshProUGUI txtDescricaoPersonagem;
-    public Image imgArma;
-    public TextMeshProUGUI txtNomeArma;
-    public TextMeshProUGUI txtDescricaoArma;
+    [Header("UI — Right Panel")]
+    public GameObject rightPanel;
+    public Image imgCharacter;
+    public TextMeshProUGUI txtCharacterName;
+    public TextMeshProUGUI txtCharacterDescription;
+    public Image imgWeapon;
+    public TextMeshProUGUI txtWeaponName;
+    public TextMeshProUGUI txtWeaponDescription;
 
-    private FaccaoData faccaoAtual;
-    private int personagemSelecionado = -1;
+    private FactionData currentFaction;
+    private int selectedCharacter = -1;
 
     void Start()
     {
         // Lê a facção que o jogador escolheu na tela anterior
-        int indiceFaccao = PlayerPrefs.GetInt("FaccaoEscolhida", 0);
+        int factionIndex = PlayerPrefs.GetInt("SelectedFaction", 0);
 
-        if (indiceFaccao < faccoes.Length)
-            faccaoAtual = faccoes[indiceFaccao];
+        if (factionIndex < factions.Length)
+            currentFaction = factions[factionIndex];
 
-        painelDireito.SetActive(false); // começa oculto
-        btnJogar.interactable = false;
-        AtualizarUI();
+        rightPanel.SetActive(false); // começa oculto
+        btnPlay.interactable = false;
+        UpdateUI();
     }
 
-    void AtualizarUI()
+    void UpdateUI()
     {
-        if (faccaoAtual == null) return;
+        if (currentFaction == null) return;
 
-        txtNomeFaccao.text = faccaoAtual.nomeFaccao;
+        txtFactionName.text = currentFaction.factionName;
 
         for (int i = 0; i < cards.Length; i++)
         {
-            if (i < faccaoAtual.personagens.Length && faccaoAtual.personagens[i] != null)
+            if (i < currentFaction.characters.Length && currentFaction.characters[i] != null)
             {
-                cards[i].Preencher(faccaoAtual.personagens[i], SelecionarPersonagem, i);
+                cards[i].Fill(currentFaction.characters[i], SelectCharacter, i);
             }
             else
-                cards[i].Limpar();
+                cards[i].Clear();
         }
     }
 
-    // Chamado pelo PersonagemCard ao ser clicado
-    public void SelecionarPersonagem(int indice)
+    // Chamado pelo CharacterCard ao ser clicado
+    public void SelectCharacter(int index)
     {
-        personagemSelecionado = indice;
-        PersonagemData p = faccaoAtual.personagens[indice];
+        selectedCharacter = index;
+        CharacterData p = currentFaction.characters[index];
 
-        painelDireito.SetActive(true);
-        btnJogar.interactable = true;
+        rightPanel.SetActive(true);
+        btnPlay.interactable = true;
 
-        txtNomePersonagem.text = p.nomePersonagem;
-        txtDescricaoPersonagem.text = p.descricao;
-        txtNomeArma.text = p.nomeArma;
-        txtDescricaoArma.text = p.descricaoArma;
+        txtCharacterName.text = p.characterName;
+        txtCharacterDescription.text = p.description;
+        txtWeaponName.text = p.weaponName;
+        txtWeaponDescription.text = p.weaponDescription;
 
-        if (p.imagem != null)
-            imgPersonagem.sprite = p.imagem;
+        if (p.image != null)
+            imgCharacter.sprite = p.image;
 
-        if (p.iconeArma != null)
-            imgArma.sprite = p.iconeArma;
+        if (p.weaponIcon != null)
+            imgWeapon.sprite = p.weaponIcon;
     }
 
-    public void BotaoConfirmar()
+    public void OnConfirmClicked()
     {
-        if (personagemSelecionado == -1)
+        if (selectedCharacter == -1)
         {
             return;
         }
-        PlayerPrefs.SetInt("PersonagemEscolhido", personagemSelecionado);
-        LevelLoader.Instance.LoadScene("testeOne");
+        PlayerPrefs.SetInt("SelectedCharacter", selectedCharacter);
+        LevelLoader.Instance.LoadScene("TestOne");
     }
 
-    public void BotaoVoltar()
+    public void OnBackClicked()
     {
         LevelLoader.Instance.LoadScene("FactionSelect");
     }

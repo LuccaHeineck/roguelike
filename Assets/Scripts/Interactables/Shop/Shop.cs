@@ -26,10 +26,10 @@ public class Shop : MonoBehaviour, IInteractable
 
     private void openShop()
     {
-        Debug.Log("Abriu a loja!");
+        Debug.Log("Shop opened!");
     }
 
     public void ActivatePopUp() => interactionPopUp.SetActive(true);
-    public void DesactivatePopUp() => interactionPopUp.SetActive(false);
+    public void DeactivatePopUp() => interactionPopUp.SetActive(false);
 
 }

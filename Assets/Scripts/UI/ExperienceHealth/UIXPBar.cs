@@ -2,79 +2,50 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-public class UIXPBar : MonoBehaviour
+public class UIXPBar : PlayerBoundUI
 {
-    [Header("Referências")]
-    public Experience experience;
+    [Header("References")]
+    private Experience experience;
     public Image xpBarFill;
     public TextMeshProUGUI txtXP;
-    public TextMeshProUGUI txtNivel;
+    public TextMeshProUGUI txtLevel;
 
-    private CanvasGroup canvasGroup;
-    private UIInventory inventory;
-    private bool isInventoryBar;
-
-    private void Awake()
+    protected override void Bind(PlayerControl player)
     {
-        isInventoryBar = GetComponentInParent<UIInventory>(true) != null;
-
-        if (!isInventoryBar)
-        {
-            canvasGroup = GetComponent<CanvasGroup>();
-            if (canvasGroup == null)
-                canvasGroup = gameObject.AddComponent<CanvasGroup>();
-        }
+        experience = player.GetComponent<Experience>();
+        experience.OnLevelUp += UpdateLevel;
+        UpdateLevel(experience.Level);
     }
 
-    private void OnEnable()
+    protected override void Unbind(PlayerControl player)
     {
-        experience.OnLevelUp += AtualizarNivel;
-        txtNivel.text = $"{experience.Nivel}";
-    }
-
-    private void OnDisable()
-    {
-        experience.OnLevelUp -= AtualizarNivel;
+        experience.OnLevelUp -= UpdateLevel;
+        experience = null;
     }
 
     private void Update()
     {
-        AtualizarVisibilidade();
-        AtualizarBarra();
+        UpdateBar();
     }
 
-    private void AtualizarVisibilidade()
-    {
-        if (isInventoryBar) return;
-
-        bool inventarioAberto = inventory != null && inventory.IsVisible();
-        bool jogando = GameManager.Instance.CurrentState == GameManager.GameState.Playing;
-
-        canvasGroup.alpha = (jogando && !inventarioAberto) ? 1f : 0f;
-    }
-
-    private void AtualizarBarra()
+    private void UpdateBar()
     {
         if (experience == null) return;
 
-        float progresso = (float)experience.XpAtual / experience.XpNecessario;
-        xpBarFill.fillAmount = progresso;
+        float progress = (float)experience.CurrentXp / experience.RequiredXp;
+        xpBarFill.fillAmount = progress;
 
-        txtXP.text = $"{experience.XpAtual}/{experience.XpNecessario}";
+        txtXP.text = $"{experience.CurrentXp}/{experience.RequiredXp}";
     }
 
 
-    public void AtualizarNivel(int novoNivel)
+    public void UpdateLevel(int newLevel)
     {
-        txtNivel.text = $"{novoNivel}";
+        txtLevel.text = $"{newLevel}";
     }
 
     private void Start()
     {
-        if (!isInventoryBar)
-            inventory = FindFirstObjectByType<UIInventory>(FindObjectsInactive.Include);
-
-        txtNivel.text = $"{experience.Nivel}";
-        AtualizarBarra();
+        UpdateBar();
     }
 }

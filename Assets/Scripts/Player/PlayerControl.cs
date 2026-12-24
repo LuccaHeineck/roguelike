@@ -6,6 +6,8 @@ public class PlayerControl : MonoBehaviour
 {
     private const float moveInputDeadZoneSqr = 0.0001f;
 
+    [SerializeField] private PlayerReference playerReference;
+
     [Header("Movement")]
     [SerializeField] private float dashDistance = 15f;
     [SerializeField] private float dashDuration = 0.15f;
@@ -39,6 +41,11 @@ public class PlayerControl : MonoBehaviour
 
     void Awake()
     {
+        Rb = GetComponent<Rigidbody2D>();
+        Animator = GetComponent<Animator>();
+        Stats = GetComponent<PlayerStats>();
+        Health = GetComponent<Health>();
+
         StateMachine = new StateMachine();
 
         IdleState = new PlayerIdleState(this);
@@ -47,14 +54,19 @@ public class PlayerControl : MonoBehaviour
         DashState = new PlayerDashState(this);
     }
 
+    void OnEnable()
+    {
+        playerReference.Register(this);
+    }
+
+    void OnDisable()
+    {
+        playerReference.Unregister(this);
+    }
+
     void Start()
     {
-        Rb = GetComponent<Rigidbody2D>();
-        Animator = GetComponent<Animator>();
-        Stats = GetComponent<PlayerStats>();
-
         Rb.interpolation = RigidbodyInterpolation2D.Interpolate;
-
         StateMachine.ChangeState(IdleState);
     }
 

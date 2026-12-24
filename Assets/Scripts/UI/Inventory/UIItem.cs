@@ -18,7 +18,7 @@ public class UIItem : MonoBehaviour
     [SerializeField] private TMP_Text quantityText;
 
     public event Action<UIItem>
-    OnItemClicked, OnItemRightClicked, OnItemDroppedOn, OnItemBeginDrag, OnItemEndDrag, OnPointerExitItem;
+    OnItemClicked, OnItemRightClicked, OnPointerExitItem;
     private bool empty = true;
 
     public void Awake()
@@ -26,9 +26,9 @@ public class UIItem : MonoBehaviour
         image = item.GetComponent<Image>();
 
         ResetData();
-        desactivateMarker();
-        desactivateSelector();
-        desactivateBackground();
+        deactivateMarker();
+        deactivateSelector();
+        deactivateBackground();
     }
 
     // ======================================================
@@ -47,6 +47,8 @@ public class UIItem : MonoBehaviour
         this.description = itemInv.ItemDescription;
         this.effects = itemInv.ItemEffectText;
         this.image.sprite = itemInv.ItemSprite;
+
+        this.backgroundQuantityText.SetActive(stack.Quantity > 1);
     }
 
     public void ResetData()
@@ -55,37 +57,16 @@ public class UIItem : MonoBehaviour
         empty = true;
     }
 
-    public void ConvertItemIntoUIItem(InventoryStack stack)
-    {
-        ItemData item = stack.Item;
-
-        this.ID = item.ItemId;
-        this.title = item.ItemName;
-        this.quantityText.text = stack.Quantity.ToString();
-        this.description = item.ItemDescription;
-        this.effects = item.ItemEffectText;
-        this.image.sprite = item.ItemSprite;
-    }
-
-    public void UpdateData(InventoryStack stack)
-    {
-        this.quantityText.text = stack.Quantity.ToString();
-        if (this.quantityText.text != "1")
-            activateBackground();
-    }
-
     // ======================================================
 
     public void selectItemFromInventory() => this.activateSelector();
 
     public void activateSelector() => this.itemSelector.gameObject.SetActive(true);
-    public void desactivateSelector() => this.itemSelector.gameObject.SetActive(false);
+    public void deactivateSelector() => this.itemSelector.gameObject.SetActive(false);
 
     public void activateMarker() => this.itemMarker.gameObject.SetActive(true);
-    public void desactivateMarker() => this.itemMarker.gameObject.SetActive(false);
-
-    private void activateBackground() => this.backgroundQuantityText.SetActive(true);
-    private void desactivateBackground() => this.backgroundQuantityText.SetActive(false);
+    public void deactivateMarker() => this.itemMarker.gameObject.SetActive(false);
+    private void deactivateBackground() => this.backgroundQuantityText.SetActive(false);
 
 
     // ======================================================
@@ -101,7 +82,7 @@ public class UIItem : MonoBehaviour
     {
         if (empty || Mouse.current.leftButton.isPressed || Mouse.current.rightButton.isPressed)
             return;
-        desactivateMarker();
+        deactivateMarker();
         OnPointerExitItem?.Invoke(this);
     }
 
@@ -117,6 +98,9 @@ public class UIItem : MonoBehaviour
             OnItemClicked?.Invoke(this);
 
     }
+
+    // Arrastar itens ainda não existe; ao implementar, reative os eventos e os métodos abaixo
+    // public event Action<UIItem> OnItemDroppedOn, OnItemBeginDrag, OnItemEndDrag;
 
     // public void OnBeginDrag()
     // {

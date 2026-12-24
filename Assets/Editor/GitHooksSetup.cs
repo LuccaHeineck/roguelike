@@ -22,11 +22,11 @@ public static class GitHooksSetup
             process.WaitForExit();
 
             if (process.ExitCode != 0)
-                UnityEngine.Debug.LogWarning("Não foi possível ativar os hooks do Git.");
+                UnityEngine.Debug.LogWarning("Could not enable the Git hooks.");
         }
         catch (System.Exception e)
         {
-            UnityEngine.Debug.LogWarning($"Não foi possível ativar os hooks do Git: {e.Message}");
+            UnityEngine.Debug.LogWarning($"Could not enable the Git hooks: {e.Message}");
         }
     }
 }

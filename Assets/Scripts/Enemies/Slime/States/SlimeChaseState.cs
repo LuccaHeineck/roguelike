@@ -17,7 +17,7 @@ public class SlimeChaseState : IState
         slime.Animator.SetBool("isChasing", true);
 
         slime.Agent.speed = slime.chaseMoveSpeed;
-        slime.Agent.SetDestination(slime.player.position);
+        slime.Agent.SetDestination(slime.Target.position);
     }
 
     public void Update()
@@ -39,7 +39,7 @@ public class SlimeChaseState : IState
         NavMeshPath path = new NavMeshPath();
 
         if (slime.CanSeePlayer())
-            slime.Agent.SetDestination(slime.player.position);
+            slime.Agent.SetDestination(slime.Target.position);
         else
             slime.StartIdle();
     }

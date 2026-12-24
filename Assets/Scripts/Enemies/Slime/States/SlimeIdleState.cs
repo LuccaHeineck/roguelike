@@ -30,7 +30,8 @@ public class SlimeIdleState : IState
 
         timer += Time.deltaTime;
 
-        if (timer >= idleDuration)
+        // um slime pode existir se não tiver pontos de patrulha
+        if (timer >= idleDuration && slime.HasPatrolPoint)
         {
             slime.StartWalk();
             return;

@@ -37,7 +37,7 @@ public class PauseMenuController : MonoBehaviour
 
     public void OpenSettings()
     {
-        Debug.Log("Configurações");
+        Debug.Log("Settings");
     }
 
     public void QuitToMenu()

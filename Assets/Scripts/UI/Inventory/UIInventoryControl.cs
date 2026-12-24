@@ -4,49 +4,23 @@ using UnityEngine.InputSystem;
 public class UIInventoryControl : MonoBehaviour
 {
     [SerializeField] private UIInventory UIInventory;
-    [HideInInspector] public PlayerInventory pInventory;
-    [HideInInspector] public PlayerControl pControl;
-    [HideInInspector] public DamageSource pDamageSource;
-    [HideInInspector] public Health pHealth;
-    [HideInInspector] public PlayerStats pStats;
 
-    [HideInInspector] public int MaxSlots;
+    private void OnEnable() => GameManager.Instance.OnStateChanged += HandleStateChanged;
+    private void OnDisable() => GameManager.Instance.OnStateChanged -= HandleStateChanged;
 
-    void Awake()
+    private void Update()
     {
-        pInventory = GetComponent<PlayerInventory>();
-        pControl = GetComponent<PlayerControl>();
-        pDamageSource = GetComponent<DamageSource>();
-        pHealth = GetComponent<Health>();
-        pStats = GetComponent<PlayerStats>();
-
-        UIInventory.SetInventoryControl(this);
-
-        MaxSlots = pInventory.MaxSlots;
-
-        pInventory.OnInventoryChanged += updateUIInventory;
+        if (Keyboard.current.tabKey.isPressed)
+            GameManager.Instance.OpenInventory();
+        else
+            GameManager.Instance.CloseInventory();
     }
 
-    void Start()
+    private void HandleStateChanged(GameManager.GameState newState)
     {
-        UIInventory.InitializeUIInventory(MaxSlots);
-    }
-
-    void Update()
-    {
-        bool canShow = GameManager.Instance.CurrentState == GameManager.GameState.Playing;
-
-        if (canShow && Keyboard.current.tabKey.isPressed)
-        {
-            if (!UIInventory.IsVisible())
-                UIInventory.ShowInventory();
-            return;
-        }
-
-        if (UIInventory.IsVisible())
+        if (newState == GameManager.GameState.Inventory)
+            UIInventory.ShowInventory();
+        else if (UIInventory.IsVisible())
             UIInventory.HideInventory();
-
     }
-
-    private void updateUIInventory() => UIInventory.UpdateUIInventory();
 }

@@ -169,6 +169,7 @@ GameObject:
   - component: {fileID: 6121378230187879743}
   - component: {fileID: 24079950380958629}
   - component: {fileID: 2155014274791773937}
+  - component: {fileID: 7229808871782995443}
   m_Layer: 7
   m_Name: Slime
   m_TagString: Untagged
@@ -343,19 +344,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b47ac0723eb77dc4b9df2f0e7175326a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  player: {fileID: 0}
+  playerReference: {fileID: 11400000, guid: 89d6fd6f774b2704991de6383660894b, type: 2}
   walkMoveSpeed: 3
   chaseMoveSpeed: 7
   patrolPoints:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
-  agent: {fileID: 0}
-  currentPointIndex: 0
   attackHitbox: {fileID: 4534072169548285112}
   detectionRange: 8
   chasingRange: 10
-  isAttacking: 0
 --- !u!114 &4691016095821019295
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -368,7 +366,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00e64fac96c38464081275aa9354437b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageSource
-  damage: 3
+  baseDamage: 1
 --- !u!114 &6121378230187879743
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -381,7 +379,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23549f5b98c51904aab5ed3705b5066b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 20
+  debugCurrentHealth: 0
+  debugMaxHealth: 0
 --- !u!114 &24079950380958629
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -417,3 +416,17 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 0
+--- !u!114 &7229808871782995443
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7220173918255507538}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d285f5a230be16499ba6fb7cd9a2912, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ExperienceReward
+  playerReference: {fileID: 11400000, guid: 89d6fd6f774b2704991de6383660894b, type: 2}
+  amount: 150

@@ -1,23 +1,16 @@
 using UnityEngine;
 using TMPro;
 
-public class PlayerDeathScreen : MonoBehaviour
+public class PlayerDeathScreen : PlayerBoundUI
 {
-    [Header("Referências")]
-    public Health playerHealth;
+    [Header("References")]
     public GameObject deathPanel;
 
-    private void OnEnable()
-    {
-        playerHealth.OnDeath += MostrarTelaMorte;
-    }
+    protected override void Bind(PlayerControl player) => player.Health.OnDeath += ShowDeathScreen;
 
-    private void OnDisable()
-    {
-        playerHealth.OnDeath -= MostrarTelaMorte;
-    }
+    protected override void Unbind(PlayerControl player) => player.Health.OnDeath -= ShowDeathScreen;
 
-    private void MostrarTelaMorte()
+    private void ShowDeathScreen()
     {
         // Ativa o blur
         GlobalUIBlurController.SetBlurActive(this, true);
@@ -29,7 +22,7 @@ public class PlayerDeathScreen : MonoBehaviour
         GameManager.Instance.TriggerGameOver();
     }
 
-    public void BotaoVoltarMenu()
+    public void OnBackToMenuClicked()
     {
         // Remove o blur
         GlobalUIBlurController.SetBlurActive(this, false);

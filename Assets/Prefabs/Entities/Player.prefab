@@ -402,7 +402,6 @@ GameObject:
   - component: {fileID: 3417906727404026385}
   - component: {fileID: 2881263092270960316}
   - component: {fileID: 6901279677359738688}
-  - component: {fileID: 7499290473648088060}
   - component: {fileID: 2824431243306105113}
   - component: {fileID: 4866638694686460379}
   m_Layer: 0
@@ -762,10 +761,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87e91426bf9d6c846a76b8add64919d4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerControl
-  baseMoveSpeed: 10
-  baseMaxHealth: 10
-  baseDamage: 1
-  baseDefense: 0
+  playerReference: {fileID: 11400000, guid: 89d6fd6f774b2704991de6383660894b, type: 2}
   dashDistance: 5
   dashDuration: 0.15
 --- !u!114 &1219147516959553264
@@ -809,7 +805,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23549f5b98c51904aab5ed3705b5066b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 25
+  debugCurrentHealth: 0
+  debugMaxHealth: 0
 --- !u!114 &2881263092270960316
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -822,10 +819,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0366d6a3498b5924cbb0ce6636153765, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
+  baseMoveSpeed: 10
+  baseMaxHealth: 10
+  baseDamage: 1
+  baseDefense: 0
+  baseAttackSpeed: 1
+  debugCurrentHealth: 0
   debugMoveSpeed: 0
   debugMaxHealth: 0
   debugDefense: 0
   debugDamage: 0
+  debugAttackSpeed: 0
 --- !u!114 &6901279677359738688
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -841,25 +845,6 @@ MonoBehaviour:
   maxSlots: 24
   defaultMaxStackPerItem: 99
   playerStats: {fileID: 2881263092270960316}
---- !u!114 &7499290473648088060
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7220173918255507538}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4bc02701f2312e459efc5694e00706e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UIInventoryControl
-  UIInventory: {fileID: 0}
-  pInventory: {fileID: 0}
-  pControl: {fileID: 0}
-  pDamageSource: {fileID: 0}
-  pHealth: {fileID: 0}
-  pStats: {fileID: 0}
-  MaxSlots: 0
 --- !u!114 &2824431243306105113
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -872,11 +857,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 008ae4d97464310408f6528f53989a68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Experience
-  xpBaseParaPrimeiroNivel: 100
-  multiplicador: 1.4
-  debugNivel: 0
-  debugXpAtual: 0
-  debugXpNecessario: 0
+  baseXpForFirstLevel: 100
+  multiplier: 1.4
+  debugLevel: 0
+  debugCurrentXp: 0
+  debugRequiredXp: 0
 --- !u!114 &4866638694686460379
 MonoBehaviour:
   m_ObjectHideFlags: 0

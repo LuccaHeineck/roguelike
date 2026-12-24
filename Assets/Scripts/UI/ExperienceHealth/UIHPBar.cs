@@ -2,53 +2,40 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-public class UIHPBar : MonoBehaviour
+public class UIHPBar : PlayerBoundUI
 {
-    [Header("Referências")]
-    public PlayerStats playerStats;
+    [Header("References")]
     public Image hpBarFill;
     public TextMeshProUGUI txtHP;
+    private PlayerStats playerStats;
 
-    private void Awake()
+    protected override void Bind(PlayerControl player)
     {
-        if (playerStats != null) return;
-
-        UIInventoryControl inventoryControl = FindFirstObjectByType<UIInventoryControl>();
-        if (inventoryControl != null)
-            playerStats = inventoryControl.pStats;
-
-        if (playerStats == null)
-            playerStats = FindFirstObjectByType<PlayerStats>();
+        playerStats = player.Stats;
+        playerStats.OnHealthChanged += OnHealthChanged;
+        UpdateBar();
     }
 
-    private void OnEnable()
+    protected override void Unbind(PlayerControl player)
     {
-        if (playerStats != null)
-            playerStats.OnHealthChanged += OnHealthChanged;
-
-        AtualizarBarra(); // atualiza ao abrir o inventário
-    }
-
-    private void OnDisable()
-    {
-        if (playerStats != null)
-            playerStats.OnHealthChanged -= OnHealthChanged;
+        playerStats.OnHealthChanged -= OnHealthChanged;
+        playerStats = null;
     }
 
     private void Start()
     {
-        AtualizarBarra();
+        UpdateBar();
     }
 
-    private void AtualizarBarra()
+    private void UpdateBar()
     {
         if (playerStats == null) return;
 
         int currentHealth = playerStats.CurrentHealth;
         int maxHealth = Mathf.Max(1, playerStats.CurrentMaxHealth);
 
-        float progresso = (float)currentHealth / maxHealth;
-        hpBarFill.fillAmount = progresso;
+        float progress = (float)currentHealth / maxHealth;
+        hpBarFill.fillAmount = progress;
 
         if (txtHP != null)
             txtHP.text = $"{currentHealth}/{maxHealth}";
@@ -56,6 +43,6 @@ public class UIHPBar : MonoBehaviour
 
     private void OnHealthChanged(int currentHealth, int maxHealth)
     {
-        AtualizarBarra();
+        UpdateBar();
     }
 }
