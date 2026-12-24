@@ -3,7 +3,7 @@ using System;
 
 public interface IMaxHealthProvider
 {
-    int GetMaxHealth(int baseMaxHealth);
+    int GetMaxHealth();
 }
 
 public interface ICurrentHealthState
@@ -19,7 +19,8 @@ public class Health : MonoBehaviour
 
     private IMaxHealthProvider maxHealthProvider;
     private ICurrentHealthState currentHealthState;
-    private int maxHealth = 10;
+    [Tooltip("Ignorado em quem tem PlayerStats")]
+    [SerializeField] private int baseMaxHealth = 10;
     private int currentHealth;
 
     public int CurrentHealth
@@ -36,9 +37,9 @@ public class Health : MonoBehaviour
             debugMaxHealth = MaxHealth;
         }
     }
-    public int MaxHealth => maxHealthProvider != null
-        ? Mathf.Max(1, maxHealthProvider.GetMaxHealth(maxHealth))
-        : Mathf.Max(1, maxHealth);
+    public int MaxHealth => Mathf.Max(1, maxHealthProvider != null
+        ? maxHealthProvider.GetMaxHealth()
+        : baseMaxHealth);
     public bool IsDead { get; private set; }
     public event Action OnDeath;
     public event Action OnDamage;

@@ -118,7 +118,7 @@ public class PlayerStats : MonoBehaviour, IMaxHealthProvider, ICurrentHealthStat
                 newValue = CurrentMoveSpeed;
                 break;
             case StatType.MaxHealth:
-                CurrentMaxHealth = GetMaxHealth(baseMaxHealth);
+                CurrentMaxHealth = GetMaxHealth();
                 newValue = CurrentMaxHealth;
 
                 if (healthComponent != null)
@@ -173,7 +173,7 @@ public class PlayerStats : MonoBehaviour, IMaxHealthProvider, ICurrentHealthStat
         return dict.TryGetValue(stat, out float value) ? value : 0f;
     }
 
-    public int GetMaxHealth(int baseMaxHealth)
+    public int GetMaxHealth()
     {
         return Mathf.Max(1, Mathf.RoundToInt(GetStat(StatType.MaxHealth, baseMaxHealth)));
     }
@@ -206,23 +206,10 @@ public class PlayerStats : MonoBehaviour, IMaxHealthProvider, ICurrentHealthStat
         };
     }
 
-    public void UpdateDebugStats(
-        float baseMoveSpeed,
-        int baseMaxHealth,
-        int baseDefense,
-        int baseDamage)
-    {
-        debugMoveSpeed = GetStat(StatType.MoveSpeed, baseMoveSpeed);
-        debugMaxHealth = Mathf.RoundToInt(GetStat(StatType.MaxHealth, baseMaxHealth));
-        debugDefense = Mathf.RoundToInt(GetStat(StatType.Defense, baseDefense));
-        debugDamage = Mathf.RoundToInt(GetStat(StatType.Damage, baseDamage));
-        debugAttackSpeed = CurrentAttackSpeed;
-    }
-
     private void refreshCurrentStats()
     {
         CurrentMoveSpeed = GetStat(StatType.MoveSpeed, baseMoveSpeed);
-        CurrentMaxHealth = Mathf.Max(1, Mathf.RoundToInt(GetStat(StatType.MaxHealth, baseMaxHealth)));
+        CurrentMaxHealth = GetMaxHealth();
         CurrentDefense = GetDefense(baseDefense);
         CurrentDamage = GetDamage(baseDamage);
         CurrentAttackSpeed = GetAttackSpeed(baseAttackSpeed);
