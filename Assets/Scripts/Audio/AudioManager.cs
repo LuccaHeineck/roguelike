@@ -1,11 +1,19 @@
 using UnityEngine;
+using UnityEngine.Audio;
 
 public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance { get; private set; }
 
-    private const int SourceCount = 8;
+    // Parâmetros expostos do MainMixer (também usados como chave no PlayerPrefs)
+    public const string MasterVolume = "MasterVolume";
+    public const string MusicVolume = "MusicVolume";
+    public const string SFXVolume = "SFXVolume";
 
+    private const int SourceCount = 8;
+    private const float MinDecibels = -80f;
+
+    private AudioMixer mixer;
     private AudioSource[] sources;
     private int nextSource;
 
@@ -36,6 +44,45 @@ public class AudioManager : MonoBehaviour
             source.spatialBlend = 0f; // som 2D: mesmo volume em qualquer posição
             sources[i] = source;
         }
+
+        mixer = Resources.Load<AudioMixer>("MainMixer");
+        if (mixer == null)
+            Debug.LogWarning("[AudioManager] MainMixer não encontrado em Resources. O controle de volume não vai funcionar.");
+    }
+
+    // No Awake a Unity ignora o SetFloat do mixer, por isso os volumes salvos são aplicados aqui
+    private void Start()
+    {
+        if (Instance != this)
+            return;
+
+        ApplyVolume(MasterVolume, GetVolume(MasterVolume));
+        ApplyVolume(MusicVolume, GetVolume(MusicVolume));
+        ApplyVolume(SFXVolume, GetVolume(SFXVolume));
+    }
+
+    public int GetVolume(string parameter)
+    {
+        return Mathf.Clamp(PlayerPrefs.GetInt(parameter, 100), 0, 100);
+    }
+
+    public void SetVolume(string parameter, int percent)
+    {
+        percent = Mathf.Clamp(percent, 0, 100);
+        PlayerPrefs.SetInt(parameter, percent);
+        ApplyVolume(parameter, percent);
+    }
+
+    private void ApplyVolume(string parameter, int percent)
+    {
+        if (mixer == null)
+            return;
+
+        // O mixer trabalha em decibéis: 100% = 0 dB, 50% ≈ -6 dB, 0% = -80 dB (mudo)
+        float decibels = percent <= 0 ? MinDecibels : 20f * Mathf.Log10(percent / 100f);
+
+        if (!mixer.SetFloat(parameter, decibels))
+            Debug.LogWarning($"[AudioManager] Parâmetro '{parameter}' não está exposto no MainMixer.");
     }
 
     public void Play(SoundData sound)
