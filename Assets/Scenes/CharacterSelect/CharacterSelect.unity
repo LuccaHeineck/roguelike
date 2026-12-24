@@ -586,6 +586,7 @@ GameObject:
   - component: {fileID: 320305994}
   - component: {fileID: 320305993}
   - component: {fileID: 320305997}
+  - component: {fileID: 320305998}
   m_Layer: 5
   m_Name: card_1
   m_TagString: Untagged
@@ -742,6 +743,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PersonagemCard
   imgPersonagem: {fileID: 859373964}
   txtNome: {fileID: 1107509609}
+--- !u!114 &320305998
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 320305991}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd5d59a8344dd544192e035aa882e8dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIButtonSound
+  hoverSound: {fileID: 11400000, guid: ceaa6e3e85045994cb9b478d2534ad3a, type: 2}
+  clickSound: {fileID: 11400000, guid: c564f883bc05faf49ae09ff182e9ca70, type: 2}
 --- !u!1 &437853215
 GameObject:
   m_ObjectHideFlags: 0
@@ -2436,6 +2451,7 @@ GameObject:
   - component: {fileID: 1307240709}
   - component: {fileID: 1307240708}
   - component: {fileID: 1307240712}
+  - component: {fileID: 1307240713}
   m_Layer: 5
   m_Name: card_2
   m_TagString: Untagged
@@ -2592,6 +2608,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PersonagemCard
   imgPersonagem: {fileID: 802278731}
   txtNome: {fileID: 1180099520}
+--- !u!114 &1307240713
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1307240706}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd5d59a8344dd544192e035aa882e8dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIButtonSound
+  hoverSound: {fileID: 11400000, guid: ceaa6e3e85045994cb9b478d2534ad3a, type: 2}
+  clickSound: {fileID: 11400000, guid: c564f883bc05faf49ae09ff182e9ca70, type: 2}
 --- !u!1 &1355481235
 GameObject:
   m_ObjectHideFlags: 0
@@ -3309,6 +3339,7 @@ GameObject:
   - component: {fileID: 2124300066}
   - component: {fileID: 2124300065}
   - component: {fileID: 2124300069}
+  - component: {fileID: 2124300070}
   m_Layer: 5
   m_Name: card_3
   m_TagString: Untagged
@@ -3465,6 +3496,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PersonagemCard
   imgPersonagem: {fileID: 1004216411}
   txtNome: {fileID: 644477159}
+--- !u!114 &2124300070
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2124300063}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd5d59a8344dd544192e035aa882e8dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIButtonSound
+  hoverSound: {fileID: 11400000, guid: ceaa6e3e85045994cb9b478d2534ad3a, type: 2}
+  clickSound: {fileID: 11400000, guid: c564f883bc05faf49ae09ff182e9ca70, type: 2}
 --- !u!1 &2146855419
 GameObject:
   m_ObjectHideFlags: 0
