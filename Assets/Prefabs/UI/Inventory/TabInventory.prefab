@@ -1166,7 +1166,6 @@ MonoBehaviour:
   UIItemPrefab: {fileID: 5690556120564229404, guid: 76f05d8806727d04e87f6836928bd12f, type: 3}
   UIInventoryGrid: {fileID: 4064663235469229846}
   UIDescription: {fileID: 6363780640207222256}
-  UIStats: {fileID: 716752452151526232}
   UIInvControl: {fileID: 0}
   defaultSlotSprite: {fileID: 4584038428357148285, guid: 5614896276c62f34b867c545459e0222, type: 3}
 --- !u!1 &3130938031844912622
@@ -1498,7 +1497,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b217514c70bff7d48ae68a3114d334a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIStats
-  UIInv: {fileID: 3943793615203467661}
+  playerReference: {fileID: 11400000, guid: 89d6fd6f774b2704991de6383660894b, type: 2}
   leftList: {fileID: 3161684541154700420}
   rightList: {fileID: 4973388109756902052}
 --- !u!1 &4387280623343033739

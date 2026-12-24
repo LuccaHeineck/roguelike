@@ -7,7 +7,6 @@ public class UIInventory : MonoBehaviour
     [SerializeField] private UIItem UIItemPrefab;
     [SerializeField] private RectTransform UIInventoryGrid;
     [SerializeField] private UIDescription UIDescription;
-    [SerializeField] private UIStats UIStats;
     [HideInInspector] public UIInventoryControl UIInvControl;
 
     private UIXPBar UIXPBar;
@@ -90,7 +89,6 @@ public class UIInventory : MonoBehaviour
     public void ShowInventory()
     {
         UIDescription.ResetDescription();
-        UIStats.SetStats();
         gameObject.SetActive(true);
     }
 

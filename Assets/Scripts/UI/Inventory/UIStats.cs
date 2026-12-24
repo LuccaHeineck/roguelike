@@ -2,10 +2,9 @@ using System;
 using TMPro;
 using UnityEngine;
 
-public class UIStats : MonoBehaviour
+public class UIStats : PlayerBoundUI
 {
-    [SerializeField] private UIInventory UIInv;
-    private PlayerStats pStats;
+    private PlayerStats playerStats;
     [SerializeField] private TMP_Text leftList, rightList;
 
     private const string labelMaxHP = "Max hp: ";
@@ -19,40 +18,36 @@ public class UIStats : MonoBehaviour
     private int maxHP = 0, heal = 0, defense = 0, damage = 0;
     private float moveSpeed = 0f, attackSpeed = 0f;
 
-    void Start()
+    protected override void Bind(PlayerControl player)
     {
-        pStats = UIInv.UIInvControl.pStats;
+        playerStats = player.Stats;
+        playerStats.OnStatChanged += HandleStatChanged;
+        SetStats();
     }
 
-    public void SetStats()
+    protected override void Unbind(PlayerControl player)
     {
-        if (!ensureStatsReference()) return;
+        playerStats.OnStatChanged -= HandleStatChanged;
+        playerStats = null;
+    }
 
+    private void HandleStatChanged(StatType stat, float newValue) => SetStats();
+
+    private void SetStats()
+    {
         updateStats();
-
         setLeftList();
         setRightList();
     }
 
-    private bool ensureStatsReference()
-    {
-        if (pStats != null) return true;
-
-        // Tenta buscar a referência através da hierarquia que você já montou
-        if (UIInv != null && UIInv.UIInvControl != null)
-            pStats = UIInv.UIInvControl.pStats;
-
-        return pStats != null;
-    }
-
     private void updateStats()
     {
-        maxHP = pStats.CurrentMaxHealth;
-        heal = pStats.CurrentHeal;
-        defense = pStats.CurrentDefense;
-        damage = pStats.CurrentDamage;
-        moveSpeed = pStats.CurrentMoveSpeed;
-        attackSpeed = pStats.CurrentAttackSpeed;
+        maxHP = playerStats.CurrentMaxHealth;
+        heal = playerStats.CurrentHeal;
+        defense = playerStats.CurrentDefense;
+        damage = playerStats.CurrentDamage;
+        moveSpeed = playerStats.CurrentMoveSpeed;
+        attackSpeed = playerStats.CurrentAttackSpeed;
     }
 
     private void setLeftList()
