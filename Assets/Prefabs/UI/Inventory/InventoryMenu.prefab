@@ -284,7 +284,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3125401445364718018, guid: 296ef405b3bb2174ea3dcb879f9fcb11, type: 3}
       propertyPath: m_Name
-      value: TabInventory
+      value: InventoryPanel
       objectReference: {fileID: 0}
     - target: {fileID: 3226419590511805218, guid: 296ef405b3bb2174ea3dcb879f9fcb11, type: 3}
       propertyPath: m_AnchorMax.y
