@@ -1639,7 +1639,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 995e5dcea4292bb49818c80226f7ebbe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIHPBar
-  playerStats: {fileID: 0}
+  playerReference: {fileID: 11400000, guid: 89d6fd6f774b2704991de6383660894b, type: 2}
   hpBarFill: {fileID: 3203400410148989562}
   txtHP: {fileID: 2529064027747172209}
 --- !u!1 &4550488857630992195

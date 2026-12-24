@@ -5,34 +5,36 @@ using TMPro;
 public class UIHPBar : MonoBehaviour
 {
     [Header("Referências")]
-    public PlayerStats playerStats;
+    [SerializeField] private PlayerReference playerReference;
     public Image hpBarFill;
     public TextMeshProUGUI txtHP;
-
-    private void Awake()
-    {
-        if (playerStats != null) return;
-
-        UIInventoryControl inventoryControl = FindFirstObjectByType<UIInventoryControl>();
-        if (inventoryControl != null)
-            playerStats = inventoryControl.pStats;
-
-        if (playerStats == null)
-            playerStats = FindFirstObjectByType<PlayerStats>();
-    }
+    private PlayerStats playerStats;
 
     private void OnEnable()
     {
-        if (playerStats != null)
-            playerStats.OnHealthChanged += OnHealthChanged;
-
-        AtualizarBarra(); // atualiza ao abrir o inventário
+        playerReference.OnPlayerChanged += HandlePlayerChanged;
+        HandlePlayerChanged(playerReference.Player);
     }
 
     private void OnDisable()
     {
+        playerReference.OnPlayerChanged -= HandlePlayerChanged;
+        HandlePlayerChanged(null);
+    }
+
+    private void HandlePlayerChanged(PlayerControl player)
+    {
+        // solta o player antigo
         if (playerStats != null)
             playerStats.OnHealthChanged -= OnHealthChanged;
+
+        playerStats = player != null ? player.Stats : null;
+
+        if (playerStats == null) return;
+
+        // segue o player novo
+        playerStats.OnHealthChanged += OnHealthChanged;
+        AtualizarBarra();
     }
 
     private void Start()
