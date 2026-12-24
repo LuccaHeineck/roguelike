@@ -8,7 +8,7 @@ public class ItemSelectionScreen : MonoBehaviour
     [Header("Referências")]
     [SerializeField] private GameObject screenRoot;
     [SerializeField] private ItemCardUI[] cards;         // arrasta os 3 cards aqui
-    [SerializeField] private PlayerInventory inventory;
+    [SerializeField] private PlayerReference playerReference;
 
     [Header("Pool de itens")]
     [SerializeField] private List<ItemData> itemPool;      // arrasta todos os ItemData aqui
@@ -59,14 +59,10 @@ public class ItemSelectionScreen : MonoBehaviour
             return;
         }
 
-        if (inventory == null)
+        if (playerReference.Player == null)
         {
-            inventory = FindFirstObjectByType<PlayerInventory>();
-            if (inventory == null)
-            {
-                Debug.LogWarning("[ItemSelectionScreen] PlayerInventory nao encontrado para receber o item selecionado.");
-                return;
-            }
+            Debug.LogWarning("[ItemSelectionScreen] Nenhum player na cena para receber o item.");
+            return;
         }
 
         if (cards == null || cards.Length == 0)
@@ -110,9 +106,11 @@ public class ItemSelectionScreen : MonoBehaviour
             return;
         }
 
-        if (inventory == null)
+        PlayerControl player = playerReference.Player;
+
+        if (player == null || !player.TryGetComponent(out PlayerInventory inventory))
         {
-            Debug.LogWarning("[ItemSelectionScreen] Inventory nulo ao selecionar item.");
+            Debug.LogWarning("[ItemSelectionScreen] Player sem inventário ao selecionar item.");
             return;
         }
 
