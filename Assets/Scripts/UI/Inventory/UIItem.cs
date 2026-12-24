@@ -18,7 +18,7 @@ public class UIItem : MonoBehaviour
     [SerializeField] private TMP_Text quantityText;
 
     public event Action<UIItem>
-    OnItemClicked, OnItemRightClicked, OnItemDroppedOn, OnItemBeginDrag, OnItemEndDrag, OnPointerExitItem;
+    OnItemClicked, OnItemRightClicked, OnPointerExitItem;
     private bool empty = true;
 
     public void Awake()
@@ -98,6 +98,9 @@ public class UIItem : MonoBehaviour
             OnItemClicked?.Invoke(this);
 
     }
+
+    // Arrastar itens ainda não existe; ao implementar, reative os eventos e os métodos abaixo
+    // public event Action<UIItem> OnItemDroppedOn, OnItemBeginDrag, OnItemEndDrag;
 
     // public void OnBeginDrag()
     // {
