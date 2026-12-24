@@ -118,18 +118,18 @@ public class PlayerStats : MonoBehaviour, IMaxHealthProvider, ICurrentHealthStat
                 newValue = CurrentMoveSpeed;
                 break;
             case StatType.MaxHealth:
-                CurrentMaxHealth = GetMaxHealth(baseMaxHealth);
+                CurrentMaxHealth = GetMaxHealth();
                 newValue = CurrentMaxHealth;
 
                 if (healthComponent != null)
                     healthComponent.SyncCurrentHealthToMax();
                 break;
             case StatType.Defense:
-                CurrentDefense = GetDefense(baseDefense);
+                CurrentDefense = GetDefense();
                 newValue = CurrentDefense;
                 break;
             case StatType.Damage:
-                CurrentDamage = GetDamage(baseDamage);
+                CurrentDamage = GetDamage();
                 newValue = CurrentDamage;
                 break;
             case StatType.AttackSpeed:
@@ -173,17 +173,17 @@ public class PlayerStats : MonoBehaviour, IMaxHealthProvider, ICurrentHealthStat
         return dict.TryGetValue(stat, out float value) ? value : 0f;
     }
 
-    public int GetMaxHealth(int baseMaxHealth)
+    public int GetMaxHealth()
     {
         return Mathf.Max(1, Mathf.RoundToInt(GetStat(StatType.MaxHealth, baseMaxHealth)));
     }
 
-    public int GetDamage(int baseDamage)
+    public int GetDamage()
     {
         return Mathf.Max(1, Mathf.RoundToInt(GetStat(StatType.Damage, baseDamage)));
     }
 
-    public int GetDefense(int baseDefense)
+    public int GetDefense()
     {
         return Mathf.Max(0, Mathf.RoundToInt(GetStat(StatType.Defense, baseDefense)));
     }
@@ -206,25 +206,12 @@ public class PlayerStats : MonoBehaviour, IMaxHealthProvider, ICurrentHealthStat
         };
     }
 
-    public void UpdateDebugStats(
-        float baseMoveSpeed,
-        int baseMaxHealth,
-        int baseDefense,
-        int baseDamage)
-    {
-        debugMoveSpeed = GetStat(StatType.MoveSpeed, baseMoveSpeed);
-        debugMaxHealth = Mathf.RoundToInt(GetStat(StatType.MaxHealth, baseMaxHealth));
-        debugDefense = Mathf.RoundToInt(GetStat(StatType.Defense, baseDefense));
-        debugDamage = Mathf.RoundToInt(GetStat(StatType.Damage, baseDamage));
-        debugAttackSpeed = CurrentAttackSpeed;
-    }
-
     private void refreshCurrentStats()
     {
         CurrentMoveSpeed = GetStat(StatType.MoveSpeed, baseMoveSpeed);
-        CurrentMaxHealth = Mathf.Max(1, Mathf.RoundToInt(GetStat(StatType.MaxHealth, baseMaxHealth)));
-        CurrentDefense = GetDefense(baseDefense);
-        CurrentDamage = GetDamage(baseDamage);
+        CurrentMaxHealth = GetMaxHealth();
+        CurrentDefense = GetDefense();
+        CurrentDamage = GetDamage();
         CurrentAttackSpeed = GetAttackSpeed(baseAttackSpeed);
 
         if (healthComponent != null)

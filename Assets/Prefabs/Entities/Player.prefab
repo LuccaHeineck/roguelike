@@ -807,6 +807,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Health
   debugCurrentHealth: 0
   debugMaxHealth: 0
+  baseMaxHealth: 10
 --- !u!114 &2881263092270960316
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -821,8 +822,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
   baseMoveSpeed: 10
   baseMaxHealth: 10
-  baseDamage: 1
-  baseDefense: 0
+  baseDamage: 2
+  baseDefense: 1
   baseAttackSpeed: 1
   debugCurrentHealth: 0
   debugMoveSpeed: 0
@@ -989,6 +990,7 @@ GameObject:
   m_Component:
   - component: {fileID: 508046053650404152}
   - component: {fileID: 6045129746901118126}
+  - component: {fileID: 3140246317362307310}
   m_Layer: 0
   m_Name: InteractionDetector
   m_TagString: Untagged
@@ -1048,3 +1050,15 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 3, y: 3.5}
   m_Direction: 0
+--- !u!114 &3140246317362307310
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8732759730505248246}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06212403ff458c446b435a4f0eb8fc77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'

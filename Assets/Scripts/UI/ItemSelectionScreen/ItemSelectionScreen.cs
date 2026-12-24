@@ -11,7 +11,7 @@ public class ItemSelectionScreen : MonoBehaviour
     [SerializeField] private PlayerReference playerReference;
 
     [Header("Item pool")]
-    [SerializeField] private List<ItemData> itemPool;      // arrasta todos os ItemData aqui
+    [SerializeField] private ItemPool pool;      // lista única de itens, igual em todas as cenas
 
     [Header("Debug Input")]
     [SerializeField] private Key openSelectionKey = Key.B;
@@ -73,13 +73,13 @@ public class ItemSelectionScreen : MonoBehaviour
 
         int cardCount = Mathf.Min(DefaultCardCount, cards.Length);
 
-        if (itemPool == null || itemPool.Count < cardCount)
+        if (pool == null || pool.Count < cardCount)
         {
             Debug.LogWarning($"The item pool needs at least {cardCount} items.");
             return;
         }
 
-        List<ItemData> selected = PickRandom(cardCount);
+        List<ItemData> selected = pool.PickRandom(cardCount);
 
         for (int i = 0; i < cardCount; i++)
         {
@@ -121,22 +121,6 @@ public class ItemSelectionScreen : MonoBehaviour
 
         GlobalUIBlurController.SetBlurActive(this, false);
         GameManager.Instance.ResumeGame();
-    }
-
-    private List<ItemData> PickRandom(int count)
-    {
-        // copia a pool para não modificar a original
-        List<ItemData> pool = new List<ItemData>(itemPool);
-        List<ItemData> result = new List<ItemData>();
-
-        for (int i = 0; i < count; i++)
-        {
-            int index = Random.Range(0, pool.Count);
-            result.Add(pool[index]);
-            pool.RemoveAt(index); // evita repetir o mesmo item
-        }
-
-        return result;
     }
 
     public void Close()
