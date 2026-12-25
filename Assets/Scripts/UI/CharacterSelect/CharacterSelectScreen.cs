@@ -86,7 +86,7 @@ public class CharacterSelectScreen : MonoBehaviour
             return;
         }
         PlayerPrefs.SetInt("SelectedCharacter", selectedCharacter);
-        LevelLoader.Instance.LoadScene("TestOne");
+        LevelLoader.Instance.LoadScene("Gameplay");
     }
 
     public void OnBackClicked()
