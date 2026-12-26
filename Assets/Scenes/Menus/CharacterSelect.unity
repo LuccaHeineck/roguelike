@@ -2682,6 +2682,7 @@ MonoBehaviour:
   - {fileID: 1307240712}
   - {fileID: 2124300069}
   btnPlay: {fileID: 358462662}
+  runState: {fileID: 11400000, guid: b1205f8da18db6c469e4c6af17771b1d, type: 2}
   rightPanel: {fileID: 2073623559}
   imgCharacter: {fileID: 1355481239}
   txtCharacterName: {fileID: 136011922}

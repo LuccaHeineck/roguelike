@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -12,6 +13,9 @@ public class LevelLoader : MonoBehaviour
 
     private CanvasGroup fadeGroup;
     private bool isLoading;
+
+    // o que falta fazer enquanto a tela está preta
+    private readonly Queue<IEnumerator> pendingWork = new Queue<IEnumerator>();
 
     // Cria o LevelLoader antes da primeira cena, a partir de Assets/Resources/LevelLoader.prefab
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -39,23 +43,40 @@ public class LevelLoader : MonoBehaviour
     {
         if (isLoading) return;
 
-        StartCoroutine(LoadSceneRoutine(sceneName, beforeLoad));
+        RunWithFade(LoadSceneWork(sceneName, beforeLoad), transitionTime);
     }
 
-    private IEnumerator LoadSceneRoutine(string sceneName, Action beforeLoad)
+    // Escurece, faz o trabalho e clareia. Com a tela já preta, o trabalho entra na fila
+    public void RunWithFade(IEnumerator work, float fadeTime)
+    {
+        pendingWork.Enqueue(work);
+
+        if (!isLoading)
+            StartCoroutine(FadeRoutine(fadeTime));
+    }
+
+    private IEnumerator LoadSceneWork(string sceneName, Action beforeLoad)
+    {
+        beforeLoad?.Invoke();
+        yield return SceneManager.LoadSceneAsync(sceneName);
+    }
+
+    private IEnumerator FadeRoutine(float fadeTime)
     {
         isLoading = true;
         fadeGroup.blocksRaycasts = true; // evita cliques durante o fade
 
+        transition.speed = 1f / fadeTime; // as animações duram 1 segundo
         transition.SetTrigger("Start");
-        yield return new WaitForSecondsRealtime(transitionTime); // funciona com o jogo pausado
+        yield return new WaitForSecondsRealtime(fadeTime); // funciona com o jogo pausado
 
-        beforeLoad?.Invoke();
-        SceneManager.LoadSceneAsync(sceneName);
+        while (pendingWork.Count > 0)
+        {
+            yield return pendingWork.Dequeue();
+            yield return null; // deixa os Start rodarem: eles podem pedir mais trabalho
+        }
 
-        // A cena carrega no próximo frame; o segundo evita que a demora do carregamento pule o fade
-        yield return null;
-        yield return null;
+        yield return null; // evita que a demora do carregamento pule o fade
 
         transition.SetTrigger("End");
         fadeGroup.blocksRaycasts = false;

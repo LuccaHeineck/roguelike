@@ -4,7 +4,7 @@ using System;
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
-    public enum GameState { Playing, Paused, GameOver, Inventory }
+    public enum GameState { Playing, Paused, GameOver, Inventory, Loading }
     public GameState CurrentState { get; private set; }
     public bool CanPause { get; private set; } = true;
 
@@ -78,5 +78,13 @@ public class GameManager : MonoBehaviour
     public void SetCanPause(bool value)
     {
         CanPause = value;
+    }
+
+    public void StartLoading() => ChangeState(GameState.Loading);
+
+    public void FinishLoading()
+    {
+        if (CurrentState == GameState.Loading)
+            ChangeState(GameState.Playing);
     }
 }

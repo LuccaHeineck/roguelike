@@ -8,6 +8,7 @@ public class PlayerCamera : MonoBehaviour
     [SerializeField] private PlayerReference playerReference;
 
     private CinemachineVirtualCamera virtualCamera;
+    private PlayerControl currentPlayer;
 
     private void Awake()
     {
@@ -23,10 +24,22 @@ public class PlayerCamera : MonoBehaviour
     private void OnDisable()
     {
         playerReference.OnPlayerChanged -= Follow;
+        Follow(null);
     }
 
     private void Follow(PlayerControl player)
     {
-        virtualCamera.Follow = player != null ? player.transform : null;
+        if (currentPlayer != null)
+            currentPlayer.OnTeleported -= SnapToPlayer;
+
+        currentPlayer = player;
+
+        if (currentPlayer != null)
+            currentPlayer.OnTeleported += SnapToPlayer;
+
+        virtualCamera.Follow = currentPlayer != null ? currentPlayer.transform : null;
     }
+
+    // Faz a câmera esquecer onde estava: ela pula direto para o player, sem deslizar
+    private void SnapToPlayer() => virtualCamera.PreviousStateIsValid = false;
 }
