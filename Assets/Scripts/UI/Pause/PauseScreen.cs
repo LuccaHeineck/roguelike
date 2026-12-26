@@ -4,6 +4,16 @@ using UnityEngine.InputSystem;
 public class PauseScreen : MonoBehaviour
 {
     [SerializeField] private GameObject pausePanel;
+    [SerializeField] private SettingsPanel settingsPanel;
+
+    // Frame em que as configurações fecharam, para o mesmo Esc não despausar o jogo
+    private int settingsClosedFrame = -1;
+
+    private void OnEnable()
+    {
+        if (settingsPanel != null)
+            settingsPanel.Closed += OnSettingsClosed;
+    }
 
     void Start()
     {
@@ -14,6 +24,10 @@ public class PauseScreen : MonoBehaviour
     {
         if (Keyboard.current.escapeKey.wasPressedThisFrame)
         {
+            // O SettingsPanel cuida do próprio Esc; vale para qualquer ordem dos Updates
+            if (IsSettingsOpen() || Time.frameCount == settingsClosedFrame)
+                return;
+
             if (pausePanel.activeSelf)
                 Resume();
             else if (GameManager.Instance.CurrentState == GameManager.GameState.Playing)
@@ -37,7 +51,26 @@ public class PauseScreen : MonoBehaviour
 
     public void OpenSettings()
     {
-        Debug.Log("Settings");
+        if (settingsPanel == null)
+        {
+            Debug.LogWarning("[PauseScreen] settingsPanel não foi atribuído.");
+            return;
+        }
+
+        // O jogo continua pausado e com o blur; só troca os botões pelo painel
+        pausePanel.SetActive(false);
+        settingsPanel.Open();
+    }
+
+    private void OnSettingsClosed()
+    {
+        settingsClosedFrame = Time.frameCount;
+        pausePanel.SetActive(true);
+    }
+
+    private bool IsSettingsOpen()
+    {
+        return settingsPanel != null && settingsPanel.gameObject.activeSelf;
     }
 
     public void QuitToMenu()
@@ -49,6 +82,9 @@ public class PauseScreen : MonoBehaviour
 
     private void OnDisable()
     {
+        if (settingsPanel != null)
+            settingsPanel.Closed -= OnSettingsClosed;
+
         GlobalUIBlurController.SetBlurActive(this, false);
     }
 }
