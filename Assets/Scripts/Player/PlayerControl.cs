@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.EventSystems;
@@ -37,6 +38,8 @@ public class PlayerControl : MonoBehaviour
     public bool HasMoveInput => MoveInput.sqrMagnitude > moveInputDeadZoneSqr;
     public Vector2 MoveDirection => HasMoveInput ? MoveInput.normalized : Vector2.zero;
 
+    public event Action OnTeleported;
+
     private bool attackRequested;
 
     void Awake()
@@ -75,6 +78,13 @@ public class PlayerControl : MonoBehaviour
         ResolveAttackRequest();
         UpdateAnimationSpeed();
         StateMachine.Update();
+    }
+
+    // Muda o player de lugar na hora e avisa quem o segue, como a câmera
+    public void Teleport(Vector3 position)
+    {
+        transform.position = position;
+        OnTeleported?.Invoke();
     }
 
     public void Move(InputAction.CallbackContext context)

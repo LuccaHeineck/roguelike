@@ -12,6 +12,6 @@ public class RoomEntrance : MonoBehaviour
         if (!string.IsNullOrEmpty(runState.ArrivalDoorId)) return;
 
         if (playerReference.Player != null)
-            playerReference.Player.transform.position = transform.position;
+            playerReference.Player.Teleport(transform.position);
     }
 }

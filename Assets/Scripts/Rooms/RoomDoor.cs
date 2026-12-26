@@ -19,7 +19,7 @@ public class RoomDoor : MonoBehaviour
     private void Start()
     {
         if (runState.ArrivalDoorId == id && playerReference.Player != null)
-            playerReference.Player.transform.position = arrivalPoint.position;
+            playerReference.Player.Teleport(arrivalPoint.position);
     }
 
     private void OnTriggerEnter2D(Collider2D other)
