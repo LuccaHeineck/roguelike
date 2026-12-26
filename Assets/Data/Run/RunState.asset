@@ -12,3 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 075b2105e4e98b84592f37d504c93c8c, type: 3}
   m_Name: RunState
   m_EditorClassIdentifier: Assembly-CSharp::RunState
+  firstRoom: {fileID: 11400000, guid: d8eb06d98ae69aa4eac62d7b7633d3db, type: 2}

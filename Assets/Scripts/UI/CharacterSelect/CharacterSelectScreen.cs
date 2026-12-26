@@ -16,6 +16,9 @@ public class CharacterSelectScreen : MonoBehaviour
     [Header("UI — Buttons")]
     public UnityEngine.UI.Button btnPlay;
 
+    [Header("Run")]
+    [SerializeField] private RunState runState;
+
     [Header("UI — Right Panel")]
     public GameObject rightPanel;
     public Image imgCharacter;
@@ -86,6 +89,7 @@ public class CharacterSelectScreen : MonoBehaviour
             return;
         }
         PlayerPrefs.SetInt("SelectedCharacter", selectedCharacter);
+        runState.StartNewRun();
         LevelLoader.Instance.LoadScene("Gameplay");
     }
 
