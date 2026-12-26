@@ -12,6 +12,13 @@ public class RunState : ScriptableObject
 
     public event Action<RoomData> OnRoomChanged;
 
+    // O asset pode guardar os valores do Play anterior no Editor: começa sempre limpo
+    private void OnEnable()
+    {
+        CurrentRoom = null;
+        ArrivalDoorId = "";
+    }
+
     public void StartNewRun() => GoTo(firstRoom);
 
     public void GoTo(RoomData room, string doorId = "")
