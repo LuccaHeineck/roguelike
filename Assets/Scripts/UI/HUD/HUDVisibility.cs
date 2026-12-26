@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Mostra o objeto só enquanto o jogo está rolando
+// Mostra o objeto só enquanto o jogo está rolando ou trocando de sala
 [RequireComponent(typeof(CanvasGroup))]
 public class HUDVisibility : MonoBehaviour
 {
@@ -18,6 +18,7 @@ public class HUDVisibility : MonoBehaviour
 
     private void HandleStateChanged(GameManager.GameState newState)
     {
-        canvasGroup.alpha = newState == GameManager.GameState.Playing ? 1f : 0f;
+        bool isVisible = newState == GameManager.GameState.Playing || newState == GameManager.GameState.Loading;
+        canvasGroup.alpha = isVisible ? 1f : 0f;
     }
 }

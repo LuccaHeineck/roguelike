@@ -6,6 +6,8 @@ using UnityEngine.SceneManagement;
 public class RoomLoader : MonoBehaviour
 {
     [SerializeField] private RunState runState;
+    [SerializeField] private float fadeTime = 1f;
+
     private string loadedScene;
 
     private void OnEnable() => runState.OnRoomChanged += HandleRoomChanged;
@@ -20,7 +22,11 @@ public class RoomLoader : MonoBehaviour
             HandleRoomChanged(runState.CurrentRoom);
     }
 
-    private void HandleRoomChanged(RoomData room) => StartCoroutine(ChangeRoom(room));
+    private void HandleRoomChanged(RoomData room)
+    {
+        GameManager.Instance.StartLoading(); // para o jogo já no começo do fade
+        LevelLoader.Instance.RunWithFade(ChangeRoom(room), fadeTime);
+    }
 
     private IEnumerator ChangeRoom(RoomData room)
     {
@@ -32,5 +38,8 @@ public class RoomLoader : MonoBehaviour
 
         // o que for criado com Instantiate nasce na cena ativa e some junto com a sala
         SceneManager.SetActiveScene(SceneManager.GetSceneByName(loadedScene));
+
+        yield return null; // deixa a porta posicionar o player antes de o jogo voltar
+        GameManager.Instance.FinishLoading();
     }
 }
