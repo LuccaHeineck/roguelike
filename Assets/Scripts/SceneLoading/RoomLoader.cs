@@ -6,22 +6,31 @@ using UnityEngine.SceneManagement;
 public class RoomLoader : MonoBehaviour
 {
     [SerializeField] private RunState runState;
+    private string loadedScene;
+
+    private void OnEnable() => runState.OnRoomChanged += HandleRoomChanged;
+    private void OnDisable() => runState.OnRoomChanged -= HandleRoomChanged;
 
     private void Start()
     {
         // sem sala escolhida: Play direto na Gameplay, sem passar pelo menu
         if (runState.CurrentRoom == null)
-            runState.StartNewRun();
-
-        StartCoroutine(LoadRoom(runState.CurrentRoom));
+            runState.StartNewRun(); // o aviso já carrega a sala
+        else
+            HandleRoomChanged(runState.CurrentRoom);
     }
 
-    private IEnumerator LoadRoom(RoomData room)
+    private void HandleRoomChanged(RoomData room) => StartCoroutine(ChangeRoom(room));
+
+    private IEnumerator ChangeRoom(RoomData room)
     {
-        // espera a sala terminar de carregar (aqui o yield funciona como um await)
-        yield return SceneManager.LoadSceneAsync(room.SceneName, LoadSceneMode.Additive);
+        if (!string.IsNullOrEmpty(loadedScene))
+            yield return SceneManager.UnloadSceneAsync(loadedScene);
+
+        loadedScene = room.SceneName;
+        yield return SceneManager.LoadSceneAsync(loadedScene, LoadSceneMode.Additive);
 
         // o que for criado com Instantiate nasce na cena ativa e some junto com a sala
-        SceneManager.SetActiveScene(SceneManager.GetSceneByName(room.SceneName));
+        SceneManager.SetActiveScene(SceneManager.GetSceneByName(loadedScene));
     }
 }
