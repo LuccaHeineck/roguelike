@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 public class RoomLoader : MonoBehaviour
 {
     [SerializeField] private RunState runState;
-    [SerializeField] private float fadeTime = 1f;
+    [SerializeField] private float fadeTime = 0.6f;
 
     private string loadedScene;
 
