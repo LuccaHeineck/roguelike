@@ -17,6 +17,10 @@ public class HoverGradient : MonoBehaviour
 
     private Image img;
 
+    // Criados uma vez e reaproveitados a cada atualização
+    private Texture2D texture;
+    private Sprite sprite;
+
     void Awake()
     {
         img = GetComponent<Image>();
@@ -25,7 +29,14 @@ public class HoverGradient : MonoBehaviour
 
     public void UpdateGradient()
     {
-        Texture2D tex = new Texture2D(256, 1);
+        if (img == null)
+            return;
+
+        if (texture == null)
+        {
+            texture = new Texture2D(256, 1);
+            texture.hideFlags = HideFlags.HideAndDontSave; // a Unity não salva a textura na cena
+        }
 
         for (int x = 0; x < 256; x++)
         {
@@ -41,14 +52,18 @@ public class HoverGradient : MonoBehaviour
                 falloff  // quanto maior, mais rápido cai nas bordas
             ) * intensity;
 
-            tex.SetPixel(x, 0, new Color(color.r, color.g, color.b, alpha));
+            texture.SetPixel(x, 0, new Color(color.r, color.g, color.b, alpha));
         }
 
-        tex.Apply();
+        texture.Apply();
 
-        Sprite sprite = Sprite.Create(tex,
-            new Rect(0, 0, 256, 1),
-            new Vector2(0.5f, 0.5f));
+        if (sprite == null)
+        {
+            sprite = Sprite.Create(texture,
+                new Rect(0, 0, 256, 1),
+                new Vector2(0.5f, 0.5f));
+            sprite.hideFlags = HideFlags.HideAndDontSave; // a Unity não salva o sprite na cena
+        }
 
         img.sprite = sprite;
     }
@@ -59,5 +74,23 @@ public class HoverGradient : MonoBehaviour
         if (img == null)
             img = GetComponent<Image>();
         UpdateGradient();
+    }
+
+    // Com HideAndDontSave eles não somem sozinhos na troca de cena
+    void OnDestroy()
+    {
+        DestroyGenerated(sprite);
+        DestroyGenerated(texture);
+    }
+
+    private static void DestroyGenerated(Object generated)
+    {
+        if (generated == null)
+            return;
+
+        if (Application.isPlaying)
+            Destroy(generated);
+        else
+            DestroyImmediate(generated);
     }
 }
