@@ -103,6 +103,7 @@ GameObject:
   - component: {fileID: 2824431243306105113}
   - component: {fileID: 4866638694686460379}
   - component: {fileID: 100277978128683591}
+  - component: {fileID: 8753603656234736929}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -154,7 +155,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: edc26c17d6c8e944f918b2abe1805cd5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -589,6 +590,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HitFeedback
   hitFreeze: 0.1
   deathFreeze: 0.1
+--- !u!114 &8753603656234736929
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7220173918255507538}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2da10d752bc6ff14c8450cffbf8e55e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitFlashShader
+  flashTime: 0.1
 --- !u!1 &7721481249557805268
 GameObject:
   m_ObjectHideFlags: 0
