@@ -1,12 +1,15 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-// Empurra o inimigo na direção do golpe, começando rápido e freando
-[RequireComponent(typeof(Health), typeof(NavMeshAgent))]
+// Empurra quem apanha na direção do golpe, começando rápido e freando
+[RequireComponent(typeof(Health))]
 public class Knockback : MonoBehaviour
 {
     [SerializeField, Min(0f)] private float distance = 1f;
     [SerializeField, Min(0.02f)] private float duration = 0.12f;
+
+    // Velocidade do empurrão agora. O player usa isto; o inimigo anda pelo agente
+    public Vector2 Velocity { get; private set; }
 
     private Health health;
     private NavMeshAgent agent;
@@ -35,6 +38,9 @@ public class Knockback : MonoBehaviour
 
     private void Update()
     {
+        if (Time.deltaTime <= 0f) return; // jogo congelado ou pausado
+
+        Velocity = Vector2.zero;
         if (timer >= duration) return;
 
         timer += Time.deltaTime;
@@ -42,8 +48,13 @@ public class Knockback : MonoBehaviour
         float remaining = 1f - Mathf.Clamp01(timer / duration);
         float target = distance * (1f - remaining * remaining);
 
-        // O Move do agente respeita o NavMesh, então o empurrão não atravessa parede
-        agent.Move(direction * (target - traveled));
+        Vector2 step = direction * (target - traveled);
         traveled = target;
+
+        // O Move do agente respeita o NavMesh, então o empurrão não atravessa parede
+        if (agent != null)
+            agent.Move(step);
+        else
+            Velocity = step / Time.deltaTime;
     }
 }

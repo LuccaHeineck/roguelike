@@ -47,7 +47,7 @@ public class PlayerAttackState : IState
         timer += Time.deltaTime;
 
         // O passo não é preso em 4 direções: vai exatamente para onde o player mira
-        player.Rb.linearVelocity = player.FacingDirection * player.AttackData.GetLungeSpeed(timer);
+        player.MoveVelocity = player.FacingDirection * player.AttackData.GetLungeSpeed(timer);
 
         if (player.AttackPressed && !comboQueued)
         {

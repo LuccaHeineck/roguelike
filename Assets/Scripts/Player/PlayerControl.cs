@@ -22,6 +22,8 @@ public class PlayerControl : MonoBehaviour
     public float DashDuration => dashDuration;
     public MeleeAttackData AttackData => attackData;
     public Rigidbody2D Rb { get; private set; }
+    // Os estados escolhem a velocidade aqui; quem aplica no corpo é o ApplyVelocity
+    public Vector2 MoveVelocity { get; set; }
     public Collider2D BodyCollider { get; private set; }
     public Animator Animator { get; private set; }
     public SpriteRenderer SpriteRenderer { get; private set; }
@@ -50,6 +52,7 @@ public class PlayerControl : MonoBehaviour
     public event Action OnTeleported;
 
     private bool attackRequested;
+    private Knockback knockback;
 
     void Awake()
     {
@@ -59,6 +62,7 @@ public class PlayerControl : MonoBehaviour
         SpriteRenderer = GetComponent<SpriteRenderer>();
         Stats = GetComponent<PlayerStats>();
         Health = GetComponent<Health>();
+        knockback = GetComponent<Knockback>();
 
         StateMachine = new StateMachine();
 
@@ -89,6 +93,14 @@ public class PlayerControl : MonoBehaviour
         ResolveAttackRequest();
         UpdateAnimationSpeed();
         StateMachine.Update();
+        ApplyVelocity();
+    }
+
+    // Enquanto o player é empurrado, o empurrão vale no lugar do movimento
+    private void ApplyVelocity()
+    {
+        bool isPushed = knockback != null && knockback.Velocity != Vector2.zero;
+        Rb.linearVelocity = isPushed ? knockback.Velocity : MoveVelocity;
     }
 
     // Muda o player de lugar na hora e avisa quem o segue, como a câmera

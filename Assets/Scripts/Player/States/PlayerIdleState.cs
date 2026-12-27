@@ -8,7 +8,7 @@ public class PlayerIdleState : IState
 
     public void Enter()
     {
-        player.Rb.linearVelocity = Vector2.zero;
+        player.MoveVelocity = Vector2.zero;
         player.Animator.SetBool("isRunning", false);
         player.Animator.SetFloat("lastInputX", player.FacingCardinal.x);
         player.Animator.SetFloat("lastInputY", player.FacingCardinal.y);

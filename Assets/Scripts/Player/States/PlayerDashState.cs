@@ -25,7 +25,7 @@ public class PlayerDashState : IState
     public void Update()
     {
         timer += Time.deltaTime;
-        player.Rb.linearVelocity = initialDirection * (player.DashDistance / player.DashDuration);
+        player.MoveVelocity = initialDirection * (player.DashDistance / player.DashDuration);
 
         if (timer >= player.DashDuration)
         {
