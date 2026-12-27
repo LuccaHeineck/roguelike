@@ -597,6 +597,7 @@ MonoBehaviour:
   hitShake: 0.15
   deathShake: 0.15
   hitParticles: {fileID: 2699438287577270809, guid: a94c4c5ec670f63429ec239f0896ebb7, type: 3}
+  bloodParticles: {fileID: 2699438287577270809, guid: ca6cdfb0c09042ea86c1f34af422b40e, type: 3}
 --- !u!114 &8753603656234736929
 MonoBehaviour:
   m_ObjectHideFlags: 0
