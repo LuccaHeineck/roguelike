@@ -17,6 +17,7 @@ public class PlayerDashState : IState
         initialDirection = player.FacingDirection;
 
         player.BodyCollider.excludeLayers = LayerMask.GetMask("Enemies");
+        player.Health.IsDodging = true;
         player.Animator.SetBool("isRunning", true);
         player.Animator.SetFloat("lastInputX", player.FacingDirection.x);
         player.Animator.SetFloat("lastInputY", player.FacingDirection.y);
@@ -40,6 +41,7 @@ public class PlayerDashState : IState
     {
         player.RegisterDashEnd();
         player.BodyCollider.excludeLayers = 0;
+        player.Health.IsDodging = false;
         player.Animator.SetBool("isRunning", false);
     }
 }

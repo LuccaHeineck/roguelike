@@ -45,6 +45,8 @@ public class Health : MonoBehaviour
         : baseMaxHealth);
     public bool IsDead { get; private set; }
     public bool IsInvincible => Time.time < invincibleUntil;
+    // Quem está desviando (dash) não toma golpe, mas também não pisca
+    public bool IsDodging { get; set; }
     public event Action OnDeath;
     public event Action OnDamage;
     public event Action<HitInfo> OnHit;  // só golpes
@@ -62,7 +64,7 @@ public class Health : MonoBehaviour
 
     public void TakeHit(HitInfo hit)
     {
-        if (IsDead || IsInvincible) return;
+        if (IsDead || IsInvincible || IsDodging) return;
 
         invincibleUntil = Time.time + invincibleTime;
         TakeDamage(hit.Damage);
