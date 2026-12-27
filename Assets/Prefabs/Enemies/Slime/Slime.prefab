@@ -387,6 +387,7 @@ MonoBehaviour:
   debugCurrentHealth: 0
   debugMaxHealth: 0
   baseMaxHealth: 10
+  invincibleTime: 0
 --- !u!114 &24079950380958629
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -488,6 +489,7 @@ MonoBehaviour:
   deathFreeze: 0.08
   hitShake: 0.08
   deathShake: 0.12
+  hitParticles: {fileID: 2699438287577270809, guid: a94c4c5ec670f63429ec239f0896ebb7, type: 3}
 --- !u!114 &64095830224883084
 MonoBehaviour:
   m_ObjectHideFlags: 0

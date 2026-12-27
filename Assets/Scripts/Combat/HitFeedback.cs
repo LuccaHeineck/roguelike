@@ -12,6 +12,8 @@ public class HitFeedback : MonoBehaviour
     [Header("Tremor (força)")]
     [SerializeField] private float hitShake = 0.08f;
     [SerializeField] private float deathShake = 0.12f;
+    [Header("Partículas")]
+    [SerializeField] private ParticleSystem hitParticles;
 
     private Health health;
     private CinemachineImpulseSource impulseSource;
@@ -33,5 +35,15 @@ public class HitFeedback : MonoBehaviour
         // A câmera treme na direção do golpe
         float shake = health.IsDead ? deathShake : hitShake;
         impulseSource.GenerateImpulseWithVelocity(hit.Direction * shake);
+        SpawnParticles(hit);
+    }
+
+    // As partículas do prefab saem para a direita; aqui elas giram para a direção do golpe
+    private void SpawnParticles(HitInfo hit)
+    {
+        if (hitParticles == null) return;
+
+        float angle = Mathf.Atan2(hit.Direction.y, hit.Direction.x) * Mathf.Rad2Deg;
+        Instantiate(hitParticles, hit.Point, Quaternion.Euler(0f, 0f, angle));
     }
 }
