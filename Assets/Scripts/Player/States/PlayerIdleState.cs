@@ -10,8 +10,8 @@ public class PlayerIdleState : IState
     {
         player.Rb.linearVelocity = Vector2.zero;
         player.Animator.SetBool("isRunning", false);
-        player.Animator.SetFloat("lastInputX", player.LastMoveInput.x);
-        player.Animator.SetFloat("lastInputY", player.LastMoveInput.y);
+        player.Animator.SetFloat("lastInputX", player.FacingCardinal.x);
+        player.Animator.SetFloat("lastInputY", player.FacingCardinal.y);
     }
 
     public void Update()

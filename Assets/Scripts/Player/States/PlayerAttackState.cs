@@ -21,13 +21,22 @@ public class PlayerAttackState : IState
 
     public void Enter()
     {
+        player.Face(player.GetAimDirection());
+
         comboQueued = false;
         timer = 0f;
 
-        hitboxController.SetDirection(player.LastMoveInput);
+        // Hitbox e desenho saem na mesma direção, para o golpe acertar onde aparece
+        hitboxController.SetDirection(player.FacingCardinal);
 
-        player.Animator.SetFloat("lastInputX", player.LastMoveInput.x);
-        player.Animator.SetFloat("lastInputY", player.LastMoveInput.y);
+        player.Animator.SetFloat("lastInputX", player.FacingCardinal.x);
+        player.Animator.SetFloat("lastInputY", player.FacingCardinal.y);
+
+        // Golpes para cima e para baixo espelham conforme o lado da mira.
+        // O desenho original de cima serve para a esquerda; o de baixo, para a direita
+        bool flipUp = player.FacingCardinal.y > 0f && player.FacingDirection.x > 0f;
+        bool flipDown = player.FacingCardinal.y < 0f && player.FacingDirection.x < 0f;
+        player.SpriteRenderer.flipX = flipUp || flipDown;
 
         player.Animator.SetInteger("ComboStep", comboStep);
         player.Animator.SetTrigger("Attacking");
@@ -37,7 +46,8 @@ public class PlayerAttackState : IState
     {
         timer += Time.deltaTime;
 
-        player.Rb.linearVelocity = player.Rb.linearVelocity * 0.99f;
+        // O passo não é preso em 4 direções: vai exatamente para onde o player mira
+        player.Rb.linearVelocity = player.FacingDirection * player.AttackData.GetLungeSpeed(timer);
 
         if (player.AttackPressed && !comboQueued)
         {
@@ -61,7 +71,11 @@ public class PlayerAttackState : IState
         }
     }
 
-    public void Exit() => player.ConsumeAttack();
+    public void Exit()
+    {
+        player.ConsumeAttack();
+        player.SpriteRenderer.flipX = false;
+    }
 
     public void ResetCombo() => comboStep = 0;
 }

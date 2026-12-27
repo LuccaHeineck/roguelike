@@ -13,6 +13,7 @@ public class PlayerRunState : IState
 
     public void Update()
     {
+        player.Face(player.MoveDirection);
         player.Rb.linearVelocity = player.MoveInput * player.MovSpeed;
         player.Animator.SetFloat("InputX", player.MoveDirection.x);
         player.Animator.SetFloat("InputY", player.MoveDirection.y);

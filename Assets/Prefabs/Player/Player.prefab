@@ -457,6 +457,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerControl
   playerReference: {fileID: 11400000, guid: 89d6fd6f774b2704991de6383660894b, type: 2}
+  combatSettings: {fileID: 11400000, guid: 607911edee390bb107c333c1c08db646, type: 2}
+  attackData: {fileID: 11400000, guid: 85a65f481ff6320f22b98e999da63716, type: 2}
   dashDistance: 5
   dashDuration: 0.15
 --- !u!114 &1219147516959553264

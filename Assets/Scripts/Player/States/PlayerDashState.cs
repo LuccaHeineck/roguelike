@@ -11,13 +11,15 @@ public class PlayerDashState : IState
 
     public void Enter()
     {
+        player.Face(player.MoveDirection);
+
         timer = 0f;
-        initialDirection = player.LastMoveInput;
+        initialDirection = player.FacingDirection;
 
         player.BodyCollider.excludeLayers = LayerMask.GetMask("Enemies");
         player.Animator.SetBool("isRunning", true);
-        player.Animator.SetFloat("lastInputX", player.LastMoveInput.x);
-        player.Animator.SetFloat("lastInputY", player.LastMoveInput.y);
+        player.Animator.SetFloat("lastInputX", player.FacingDirection.x);
+        player.Animator.SetFloat("lastInputY", player.FacingDirection.y);
     }
 
     public void Update()
