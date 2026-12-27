@@ -14,10 +14,16 @@ public class AudioManager : MonoBehaviour
 
     private const int SourceCount = 8;
     private const float MinDecibels = -80f;
+    private const float MusicFadeDuration = 1f;
 
     private AudioMixer mixer;
     private AudioSource[] sources;
     private int nextSource;
+
+    // Fonte só da música, fora do rodízio dos efeitos
+    private AudioSource musicSource;
+    private bool isMusicFadingOut;
+    private float musicFadeSpeed;
 
     // Cria o AudioManager antes da primeira cena, sem precisar de prefab
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -47,6 +53,11 @@ public class AudioManager : MonoBehaviour
             sources[i] = source;
         }
 
+        musicSource = gameObject.AddComponent<AudioSource>();
+        musicSource.loop = true;
+        musicSource.playOnAwake = false;
+        musicSource.spatialBlend = 0f;
+
         mixer = Resources.Load<AudioMixer>("MainMixer");
         if (mixer == null)
             Debug.LogWarning("[AudioManager] MainMixer not found in Resources. Volume control will not work.");
@@ -61,6 +72,21 @@ public class AudioManager : MonoBehaviour
         ApplyVolume(MasterVolume, GetVolume(MasterVolume));
         ApplyVolume(MusicVolume, GetVolume(MusicVolume));
         ApplyVolume(SFXVolume, GetVolume(SFXVolume));
+    }
+
+    // O fade usa o tempo real, para funcionar também com o jogo pausado
+    private void Update()
+    {
+        if (!isMusicFadingOut)
+            return;
+
+        musicSource.volume = Mathf.MoveTowards(musicSource.volume, 0f, musicFadeSpeed * Time.unscaledDeltaTime);
+
+        if (musicSource.volume <= 0f)
+        {
+            musicSource.Stop();
+            isMusicFadingOut = false;
+        }
     }
 
     public int GetVolume(string parameter)
@@ -108,6 +134,47 @@ public class AudioManager : MonoBehaviour
         source.pitch = sound.GetRandomPitch();
         source.outputAudioMixerGroup = sound.OutputGroup;
         source.Play();
+    }
+
+    public void PlayMusic(SoundData music)
+    {
+        if (music == null)
+        {
+            Debug.LogWarning("[AudioManager] PlayMusic called without SoundData.");
+            return;
+        }
+
+        AudioClip clip = music.GetRandomClip();
+        if (clip == null)
+        {
+            Debug.LogWarning($"[AudioManager] '{music.name}' has no clips.", music);
+            return;
+        }
+
+        isMusicFadingOut = false;
+
+        // A mesma música já está tocando: só cancela o fade, sem recomeçar
+        if (musicSource.isPlaying && musicSource.clip == clip)
+        {
+            musicSource.volume = music.Volume;
+            return;
+        }
+
+        musicSource.clip = clip;
+        musicSource.volume = music.Volume;
+        musicSource.pitch = 1f;
+        musicSource.outputAudioMixerGroup = music.OutputGroup;
+        musicSource.Play();
+    }
+
+    // Abaixa a música até zero em MusicFadeDuration e depois para
+    public void StopMusic()
+    {
+        if (!musicSource.isPlaying)
+            return;
+
+        musicFadeSpeed = musicSource.volume / MusicFadeDuration;
+        isMusicFadingOut = true;
     }
 
     // Usa um AudioSource livre; se todos estiverem tocando, corta o próximo do rodízio
