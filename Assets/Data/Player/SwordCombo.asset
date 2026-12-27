@@ -14,3 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MeleeAttackData
   lungeDistance: 1
   lungeDuration: 0.12
+  nextStrikeTime: 0.35
+  releaseTime: 0.4
+  duration: 0.54
+  comboMemory: 0.3

@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: PlayerCombatSettings
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCombatSettings
   aimMode: 1
+  inputBuffer: 0.3

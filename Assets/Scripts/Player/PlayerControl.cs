@@ -36,7 +36,8 @@ public class PlayerControl : MonoBehaviour
     public StateMachine StateMachine { get; private set; }
     public Health Health { get; private set; }
     public PlayerStats Stats { get; private set; }
-    public bool AttackPressed { get; private set; }
+    // Um clique feito um pouco antes da hora continua valendo por alguns instantes
+    public bool AttackPressed => Time.time - attackPressedAt <= combatSettings.InputBuffer;
     public bool DashPressed { get; private set; }
     public float LastDashAt { get; private set; }
     public float DashCooldown { get; private set; } = 0.5f;
@@ -52,6 +53,7 @@ public class PlayerControl : MonoBehaviour
     public event Action OnTeleported;
 
     private bool attackRequested;
+    private float attackPressedAt = float.NegativeInfinity;
     private Knockback knockback;
 
     void Awake()
@@ -172,7 +174,7 @@ public class PlayerControl : MonoBehaviour
     public void StartAttack()
     {
         ConsumeAttack();
-        AttackState.ResetCombo();
+        AttackState.ChooseStrike();
         StateMachine.ChangeState(AttackState);
     }
 
@@ -182,7 +184,7 @@ public class PlayerControl : MonoBehaviour
         StateMachine.ChangeState(DashState);
     }
 
-    public void ConsumeAttack() => AttackPressed = false;
+    public void ConsumeAttack() => attackPressedAt = float.NegativeInfinity;
 
     public void ConsumeDash() => DashPressed = false;
 
@@ -200,7 +202,7 @@ public class PlayerControl : MonoBehaviour
             return;
         }
 
-        AttackPressed = true;
+        attackPressedAt = Time.time;
     }
 
     private static bool IsPointerOverUI()

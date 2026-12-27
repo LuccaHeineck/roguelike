@@ -6,11 +6,12 @@ public class PlayerAttackState : IState
     private PlayerAttackHitboxController hitboxController;
 
     private float timer;
-    private const float attackDuration = 0.54f;
 
     private int comboStep;
-    private bool comboQueued;
+    private float leftAt = float.NegativeInfinity;
     private const int maxComboStep = 2;
+    private bool IsLastStrike => comboStep >= maxComboStep - 1;
+    private int NextStep => IsLastStrike ? 0 : comboStep + 1;
 
     public PlayerAttackState(PlayerControl player, int step = 0)
     {
@@ -23,7 +24,6 @@ public class PlayerAttackState : IState
     {
         player.Face(player.GetAimDirection());
 
-        comboQueued = false;
         timer = 0f;
 
         // Hitbox e desenho saem na mesma direção, para o golpe acertar onde aparece
@@ -49,33 +49,42 @@ public class PlayerAttackState : IState
         // O passo não é preso em 4 direções: vai exatamente para onde o player mira
         player.MoveVelocity = player.FacingDirection * player.AttackData.GetLungeSpeed(timer);
 
-        if (player.AttackPressed && !comboQueued)
+        bool isReleased = timer >= player.AttackData.ReleaseTime;
+
+        if (isReleased && player.DashPressed)
         {
-            comboQueued = true;
+            player.StartDash();
+            return;
+        }
+
+        // O último golpe só recomeça o combo depois de solto
+        bool canStrikeAgain = IsLastStrike ? isReleased : timer >= player.AttackData.NextStrikeTime;
+
+        if (canStrikeAgain && player.AttackPressed)
+        {
             player.ConsumeAttack();
+            comboStep = NextStep;
+            player.StateMachine.ChangeState(player.AttackState);
+            return;
         }
 
-        if (timer >= attackDuration)
-        {
-            if (comboQueued && comboStep < maxComboStep - 1)
-            {
-                comboStep++;
-                player.StateMachine.ChangeState(player.AttackState);
-                return;
-            }
-
-            if (player.HasMoveInput)
-                player.StartRun();
-            else
-                player.StartIdle();
-        }
+        if (isReleased && player.HasMoveInput)
+            player.StartRun();
+        else if (timer >= player.AttackData.Duration)
+            player.StartIdle();
     }
 
     public void Exit()
     {
-        player.ConsumeAttack();
+        leftAt = Time.time;
+        hitboxController.DisableHitbox();
         player.SpriteRenderer.flipX = false;
     }
 
-    public void ResetCombo() => comboStep = 0;
+    // Se o último golpe foi há pouco, continua o combo; senão, volta ao primeiro
+    public void ChooseStrike()
+    {
+        bool isRecent = Time.time - leftAt <= player.AttackData.ComboMemory;
+        comboStep = isRecent ? NextStep : 0;
+    }
 }
