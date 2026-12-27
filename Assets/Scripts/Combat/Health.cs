@@ -43,6 +43,7 @@ public class Health : MonoBehaviour
     public bool IsDead { get; private set; }
     public event Action OnDeath;
     public event Action OnDamage;
+    public event Action<HitInfo> OnHit;  // só golpes
     public event Action OnHeal;
     public event Action<int, int> OnHealthChanged;  // (currentHealth, maxHealth)
 
@@ -53,6 +54,14 @@ public class Health : MonoBehaviour
         CurrentHealth = MaxHealth;
         UpdateDebugValues();
         OnHealthChanged?.Invoke(CurrentHealth, MaxHealth);
+    }
+
+    public void TakeHit(HitInfo hit)
+    {
+        if (IsDead) return;
+
+        TakeDamage(hit.Damage);
+        OnHit?.Invoke(hit);
     }
 
     public void TakeDamage(int damage)

@@ -32,12 +32,14 @@ public class DamageDealer : MonoBehaviour
                 : 0;
             int finalDamage = Mathf.Max(1, damageSource.Damage - defense);
 
-            health.TakeDamage(finalDamage);
+            Vector2 hitPoint = other.ClosestPoint(transform.position);
+            Vector2 direction = (health.transform.position - damageSource.transform.position).normalized;
+
+            health.TakeHit(new HitInfo(finalDamage, direction, hitPoint));
 
             sourceEffectController = ResolveSourceEffectController();
             if (sourceEffectController != null)
             {
-                Vector2 hitPoint = other.ClosestPoint(transform.position);
                 HitEventData hitEvent = new HitEventData(health, other, finalDamage, hitPoint);
                 sourceEffectController.NotifyHitDealt(hitEvent);
             }

@@ -84,9 +84,9 @@ public class SlimeControl : MonoBehaviour
         StateMachine.ChangeState(AttackState);
     }
 
-    public void StartHurt()
+    public void StartHurt(HitInfo hit)
     {
-        if (!IsAttacking)
+        if (!IsAttacking && !Health.IsDead)
             StateMachine.ChangeState(HurtState);
     }
 
@@ -139,13 +139,13 @@ public class SlimeControl : MonoBehaviour
     private void OnEnable()
     {
         Health.OnDeath += Die;
-        Health.OnDamage += StartHurt;
+        Health.OnHit += StartHurt;
     }
 
     private void OnDisable()
     {
         Health.OnDeath -= Die;
-        Health.OnDamage -= StartHurt;
+        Health.OnHit -= StartHurt;
     }
 
     public void Die()
