@@ -1,7 +1,7 @@
 using UnityEngine;
 using TMPro;
 
-public class VolumeOption : MonoBehaviour
+public class VolumeOption : MonoBehaviour, ISettingOption
 {
     [SerializeField] private TextMeshProUGUI valueText;
     [SerializeField] private string parameter = AudioManager.MasterVolume;
@@ -25,6 +25,12 @@ public class VolumeOption : MonoBehaviour
     public void Next()
     {
         volume = Mathf.Min(volume + Step, 100);
+        Apply();
+    }
+
+    public void RestoreDefault()
+    {
+        volume = AudioManager.DefaultVolume;
         Apply();
     }
 

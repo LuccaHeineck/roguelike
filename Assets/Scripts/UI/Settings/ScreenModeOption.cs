@@ -1,7 +1,7 @@
 using UnityEngine;
 using TMPro;
 
-public class ScreenModeOption : MonoBehaviour
+public class ScreenModeOption : MonoBehaviour, ISettingOption
 {
     [SerializeField] private TextMeshProUGUI valueText;
 
@@ -20,6 +20,8 @@ public class ScreenModeOption : MonoBehaviour
     };
 
     private const int DefaultIndex = 1; // Janela sem bordas
+
+    public static FullScreenMode DefaultMode => modes[DefaultIndex];
 
     private int index;
 
@@ -42,6 +44,14 @@ public class ScreenModeOption : MonoBehaviour
     {
         index = (index + 1) % modes.Length;
         Apply();
+    }
+
+    // Não mexe na tela: o ResolutionOption aplica modo e resolução juntos numa só chamada,
+    // porque o Screen.fullScreenMode só muda no fim do frame e um desfaria o outro
+    public void RestoreDefault()
+    {
+        index = DefaultIndex;
+        UpdateText();
     }
 
     private void Apply()
