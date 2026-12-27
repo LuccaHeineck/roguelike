@@ -10,6 +10,8 @@ public class AudioManager : MonoBehaviour
     public const string MusicVolume = "MusicVolume";
     public const string SFXVolume = "SFXVolume";
 
+    public const int DefaultVolume = 100;
+
     private const int SourceCount = 8;
     private const float MinDecibels = -80f;
 
@@ -63,7 +65,7 @@ public class AudioManager : MonoBehaviour
 
     public int GetVolume(string parameter)
     {
-        return Mathf.Clamp(PlayerPrefs.GetInt(parameter, 100), 0, 100);
+        return Mathf.Clamp(PlayerPrefs.GetInt(parameter, DefaultVolume), 0, 100);
     }
 
     public void SetVolume(string parameter, int percent)

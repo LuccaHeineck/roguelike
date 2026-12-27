@@ -24,7 +24,18 @@ public class SettingsPanel : MonoBehaviour
             return;
 
         gameObject.SetActive(false);
+
+        // Salvar só ao fechar evita gravar no disco a cada clique nas opções
+        PlayerPrefs.Save();
+
         Closed?.Invoke();
+    }
+
+    // Volta todas as opções do painel ao padrão, inclusive as que estão inativas
+    public void RestoreDefaults()
+    {
+        foreach (ISettingOption option in GetComponentsInChildren<ISettingOption>(true))
+            option.RestoreDefault();
     }
 
     public void Toggle()
