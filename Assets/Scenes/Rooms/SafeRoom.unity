@@ -145,7 +145,7 @@ Transform:
   m_GameObject: {fileID: 108902103}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.0200006, y: 0.3166656, z: 0}
+  m_LocalPosition: {x: -0.215, y: -0.85, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -680,7 +680,7 @@ Transform:
   m_GameObject: {fileID: 517735162}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.7178631, y: 3.3780246, z: 0}
+  m_LocalPosition: {x: 1.7178631, y: 2.729, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1381,7 +1381,7 @@ PolygonCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 4.5, y: 2.9166667}
+    oldSize: {x: 3.375, y: 2.1875}
     newSize: {x: 3.375, y: 3.9375}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -1389,14 +1389,14 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -1.7625988, y: 1.4034055}
-      - {x: -2.1327763, y: 1.0738286}
-      - {x: -2.105031, y: -0.6388521}
-      - {x: 2.0949554, y: -0.64160395}
-      - {x: 2.078486, y: -0.3438214}
-      - {x: 2.029378, y: 0.78173745}
-      - {x: 1.9566574, y: 1.2211295}
-      - {x: 1.7624006, y: 1.3957604}
+    - - {x: -1.321949, y: 1.052554}
+      - {x: -1.599582, y: 0.805371}
+      - {x: -1.578773, y: -0.479139}
+      - {x: 1.571217, y: -0.481203}
+      - {x: 1.558864, y: -0.257866}
+      - {x: 1.522034, y: 0.586303}
+      - {x: 1.467493, y: 0.915847}
+      - {x: 1.3218, y: 1.04682}
   m_UseDelaunayMesh: 1
 --- !u!1 &1159962396
 GameObject:
@@ -63287,7 +63287,7 @@ CapsuleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Size: {x: 2.5226994, y: 1.5762484}
+  m_Size: {x: 1.576687, y: 0.985155}
   m_Direction: 1
 --- !u!212 &1431118226
 SpriteRenderer:
