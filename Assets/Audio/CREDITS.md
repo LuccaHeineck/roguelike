@@ -1,9 +1,9 @@
 # Origem dos sons
 
-| Arquivo | Origem | Licença |
-|---|---|---|
-| UI/button_hover | click_002, da Kenney | CC0 |
-| UI/button_click | Edição nossa com click_002, bong_001 e glass_001, da Kenney | CC0 |
-| UI/option_change | click_003, da Kenney | CC0 |
+Todos os sons foram gravados e editados pelo grupo.
 
-Pacote Interface Sounds: https://kenney.nl/assets/interface-sounds
+| Arquivo | Como foi feito |
+|---|---|
+| UI/button_click | Batida de dedo numa caixa de papelão e unha num copo de vidro |
+| UI/button_hover | Unha batendo num celular |
+| UI/option_change | Raspada numa caixa de papelão |
