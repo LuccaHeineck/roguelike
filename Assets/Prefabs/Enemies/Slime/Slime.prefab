@@ -171,6 +171,7 @@ GameObject:
   - component: {fileID: 2155014274791773937}
   - component: {fileID: 7229808871782995443}
   - component: {fileID: 4002763790114199220}
+  - component: {fileID: 2115921593809305367}
   m_Layer: 7
   m_Name: Slime
   m_TagString: Untagged
@@ -469,3 +470,17 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: -0.35}
   m_Radius: 0.35
+--- !u!114 &2115921593809305367
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7220173918255507538}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6644f0858025dce4cac3ab3dcdc48bfd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitFeedback
+  hitFreeze: 0.05
+  deathFreeze: 0.08
