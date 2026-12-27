@@ -105,6 +105,7 @@ GameObject:
   - component: {fileID: 100277978128683591}
   - component: {fileID: 8753603656234736929}
   - component: {fileID: 3969616949156866717}
+  - component: {fileID: 4866003585441445033}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -506,6 +507,7 @@ MonoBehaviour:
   debugCurrentHealth: 0
   debugMaxHealth: 0
   baseMaxHealth: 10
+  invincibleTime: 1.2
 --- !u!114 &2881263092270960316
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -659,6 +661,19 @@ MonoBehaviour:
     m_DissipationDistance: 100
     m_PropagationSpeed: 343
   m_DefaultVelocity: {x: 0, y: -1, z: 0}
+--- !u!114 &4866003585441445033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7220173918255507538}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80a5612aae20a7b418185cd1f56fa20d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InvincibilityBlink
+  interval: 0.1
 --- !u!1 &7721481249557805268
 GameObject:
   m_ObjectHideFlags: 0

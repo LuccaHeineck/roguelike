@@ -21,6 +21,9 @@ public class Health : MonoBehaviour
     private ICurrentHealthState currentHealthState;
     [Tooltip("Ignorado em quem tem PlayerStats")]
     [SerializeField] private int baseMaxHealth = 10;
+    [Tooltip("Segundos iframe depois de tomar hit. 0 = desligado")]
+    [SerializeField, Min(0f)] private float invincibleTime = 0f;
+    private float invincibleUntil;
     private int currentHealth;
 
     public int CurrentHealth
@@ -41,6 +44,7 @@ public class Health : MonoBehaviour
         ? maxHealthProvider.GetMaxHealth()
         : baseMaxHealth);
     public bool IsDead { get; private set; }
+    public bool IsInvincible => Time.time < invincibleUntil;
     public event Action OnDeath;
     public event Action OnDamage;
     public event Action<HitInfo> OnHit;  // só golpes
@@ -58,8 +62,9 @@ public class Health : MonoBehaviour
 
     public void TakeHit(HitInfo hit)
     {
-        if (IsDead) return;
+        if (IsDead || IsInvincible) return;
 
+        invincibleUntil = Time.time + invincibleTime;
         TakeDamage(hit.Damage);
         OnHit?.Invoke(hit);
     }
