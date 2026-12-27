@@ -86,11 +86,14 @@ public class SlimeControl : MonoBehaviour
 
     public void StartHurt(HitInfo hit)
     {
-        if (!IsAttacking && !Health.IsDead)
-            StateMachine.ChangeState(HurtState);
+        // Só não interrompe no instante em que o golpe dele está saindo
+        if (attackHitbox.enabled || Health.IsDead) return;
+
+        StateMachine.ChangeState(HurtState);
     }
 
-    private void EnableHitbox() => attackHitbox.enabled = true;
+    // Chamado pela animação. Se o ataque foi interrompido, a hitbox não liga
+    private void EnableHitbox() => attackHitbox.enabled = IsAttacking;
     private void DisableHitbox() => attackHitbox.enabled = false;
 
     public bool CloseToPlayer()

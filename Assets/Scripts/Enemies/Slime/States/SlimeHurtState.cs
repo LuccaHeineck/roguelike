@@ -13,6 +13,7 @@ public class SlimeHurtState : IState
         slime.Animator.SetTrigger("takingDamage");
 
         slime.Agent.speed = 0f;
+        slime.Agent.velocity = Vector3.zero;
         timer = 0;
     }
 
