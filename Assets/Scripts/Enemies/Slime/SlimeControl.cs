@@ -14,11 +14,13 @@ public class SlimeControl : MonoBehaviour
     public Rigidbody2D Rb { get; private set; }
     public Animator Animator { get; private set; }
     public StateMachine StateMachine { get; private set; }
-    public BoxCollider2D BoxCollider { get; private set; }
+    public Collider2D BodyCollider { get; private set; }
     public Transform[] patrolPoints;
     public NavMeshAgent Agent { get; private set; }
     public CircleCollider2D attackHitbox;
     public float detectionRange = 6f;
+    [Tooltip("Distância até o player para começar o ataque")]
+    public float attackRange = 1.5f;
     public float chasingRange = 10f;
     public Health Health { get; private set; }
     [HideInInspector] public bool IsAttacking { get; set; }
@@ -37,7 +39,7 @@ public class SlimeControl : MonoBehaviour
         Agent = GetComponent<NavMeshAgent>();
         Rb = GetComponent<Rigidbody2D>();
         Animator = GetComponent<Animator>();
-        BoxCollider = GetComponent<BoxCollider2D>();
+        BodyCollider = GetComponent<Collider2D>();
 
         StateMachine = new StateMachine();
 
@@ -82,13 +84,16 @@ public class SlimeControl : MonoBehaviour
         StateMachine.ChangeState(AttackState);
     }
 
-    public void StartHurt()
+    public void StartHurt(HitInfo hit)
     {
-        if (!IsAttacking)
-            StateMachine.ChangeState(HurtState);
+        // Só não interrompe no instante em que o golpe dele está saindo
+        if (attackHitbox.enabled || Health.IsDead) return;
+
+        StateMachine.ChangeState(HurtState);
     }
 
-    private void EnableHitbox() => attackHitbox.enabled = true;
+    // Chamado pela animação. Se o ataque foi interrompido, a hitbox não liga
+    private void EnableHitbox() => attackHitbox.enabled = IsAttacking;
     private void DisableHitbox() => attackHitbox.enabled = false;
 
     public bool CloseToPlayer()
@@ -96,7 +101,7 @@ public class SlimeControl : MonoBehaviour
         if (Target == null) return false;
 
         float distance = Vector2.Distance(Target.position, transform.position);
-        return distance <= 0.5f * attackHitbox.radius;
+        return distance <= attackRange;
     }
 
     public bool CanSeePlayer()
@@ -137,13 +142,13 @@ public class SlimeControl : MonoBehaviour
     private void OnEnable()
     {
         Health.OnDeath += Die;
-        Health.OnDamage += StartHurt;
+        Health.OnHit += StartHurt;
     }
 
     private void OnDisable()
     {
         Health.OnDeath -= Die;
-        Health.OnDamage -= StartHurt;
+        Health.OnHit -= StartHurt;
     }
 
     public void Die()

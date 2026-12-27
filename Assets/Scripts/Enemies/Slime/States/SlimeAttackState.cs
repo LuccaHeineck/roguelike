@@ -37,6 +37,7 @@ public class SlimeAttackState : IState
     public void Exit()
     {
         slime.IsAttacking = false;
+        slime.attackHitbox.enabled = false;
     }
 
 }

@@ -6,11 +6,12 @@ public class PlayerAttackState : IState
     private PlayerAttackHitboxController hitboxController;
 
     private float timer;
-    private const float attackDuration = 0.54f;
 
     private int comboStep;
-    private bool comboQueued;
+    private float leftAt = float.NegativeInfinity;
     private const int maxComboStep = 2;
+    private bool IsLastStrike => comboStep >= maxComboStep - 1;
+    private int NextStep => IsLastStrike ? 0 : comboStep + 1;
 
     public PlayerAttackState(PlayerControl player, int step = 0)
     {
@@ -21,13 +22,21 @@ public class PlayerAttackState : IState
 
     public void Enter()
     {
-        comboQueued = false;
+        player.Face(player.GetAimDirection());
+
         timer = 0f;
 
-        hitboxController.SetDirection(player.LastMoveInput);
+        // Hitbox e desenho saem na mesma direção, para o golpe acertar onde aparece
+        hitboxController.SetDirection(player.FacingCardinal);
 
-        player.Animator.SetFloat("lastInputX", player.LastMoveInput.x);
-        player.Animator.SetFloat("lastInputY", player.LastMoveInput.y);
+        player.Animator.SetFloat("lastInputX", player.FacingCardinal.x);
+        player.Animator.SetFloat("lastInputY", player.FacingCardinal.y);
+
+        // Golpes para cima e para baixo espelham conforme o lado da mira.
+        // O desenho original de cima serve para a esquerda; o de baixo, para a direita
+        bool flipUp = player.FacingCardinal.y > 0f && player.FacingDirection.x > 0f;
+        bool flipDown = player.FacingCardinal.y < 0f && player.FacingDirection.x < 0f;
+        player.SpriteRenderer.flipX = flipUp || flipDown;
 
         player.Animator.SetInteger("ComboStep", comboStep);
         player.Animator.SetTrigger("Attacking");
@@ -37,31 +46,45 @@ public class PlayerAttackState : IState
     {
         timer += Time.deltaTime;
 
-        player.Rb.linearVelocity = player.Rb.linearVelocity * 0.99f;
+        // O passo não é preso em 4 direções: vai exatamente para onde o player mira
+        player.MoveVelocity = player.FacingDirection * player.AttackData.GetLungeSpeed(timer);
 
-        if (player.AttackPressed && !comboQueued)
+        bool isReleased = timer >= player.AttackData.ReleaseTime;
+
+        if (isReleased && player.DashPressed)
         {
-            comboQueued = true;
+            player.StartDash();
+            return;
+        }
+
+        // O último golpe só recomeça o combo depois de solto
+        bool canStrikeAgain = IsLastStrike ? isReleased : timer >= player.AttackData.NextStrikeTime;
+
+        if (canStrikeAgain && player.AttackPressed)
+        {
             player.ConsumeAttack();
+            comboStep = NextStep;
+            player.StateMachine.ChangeState(player.AttackState);
+            return;
         }
 
-        if (timer >= attackDuration)
-        {
-            if (comboQueued && comboStep < maxComboStep - 1)
-            {
-                comboStep++;
-                player.StateMachine.ChangeState(player.AttackState);
-                return;
-            }
-
-            if (player.HasMoveInput)
-                player.StartRun();
-            else
-                player.StartIdle();
-        }
+        if (isReleased && player.HasMoveInput)
+            player.StartRun();
+        else if (timer >= player.AttackData.Duration)
+            player.StartIdle();
     }
 
-    public void Exit() => player.ConsumeAttack();
+    public void Exit()
+    {
+        leftAt = Time.time;
+        hitboxController.DisableHitbox();
+        player.SpriteRenderer.flipX = false;
+    }
 
-    public void ResetCombo() => comboStep = 0;
+    // Se o último golpe foi há pouco, continua o combo; senão, volta ao primeiro
+    public void ChooseStrike()
+    {
+        bool isRecent = Time.time - leftAt <= player.AttackData.ComboMemory;
+        comboStep = isRecent ? NextStep : 0;
+    }
 }

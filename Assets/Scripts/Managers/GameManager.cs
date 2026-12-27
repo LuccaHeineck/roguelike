@@ -9,6 +9,8 @@ public class GameManager : MonoBehaviour
     public bool CanPause { get; private set; } = true;
 
     public event Action<GameState> OnStateChanged;
+    private float freezeEndsAt;
+    private bool isFrozen;
 
     // Precisamos disso, porque o GameManager é necessário em todas cenas, então ele precisa ser criado
     // antes de qualquer cena ser carregada. Se não fizermos isso, o GameManager só será criado quando a primeira cena que o contém for carregada.
@@ -36,9 +38,35 @@ public class GameManager : MonoBehaviour
     private void ChangeState(GameState newState)
     {
         CurrentState = newState;
-        bool isRunning = newState == GameState.Playing || newState == GameState.Inventory;
-        Time.timeScale = isRunning ? 1f : 0f;
+        UpdateTimeScale();
         OnStateChanged?.Invoke(newState);
+    }
+
+    private void Update()
+    {
+        if (isFrozen && Time.realtimeSinceStartup >= freezeEndsAt)
+        {
+            isFrozen = false;
+            UpdateTimeScale();
+        }
+    }
+
+    // Para o jogo por um instante quando um golpe acerta
+    public void FreezeFrame(float duration)
+    {
+        if (duration <= 0f) return;
+
+        // Vale o congelamento que terminar por último; eles não somam
+        freezeEndsAt = Mathf.Max(freezeEndsAt, Time.realtimeSinceStartup + duration);
+        isFrozen = true;
+        UpdateTimeScale();
+    }
+
+    // único lugar que mexe no tempo do jogo
+    private void UpdateTimeScale()
+    {
+        bool isRunning = CurrentState == GameState.Playing || CurrentState == GameState.Inventory;
+        Time.timeScale = isRunning && !isFrozen ? 1f : 0f;
     }
 
     public void PauseGame()

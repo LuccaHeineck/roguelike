@@ -11,18 +11,22 @@ public class PlayerDashState : IState
 
     public void Enter()
     {
-        timer = 0f;
-        initialDirection = player.LastMoveInput;
+        player.Face(player.MoveDirection);
 
+        timer = 0f;
+        initialDirection = player.FacingDirection;
+
+        player.BodyCollider.excludeLayers = LayerMask.GetMask("Enemies");
+        player.Health.IsDodging = true;
         player.Animator.SetBool("isRunning", true);
-        player.Animator.SetFloat("lastInputX", player.LastMoveInput.x);
-        player.Animator.SetFloat("lastInputY", player.LastMoveInput.y);
+        player.Animator.SetFloat("lastInputX", player.FacingDirection.x);
+        player.Animator.SetFloat("lastInputY", player.FacingDirection.y);
     }
 
     public void Update()
     {
         timer += Time.deltaTime;
-        player.Rb.linearVelocity = initialDirection * (player.DashDistance / player.DashDuration);
+        player.MoveVelocity = initialDirection * (player.DashDistance / player.DashDuration);
 
         if (timer >= player.DashDuration)
         {
@@ -36,6 +40,8 @@ public class PlayerDashState : IState
     public void Exit()
     {
         player.RegisterDashEnd();
+        player.BodyCollider.excludeLayers = 0;
+        player.Health.IsDodging = false;
         player.Animator.SetBool("isRunning", false);
     }
 }
