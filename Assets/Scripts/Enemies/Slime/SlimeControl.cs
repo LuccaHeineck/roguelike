@@ -14,11 +14,13 @@ public class SlimeControl : MonoBehaviour
     public Rigidbody2D Rb { get; private set; }
     public Animator Animator { get; private set; }
     public StateMachine StateMachine { get; private set; }
-    public BoxCollider2D BoxCollider { get; private set; }
+    public Collider2D BodyCollider { get; private set; }
     public Transform[] patrolPoints;
     public NavMeshAgent Agent { get; private set; }
     public CircleCollider2D attackHitbox;
     public float detectionRange = 6f;
+    [Tooltip("Distância até o player para começar o ataque")]
+    public float attackRange = 1.5f;
     public float chasingRange = 10f;
     public Health Health { get; private set; }
     [HideInInspector] public bool IsAttacking { get; set; }
@@ -37,7 +39,7 @@ public class SlimeControl : MonoBehaviour
         Agent = GetComponent<NavMeshAgent>();
         Rb = GetComponent<Rigidbody2D>();
         Animator = GetComponent<Animator>();
-        BoxCollider = GetComponent<BoxCollider2D>();
+        BodyCollider = GetComponent<Collider2D>();
 
         StateMachine = new StateMachine();
 
@@ -96,7 +98,7 @@ public class SlimeControl : MonoBehaviour
         if (Target == null) return false;
 
         float distance = Vector2.Distance(Target.position, transform.position);
-        return distance <= 0.5f * attackHitbox.radius;
+        return distance <= attackRange;
     }
 
     public bool CanSeePlayer()

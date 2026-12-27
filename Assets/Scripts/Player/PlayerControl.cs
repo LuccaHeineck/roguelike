@@ -19,6 +19,7 @@ public class PlayerControl : MonoBehaviour
     public float DashDistance => dashDistance;
     public float DashDuration => dashDuration;
     public Rigidbody2D Rb { get; private set; }
+    public Collider2D BodyCollider { get; private set; }
     public Animator Animator { get; private set; }
     public Vector2 MoveInput { get; private set; }
     public Vector2 LastMoveInput { get; private set; } = Vector2.down;
@@ -45,6 +46,7 @@ public class PlayerControl : MonoBehaviour
     void Awake()
     {
         Rb = GetComponent<Rigidbody2D>();
+        BodyCollider = GetComponent<Collider2D>();
         Animator = GetComponent<Animator>();
         Stats = GetComponent<PlayerStats>();
         Health = GetComponent<Health>();

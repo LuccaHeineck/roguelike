@@ -14,6 +14,7 @@ public class PlayerDashState : IState
         timer = 0f;
         initialDirection = player.LastMoveInput;
 
+        player.BodyCollider.excludeLayers = LayerMask.GetMask("Enemies");
         player.Animator.SetBool("isRunning", true);
         player.Animator.SetFloat("lastInputX", player.LastMoveInput.x);
         player.Animator.SetFloat("lastInputY", player.LastMoveInput.y);
@@ -36,6 +37,7 @@ public class PlayerDashState : IState
     public void Exit()
     {
         player.RegisterDashEnd();
+        player.BodyCollider.excludeLayers = 0;
         player.Animator.SetBool("isRunning", false);
     }
 }
