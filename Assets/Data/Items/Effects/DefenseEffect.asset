@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StatEffect
   effectDescription: Aumenta defesa
   stat: 2
-  value: 5
+  value: 10

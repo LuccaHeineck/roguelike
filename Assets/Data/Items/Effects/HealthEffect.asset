@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StatEffect
   effectDescription: +5 de vida
   stat: 1
-  value: 5
+  value: 20

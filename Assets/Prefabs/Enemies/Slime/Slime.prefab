@@ -371,7 +371,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00e64fac96c38464081275aa9354437b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageSource
-  baseDamage: 1
+  baseDamage: 10
 --- !u!114 &6121378230187879743
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -386,7 +386,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Health
   debugCurrentHealth: 0
   debugMaxHealth: 0
-  baseMaxHealth: 10
+  baseMaxHealth: 100
   invincibleTime: 0
 --- !u!114 &24079950380958629
 MonoBehaviour:

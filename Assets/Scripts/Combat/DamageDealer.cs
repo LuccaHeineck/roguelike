@@ -27,10 +27,8 @@ public class DamageDealer : MonoBehaviour
         if (health != null)
         {
             IDefenseProvider defenseProvider = health.GetComponent<IDefenseProvider>();
-            int defense = defenseProvider != null
-                ? Mathf.Max(0, defenseProvider.GetDefense())
-                : 0;
-            int finalDamage = Mathf.Max(1, damageSource.Damage - defense);
+            int defense = defenseProvider != null ? defenseProvider.GetDefense() : 0;
+            int finalDamage = DamageFormula.Calculate(damageSource.Damage, defense);
 
             Vector2 hitPoint = other.ClosestPoint(transform.position);
             Vector2 direction = (health.transform.position - damageSource.transform.position).normalized;

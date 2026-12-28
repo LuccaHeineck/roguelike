@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StatEffect
   effectDescription: dano +2
   stat: 3
-  value: 2
+  value: 20
