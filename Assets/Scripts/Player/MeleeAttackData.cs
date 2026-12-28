@@ -12,7 +12,7 @@ public class MeleeAttackData : ScriptableObject
     [Header("Timing")]
     [Tooltip("Quando o próximo golpe do combo já pode sair, em segundos")]
     [SerializeField, Min(0f)] private float nextStrikeTime = 0.25f;
-    [Tooltip("Quando o player já pode andar, dar dash ou recomeçar o combo")]
+    [Tooltip("Quando o player já pode andar ou recomeçar o combo. O dash cancela a qualquer momento")]
     [SerializeField, Min(0f)] private float releaseTime = 0.3f;
     [Tooltip("Duração do golpe inteiro, se o player não fizer mais nada")]
     [SerializeField, Min(0f)] private float duration = 0.54f;
