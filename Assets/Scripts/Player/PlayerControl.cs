@@ -155,7 +155,10 @@ public class PlayerControl : MonoBehaviour
 
     public void Dash(InputAction.CallbackContext context)
     {
-        if (context.performed && (Time.time - LastDashAt > DashCooldown))
+        // O tempo de espera só começa a contar no fim do dash, então durante ele o botão não vale
+        bool isDashing = StateMachine.CurrentState == DashState;
+
+        if (context.performed && !isDashing && Time.time - LastDashAt > DashCooldown)
             DashPressed = true;
     }
 
