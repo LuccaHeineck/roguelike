@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Projectile : MonoBehaviour
 {
-    private Rigidbody2D rBody;
+    protected Rigidbody2D rBody;
     private Rigidbody2D ownerBody;
     private DamageSource damageSource;
 
@@ -27,7 +27,7 @@ public class Projectile : MonoBehaviour
         }
     }
 
-    public void Launch(float speed, float lifeTime, Rigidbody2D owner)
+    public virtual void Launch(float speed, float lifeTime, Rigidbody2D owner)
     {
         rBody.linearVelocity = transform.right * speed;
         ownerBody = owner;
