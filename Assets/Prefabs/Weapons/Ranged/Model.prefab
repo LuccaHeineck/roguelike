@@ -43,7 +43,7 @@ GameObject:
   - component: {fileID: 7998829504437349298}
   - component: {fileID: 2504973754832569750}
   m_Layer: 0
-  m_Name: AK-47
+  m_Name: Model
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -140,4 +140,4 @@ MonoBehaviour:
   FireRate: 60
   ProjectilePrefab: {fileID: 4830224090144769960, guid: ed3beb1c9d85e1b4392f939770db24e8, type: 3}
   Speed: 1
-  LifeTime: 10
+  LifeTime: 1

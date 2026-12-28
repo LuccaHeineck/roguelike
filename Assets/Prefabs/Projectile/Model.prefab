@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 4830224090144769960}
   - component: {fileID: 3173977905467503480}
   m_Layer: 0
-  m_Name: Projectile
+  m_Name: Model
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
