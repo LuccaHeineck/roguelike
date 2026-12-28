@@ -28,8 +28,13 @@ public class PassiveEffectContext
         if (owner == null)
             return null;
 
-        return owner.GetComponent<T>()
-            ?? owner.GetComponentInChildren<T>()
-            ?? owner.GetComponentInParent<T>();
+        // Sem ??: ele não entende objeto destruído da Unity
+        T component = owner.GetComponent<T>();
+        if (component == null)
+            component = owner.GetComponentInChildren<T>();
+        if (component == null)
+            component = owner.GetComponentInParent<T>();
+
+        return component;
     }
 }

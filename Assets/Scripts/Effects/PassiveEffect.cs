@@ -4,7 +4,9 @@ using UnityEngine;
  * PassiveEffect é uma classe base para efeitos passivos que têm comportamento em tempo real no jogo, como efeitos que precisam ser atualizados a cada frame ou que reagem a eventos como causar dano.
  * Ela é um ScriptableObject que pode ser criado como um asset no Unity, e tem um método abstrato para criar uma instância do efeito (PassiveEffectInstance).
  * 
- * A classe PassiveEffectInstance define os métodos para aplicar, remover, atualizar a cada frame (OnTick) e reagir a eventos de hit (OnHitDealt) para o efeito passivo.
+ * A classe PassiveEffectInstance define os métodos para aplicar, remover, atualizar a cada frame (OnTick) e reagir a eventos:
+ * dar um golpe (OnHitDealt), apanhar (OnHitTaken) e matar um inimigo (OnEnemyKilled).
+ * Há uma instância por efeito e por quem deu o efeito (item, deus, raça); Copies diz quantas cópias o player tem.
  * Esses efeitos são usados para criar comportamentos dinâmicos e interativos, como buffs temporários, efeitos de área, etc. Hoje vêm dos itens; depois, também de deuses e raças.
  */
 
@@ -18,11 +20,23 @@ public abstract class PassiveEffect : ScriptableObject
 
 public abstract class PassiveEffectInstance
 {
+    // Quantas cópias o player tem; só o PassiveEffectController altera
+    public int Copies { get; internal set; }
+
+    // Na primeira cópia, antes do OnCopiesChanged
     public virtual void OnApply(PassiveEffectContext context) { }
 
+    // Quando a última cópia sai
     public virtual void OnRemove(PassiveEffectContext context) { }
+
+    // Sempre que Copies muda, inclusive na primeira; change é positivo ao ganhar e negativo ao perder
+    public virtual void OnCopiesChanged(PassiveEffectContext context, int change) { }
 
     public virtual void OnTick(PassiveEffectContext context, float deltaTime) { }
 
     public virtual void OnHitDealt(PassiveEffectContext context, HitEventData hitData) { }
+
+    public virtual void OnHitTaken(PassiveEffectContext context, HitInfo hit) { }
+
+    public virtual void OnEnemyKilled(PassiveEffectContext context, Health enemy) { }
 }

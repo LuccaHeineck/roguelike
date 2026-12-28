@@ -3,6 +3,7 @@ using UnityEngine;
 /* 
  * BurnOnHitEffect é uma classe que aplica o BurnEffect quando o player dá um hit
  * Ele seta os valores do burn e em seu "onHitDealt" atribui o BurnEffect no health da entidade e aplica o burn
+ * Cada cópia soma stacksPerProc por acerto. O dano da queimadura vem por TakeDamage, então não conta como golpe
  */
 
 [CreateAssetMenu(fileName = "BurnOnHitEffect", menuName = "Game/Effects/Burn On Hit")]
@@ -88,7 +89,7 @@ public class BurnOnHitEffect : PassiveEffect
                 tickInterval,
                 duration,
                 maxStacks,
-                stacksPerProc);
+                stacksPerProc * Copies);
         }
     }
 }
