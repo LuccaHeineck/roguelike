@@ -165,7 +165,6 @@ public class ItemSelectScreen : MonoBehaviour
         }
 
         currentOffer.Take(itemData);
-        Debug.Log($"[SELECTED] {itemData.ItemName}");
 
         if (currentOffer.IsExhausted)
             Close();

@@ -54,4 +54,29 @@ public class ItemData : ScriptableObject
             return string.Join("\n", lines);
         }
     }
+
+    // Avisa no Console sobre erros comuns ao montar o item no Inspector
+    private void OnValidate()
+    {
+        if (string.IsNullOrWhiteSpace(itemId))
+            Debug.LogWarning($"[ItemData] '{name}' has an empty itemId.", this);
+
+        if (string.IsNullOrWhiteSpace(itemName))
+            Debug.LogWarning($"[ItemData] '{name}' has an empty itemName.", this);
+
+        foreach (StatModifier modifier in statModifiers)
+        {
+            if (modifier == null || modifier.Type != StatModifierType.Percent)
+                continue;
+
+            if (modifier.Value > 5f || modifier.Value < -1f)
+                Debug.LogWarning($"[ItemData] '{name}' has a Percent {modifier.Stat} of {modifier.Value}. Remember that 0.1 = 10%.", this);
+        }
+
+        for (int i = 0; i < passiveEffects.Count; i++)
+        {
+            if (passiveEffects[i] == null)
+                Debug.LogWarning($"[ItemData] '{name}' has an empty slot in passiveEffects (element {i}).", this);
+        }
+    }
 }

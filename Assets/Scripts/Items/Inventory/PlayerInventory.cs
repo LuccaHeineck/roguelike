@@ -53,20 +53,6 @@ public class PlayerInventory : MonoBehaviour
         return GetTotalQuantity(itemData) > 0;
     }
 
-    public int GetUniqueItemCount()
-    {
-        HashSet<ItemData> uniqueItems = new HashSet<ItemData>();
-        for (int i = 0; i < stacks.Count; i++)
-        {
-            if (stacks[i].Item != null)
-            {
-                uniqueItems.Add(stacks[i].Item);
-            }
-        }
-
-        return uniqueItems.Count;
-    }
-
     // Único lugar com a regra de quem pode entrar: item único só se o player ainda não tem
     public bool CanReceive(ItemData itemData)
     {

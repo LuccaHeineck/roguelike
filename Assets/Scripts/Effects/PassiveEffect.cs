@@ -10,6 +10,13 @@ using UnityEngine;
  * Esses efeitos são usados para criar comportamentos dinâmicos e interativos, como buffs temporários, efeitos de área, etc. Hoje vêm dos itens; depois, também de deuses e raças.
  */
 
+/*
+ * Efeito novo (veja o HealOnPickupEffect):
+ * 1. Classe que herda de PassiveEffect, com [CreateAssetMenu] e os campos com [Min] ou [Range].
+ * 2. Description monta o texto a partir dos campos.
+ * 3. Uma classe de instância dentro dela, que recebe o efeito no construtor e sobrescreve só os avisos que usa.
+ * 4. Crie o asset na Unity e coloque no item.
+ */
 public abstract class PassiveEffect : ScriptableObject
 {
     // Texto do efeito mostrado no jogo, montado a partir dos valores do próprio efeito

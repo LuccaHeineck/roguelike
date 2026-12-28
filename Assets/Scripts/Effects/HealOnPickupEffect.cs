@@ -15,16 +15,17 @@ public class HealOnPickupEffect : PassiveEffect
 
     public override PassiveEffectInstance CreateInstance()
     {
-        return new HealOnPickupEffectInstance(healAmount);
+        return new HealOnPickupEffectInstance(this);
     }
 
+    // Fica dentro do efeito, então lê os campos privados dele direto
     private class HealOnPickupEffectInstance : PassiveEffectInstance
     {
-        private readonly int healAmount;
+        private readonly HealOnPickupEffect effect;
 
-        public HealOnPickupEffectInstance(int healAmount)
+        public HealOnPickupEffectInstance(HealOnPickupEffect effect)
         {
-            this.healAmount = Mathf.Max(1, healAmount);
+            this.effect = effect;
         }
 
         public override void OnCopiesChanged(PassiveEffectContext context, int change)
@@ -34,7 +35,7 @@ public class HealOnPickupEffect : PassiveEffect
                 return;
             }
 
-            context.Health.Heal(healAmount * change);
+            context.Health.Heal(effect.healAmount * change);
         }
     }
 }

@@ -32,38 +32,17 @@ public class BurnOnHitEffect : PassiveEffect
 
     public override PassiveEffectInstance CreateInstance()
     {
-        return new BurnOnHitEffectInstance(
-            procChance,
-            damagePerTick,
-            tickInterval,
-            duration,
-            maxStacks,
-            stacksPerProc);
+        return new BurnOnHitEffectInstance(this);
     }
 
+    // Fica dentro do efeito, então lê os campos privados dele direto
     private class BurnOnHitEffectInstance : PassiveEffectInstance
     {
-        private readonly float procChance;
-        private readonly int damagePerTick;
-        private readonly float tickInterval;
-        private readonly float duration;
-        private readonly int maxStacks;
-        private readonly int stacksPerProc;
+        private readonly BurnOnHitEffect effect;
 
-        public BurnOnHitEffectInstance(
-            float procChance,
-            int damagePerTick,
-            float tickInterval,
-            float duration,
-            int maxStacks,
-            int stacksPerProc)
+        public BurnOnHitEffectInstance(BurnOnHitEffect effect)
         {
-            this.procChance = Mathf.Clamp01(procChance);
-            this.damagePerTick = Mathf.Max(1, damagePerTick);
-            this.tickInterval = Mathf.Max(0.05f, tickInterval);
-            this.duration = Mathf.Max(0.05f, duration);
-            this.maxStacks = Mathf.Max(1, maxStacks);
-            this.stacksPerProc = Mathf.Max(1, stacksPerProc);
+            this.effect = effect;
         }
 
         public override void OnHitDealt(PassiveEffectContext context, HitEventData hitData)
@@ -73,7 +52,7 @@ public class BurnOnHitEffect : PassiveEffect
                 return;
             }
 
-            if (Random.value > procChance)
+            if (Random.value > effect.procChance)
             {
                 return;
             }
@@ -85,11 +64,11 @@ public class BurnOnHitEffect : PassiveEffect
             }
 
             burnEffect.ApplyOrRefreshBurn(
-                damagePerTick,
-                tickInterval,
-                duration,
-                maxStacks,
-                stacksPerProc * Copies);
+                effect.damagePerTick,
+                effect.tickInterval,
+                effect.duration,
+                effect.maxStacks,
+                effect.stacksPerProc * Copies);
         }
     }
 }

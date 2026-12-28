@@ -1,16 +1,11 @@
 /* 
  * ItemEffectApplier é uma classe estática responsável por aplicar e remover os efeitos de um item nos stats do jogador.
- * Ela tem métodos para aplicar ou remover um item inteiro ou uma pilha de itens: cada bônus de status (StatModifier) entra ou sai dos PlayerStats uma vez por cópia.
+ * Ela aplica ou remove uma pilha de itens: cada bônus de status (StatModifier) entra ou sai dos PlayerStats uma vez por cópia.
  * Depois dos status, ela adiciona ou remove os efeitos passivos do item no PassiveEffectController, com o item como source.
  */
 
 public static class ItemEffectApplier
 {
-    public static void ApplyItem(ItemData itemData, PlayerStats playerStats)
-    {
-        ApplyItemStack(itemData, playerStats, 1);
-    }
-
     public static void ApplyItemStack(ItemData itemData, PlayerStats playerStats, int stackCount)
     {
         if (itemData == null || playerStats == null || stackCount <= 0)
@@ -37,11 +32,6 @@ public static class ItemEffectApplier
         {
             passiveController.Add(effect, itemData, stackCount);
         }
-    }
-
-    public static void RemoveItem(ItemData itemData, PlayerStats playerStats)
-    {
-        RemoveItemStack(itemData, playerStats, 1);
     }
 
     public static void RemoveItemStack(ItemData itemData, PlayerStats playerStats, int stackCount)
