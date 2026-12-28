@@ -15,7 +15,8 @@ public class Projectile : MonoBehaviour
         // TODO: aplicar dano em collision.collider
         if (ownerBody != null && other.attachedRigidbody == ownerBody) return;
 
-        Destroy(gameObject);
+        if (other.CompareTag("Hurtbox") || other.CompareTag("TilemapWalls"))
+            Destroy(gameObject);
     }
 
     public void Launch(float speed, float lifeTime, Rigidbody2D owner)
