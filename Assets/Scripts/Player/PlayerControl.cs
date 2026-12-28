@@ -25,15 +25,15 @@ public class PlayerControl : MonoBehaviour
     public StateMachine StateMachine { get; private set; }
     public Health Health { get; private set; }
     public PlayerStats Stats { get; private set; }
-    public bool AttackPressed { get; private set; }
     public bool DashPressed { get; private set; }
     public float LastDashAt { get; private set; }
     public float DashCooldown { get; private set; } = 0.5f;
 
     public PlayerIdleState IdleState { get; private set; }
     public PlayerRunState RunState { get; private set; }
-    public PlayerAttackState AttackState { get; private set; }
     public PlayerDashState DashState { get; private set; }
+
+    public PlayerAbilities Abilities { get; private set; }
 
     public bool HasMoveInput => MoveInput.sqrMagnitude > moveInputDeadZoneSqr;
     public Vector2 MoveDirection => HasMoveInput ? MoveInput.normalized : Vector2.zero;
@@ -53,8 +53,8 @@ public class PlayerControl : MonoBehaviour
 
         IdleState = new PlayerIdleState(this);
         RunState = new PlayerRunState(this);
-        AttackState = new PlayerAttackState(this);
         DashState = new PlayerDashState(this);
+        Abilities = GetComponent<PlayerAbilities>();
     }
 
     void OnEnable()
@@ -130,20 +130,11 @@ public class PlayerControl : MonoBehaviour
         StateMachine.ChangeState(RunState);
     }
 
-    public void StartAttack()
-    {
-        ConsumeAttack();
-        AttackState.ResetCombo();
-        StateMachine.ChangeState(AttackState);
-    }
-
     public void StartDash()
     {
         ConsumeDash();
         StateMachine.ChangeState(DashState);
     }
-
-    public void ConsumeAttack() => AttackPressed = false;
 
     public void ConsumeDash() => DashPressed = false;
 
@@ -161,7 +152,7 @@ public class PlayerControl : MonoBehaviour
             return;
         }
 
-        AttackPressed = true;
+        Abilities.Press(AbilitySlotType.Primary);
     }
 
     private static bool IsPointerOverUI()

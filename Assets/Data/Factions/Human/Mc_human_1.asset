@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: Mc_human_1
   m_EditorClassIdentifier: Assembly-CSharp::CharacterData
   characterName: Cavaleiro Carmesim
-  description: "Um guerreiro de poucas palavras, mas extremamente forte. Dizem os rumores
-    que sua armadura de tom avermelhada \xE9 resultado de anos em guerra."
+  description: "Um guerreiro de poucas palavras, mas extremamente forte. Dizem os
+    rumores que sua armadura de tom avermelhada \xE9 resultado de anos em guerra."
   image: {fileID: 0}
   weaponName: Espada
-  weaponDescription: "Corte de Espada: gera um corte para a dire\xE7\xE3o apontada atingindo
-    quem estiver no caminho"
+  weaponDescription: "Corte de Espada: gera um corte para a dire\xE7\xE3o apontada
+    atingindo quem estiver no caminho"
   weaponIcon: {fileID: 0}
+  primaryAbility: {fileID: 11400000, guid: 216ee20535f687d46a08f5eb328f787b, type: 2}

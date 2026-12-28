@@ -22,11 +22,8 @@ public class PlayerIdleState : IState
             return;
         }
 
-        if (player.AttackPressed)
-        {
-            player.StartAttack();
+        if (player.Abilities.TryUsePressed())
             return;
-        }
 
         if (player.HasMoveInput)
             player.StartRun();

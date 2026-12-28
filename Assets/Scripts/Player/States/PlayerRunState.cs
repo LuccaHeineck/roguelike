@@ -23,11 +23,8 @@ public class PlayerRunState : IState
             return;
         }
 
-        if (player.AttackPressed)
-        {
-            player.StartAttack();
+        if (player.Abilities.TryUsePressed())
             return;
-        }
 
         if (!player.HasMoveInput)
             player.StartIdle();

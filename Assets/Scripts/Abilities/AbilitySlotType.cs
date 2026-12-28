@@ -1,0 +1,1 @@
+public enum AbilitySlotType { Primary, Secondary, Movement, Special }

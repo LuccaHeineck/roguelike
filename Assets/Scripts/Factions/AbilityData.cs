@@ -19,4 +19,8 @@ public class AbilityData : ScriptableObject
 
     public Sprite lockedIcon;
 
+    [Header("Gameplay")]
+    public AbilitySlotType slot;
+    [Min(0f)] public float cooldown;
+    public AbilityBehaviour behaviour;
 }

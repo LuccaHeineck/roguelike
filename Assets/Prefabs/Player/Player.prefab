@@ -404,6 +404,7 @@ GameObject:
   - component: {fileID: 6901279677359738688}
   - component: {fileID: 2824431243306105113}
   - component: {fileID: 4866638694686460379}
+  - component: {fileID: 8486807837904090020}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -879,6 +880,20 @@ MonoBehaviour:
   bonusDamage: 1
   bonusDefense: 0.5
   bonusMoveSpeed: 0.1
+--- !u!114 &8486807837904090020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7220173918255507538}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9862a7799d2485843aaf6db322fe3fee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAbilities
+  defaultCharacter: {fileID: 11400000, guid: 0caaa1b787fd82c4cab854fdc3100fb9, type: 2}
+  debugAbilities: []
 --- !u!1 &7721481249557805268
 GameObject:
   m_ObjectHideFlags: 0

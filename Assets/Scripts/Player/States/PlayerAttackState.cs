@@ -1,25 +1,27 @@
 using UnityEngine;
 
-public class PlayerAttackState : IState
+public class PlayerAttackState : PlayerAbilityState
 {
-    private PlayerControl player;
-    private PlayerAttackHitboxController hitboxController;
+    private readonly PlayerAttackHitboxController hitboxController;
+    private readonly float hitDuration;
+    private readonly int comboHits;
 
     private float timer;
-    private const float attackDuration = 0.54f;
-
     private int comboStep;
     private bool comboQueued;
-    private const int maxComboStep = 2;
 
-    public PlayerAttackState(PlayerControl player, int step = 0)
+    public PlayerAttackState(PlayerControl player, AbilitySlotType slot, float hitDuration, int comboHits)
+        : base(player, slot)
     {
-        this.player = player;
-        this.comboStep = step;
+        this.hitDuration = hitDuration;
+        this.comboHits = comboHits;
         hitboxController = player.GetComponent<PlayerAttackHitboxController>();
     }
 
-    public void Enter()
+    // O Enter também roda entre os golpes, então o combo só zera aqui
+    public override void Prepare() => comboStep = 0;
+
+    public override void Enter()
     {
         comboQueued = false;
         timer = 0f;
@@ -33,35 +35,31 @@ public class PlayerAttackState : IState
         player.Animator.SetTrigger("Attacking");
     }
 
-    public void Update()
+    public override void Update()
     {
         timer += Time.deltaTime;
 
         player.Rb.linearVelocity = player.Rb.linearVelocity * 0.99f;
 
-        if (player.AttackPressed && !comboQueued)
-        {
+        if (!comboQueued && player.Abilities.ConsumePress(slot))
             comboQueued = true;
-            player.ConsumeAttack();
-        }
 
-        if (timer >= attackDuration)
+        if (timer < hitDuration) return;
+
+        if (comboQueued && comboStep < comboHits - 1)
         {
-            if (comboQueued && comboStep < maxComboStep - 1)
-            {
-                comboStep++;
-                player.StateMachine.ChangeState(player.AttackState);
-                return;
-            }
-
-            if (player.HasMoveInput)
-                player.StartRun();
-            else
-                player.StartIdle();
+            comboStep++;
+            player.StateMachine.ChangeState(this);
+            return;
         }
+
+        player.Abilities.StartCooldown(slot);
+
+        if (player.HasMoveInput)
+            player.StartRun();
+        else
+            player.StartIdle();
     }
 
-    public void Exit() => player.ConsumeAttack();
-
-    public void ResetCombo() => comboStep = 0;
+    public override void Exit() => player.Abilities.ConsumePress(slot);
 }
