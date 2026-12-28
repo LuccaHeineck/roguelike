@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 // Ponto que oferece itens ao interagir, como a estátua da sala segura
@@ -9,6 +10,8 @@ public class ItemOfferPoint : MonoBehaviour, IInteractable
     [SerializeField] private int maxChoices = 1;
     [SerializeField] private ItemOfferChannel channel;
     [SerializeField] private GameObject interactionPopUp;
+    [Tooltip("Para achar o inventário do player")]
+    [SerializeField] private PlayerReference playerReference;
 
     [Header("Run")]
     [Tooltip("Nome deste ponto dentro da sala, sem repetir")]
@@ -52,8 +55,21 @@ public class ItemOfferPoint : MonoBehaviour, IInteractable
             return;
         }
 
+        PlayerInventory inventory = FindInventory();
+
         // Sorteia só na primeira vez, para reabrir não trocar os itens
-        if (offer == null && !CreateOffer())
+        if (offer == null)
+        {
+            if (!CreateOffer(inventory))
+                return;
+        }
+        else
+        {
+            offer.RemoveUnavailable(inventory);
+        }
+
+        // Todos os itens ficaram indisponíveis: não abre a tela
+        if (offer.IsExhausted)
             return;
 
         channel.Request(offer);
@@ -64,7 +80,15 @@ public class ItemOfferPoint : MonoBehaviour, IInteractable
     public void ActivatePopUp() => interactionPopUp.SetActive(true);
     public void DeactivatePopUp() => interactionPopUp.SetActive(false);
 
-    private bool CreateOffer()
+    private PlayerInventory FindInventory()
+    {
+        if (playerReference == null || playerReference.Player == null)
+            return null;
+
+        return playerReference.Player.TryGetComponent(out PlayerInventory inventory) ? inventory : null;
+    }
+
+    private bool CreateOffer(PlayerInventory inventory)
     {
         if (pool == null || pool.Count == 0)
         {
@@ -72,7 +96,14 @@ public class ItemOfferPoint : MonoBehaviour, IInteractable
             return false;
         }
 
-        UseOffer(new ItemOffer(pool.PickRandom(cardCount), maxChoices));
+        List<ItemData> picked = pool.PickRandom(cardCount, inventory);
+        if (picked.Count == 0)
+        {
+            Debug.LogWarning("[ItemOfferPoint] No item in the pool can be received by the player.");
+            return false;
+        }
+
+        UseOffer(new ItemOffer(picked, maxChoices));
 
         if (CanRemember())
             runState.SaveItemOffer(id, offer);

@@ -24,6 +24,20 @@ public class ItemOffer
         RemainingChoices = this.maxChoices;
     }
 
+    // Tira os itens que o inventário não pode mais receber, como um único obtido em outro lugar
+    public bool RemoveUnavailable(PlayerInventory inventory)
+    {
+        if (inventory == null)
+            return false;
+
+        int removed = items.RemoveAll(item => !inventory.CanReceive(item));
+        if (removed == 0)
+            return false;
+
+        Changed?.Invoke();
+        return true;
+    }
+
     public bool Take(ItemData item)
     {
         if (IsExhausted || !items.Remove(item))

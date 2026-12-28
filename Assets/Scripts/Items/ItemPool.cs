@@ -9,10 +9,16 @@ public class ItemPool : ScriptableObject
 
     public int Count => items.Count;
 
-    public List<ItemData> PickRandom(int count)
+    // Sorteia só itens que o inventário pode receber; inventário nulo não filtra nada
+    public List<ItemData> PickRandom(int count, PlayerInventory inventory)
     {
         // copia a lista para não modificar a original
         List<ItemData> remaining = new List<ItemData>(items);
+
+        if (inventory != null)
+            remaining.RemoveAll(item => !inventory.CanReceive(item));
+
+        // Hoje todos têm a mesma chance: é aqui que a chance de cada item vai mudar no futuro
         List<ItemData> result = new List<ItemData>();
 
         while (result.Count < count && remaining.Count > 0)

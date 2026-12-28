@@ -20,3 +20,4 @@ MonoBehaviour:
   effects:
   - {fileID: 11400000, guid: 6dab9e076d451c54dbf46005838011ed, type: 2}
   runtimeEffects: []
+  isUnique: 1

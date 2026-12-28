@@ -23,6 +23,9 @@ public class ItemData : ScriptableObject
     [SerializeField] private List<ItemEffect> effects = new List<ItemEffect>();
     [SerializeField] private List<RuntimeItemEffect> runtimeEffects = new List<RuntimeItemEffect>();
 
+    [Tooltip("O player só pode ter um")]
+    [SerializeField] private bool isUnique;
+
     public string ItemId => itemId;
     public string ItemName => itemName;
     public string ItemDescription => itemDescription;
@@ -30,4 +33,5 @@ public class ItemData : ScriptableObject
     public Sprite ItemSprite => itemSprite;
     public IReadOnlyList<ItemEffect> Effects => effects;
     public IReadOnlyList<RuntimeItemEffect> RuntimeEffects => runtimeEffects;
+    public bool IsUnique => isUnique;
 }

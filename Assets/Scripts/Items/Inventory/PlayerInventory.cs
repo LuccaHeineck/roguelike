@@ -67,11 +67,28 @@ public class PlayerInventory : MonoBehaviour
         return uniqueItems.Count;
     }
 
+    // Único lugar com a regra de quem pode entrar: item único só se o player ainda não tem
+    public bool CanReceive(ItemData itemData)
+    {
+        if (itemData == null)
+        {
+            return false;
+        }
+
+        return !itemData.IsUnique || !Contains(itemData);
+    }
+
     public int TryAddItem(ItemData itemData, int amount)
     {
-        if (itemData == null || amount <= 0)
+        if (amount <= 0 || !CanReceive(itemData))
         {
             return 0;
+        }
+
+        // Item único entra no máximo uma vez
+        if (itemData.IsUnique)
+        {
+            amount = 1;
         }
 
         int stackLimit = Mathf.Max(1, defaultMaxStackPerItem);
