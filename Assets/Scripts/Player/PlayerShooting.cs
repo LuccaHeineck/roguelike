@@ -17,6 +17,9 @@ public class PlayerShooting : MonoBehaviour
     {
         if (Mouse.current == null) return;
 
+        // Pausado, no inventário ou na tela de morte o player não mira nem atira
+        if (GameManager.Instance.CurrentState != GameManager.GameState.Playing) return;
+
         Aim();
 
         if (Mouse.current.leftButton.isPressed)
