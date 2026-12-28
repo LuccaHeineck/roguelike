@@ -54,5 +54,8 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Topo
+    uniqueID: 3591761997
+    locked: 0
   m_RenderingLayers:
   - Default

@@ -1,0 +1,40 @@
+using UnityEngine;
+using UnityEngine.Animations;
+using UnityEngine.InputSystem;
+
+public class PlayerShooting : MonoBehaviour
+{
+    [SerializeField] private RangedWeapon Weapon;
+    [SerializeField] private Transform WeaponHolder;
+
+    private Camera mainCamera;
+
+    void Awake()
+    {
+        mainCamera = Camera.main;
+    }
+    void Update()
+    {
+        if (Mouse.current == null) return;
+
+        Aim();
+
+        if (Mouse.current.leftButton.isPressed)
+            Weapon.TryFire();
+    }
+
+    private void Aim()
+    {
+        Vector3 mouseScreen = Mouse.current.position.ReadValue();
+        mouseScreen.z = WeaponHolder.position.z - mainCamera.transform.position.z;
+
+        Vector3 mouseWorld = mainCamera.ScreenToWorldPoint(mouseScreen);
+        Vector2 direction = mouseWorld - WeaponHolder.position;
+
+        WeaponHolder.right = direction;
+
+        Vector3 scale = WeaponHolder.localScale;
+        scale.y = direction.x < 0 ? -Mathf.Abs(scale.y) : Mathf.Abs(scale.y);
+        WeaponHolder.localScale = scale;
+    }
+}

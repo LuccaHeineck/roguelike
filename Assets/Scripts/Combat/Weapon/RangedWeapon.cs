@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Weapon : MonoBehaviour
+public class RangedWeapon : MonoBehaviour
 {
     [Header("Weapon Information:")]
     [Tooltip("Arraste o objeto na cena que representa o ponto de disparo.")]
@@ -29,7 +29,7 @@ public class Weapon : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    public void TryFire()
     {
         if (nextFireTime <= Time.time)
         {
