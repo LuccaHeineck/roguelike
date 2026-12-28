@@ -53,7 +53,7 @@ public class InteractionDetector : MonoBehaviour
             closestInteractableInRange.Interact();
     }
 
-    // O objeto pode ter sido destruÌdo na troca de sala; o == da Unity detecta isso, o ?. n„o
+    // O objeto pode ter sido destru√≠do na troca de sala: o == da Unity detecta isso, o ?. n√£o
     private bool HasInteractableInRange()
     {
         if (closestInteractableInRange is Object interactableObject && interactableObject == null)

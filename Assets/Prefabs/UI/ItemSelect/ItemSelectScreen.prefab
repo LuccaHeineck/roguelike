@@ -121,8 +121,7 @@ MonoBehaviour:
   - {fileID: 2046717981528484936}
   - {fileID: 8227517053176188523}
   playerReference: {fileID: 11400000, guid: 89d6fd6f774b2704991de6383660894b, type: 2}
-  pool: {fileID: 11400000, guid: d19499253536d44498cae4720240b37f, type: 2}
-  openSelectionKey: 16
+  offerChannel: {fileID: 11400000, guid: d75b680a0fd7e8b49b1372515e975bb2, type: 2}
 --- !u!1 &5466127354915717244
 GameObject:
   m_ObjectHideFlags: 0

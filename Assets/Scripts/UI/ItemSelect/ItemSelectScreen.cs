@@ -1,22 +1,22 @@
 // ItemSelectScreen.cs
 using UnityEngine;
 using UnityEngine.InputSystem;
-using System.Collections.Generic;
 
 public class ItemSelectScreen : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private GameObject screenRoot;
-    [SerializeField] private ItemCard[] cards;         // arrasta os 3 cards aqui
+    [SerializeField] private ItemCard[] cards;         // arrasta os cards aqui
     [SerializeField] private PlayerReference playerReference;
+    [SerializeField] private ItemOfferChannel offerChannel;
 
-    [Header("Item pool")]
-    [SerializeField] private ItemPool pool;      // lista única de itens, igual em todas as cenas
+    private const string InteractActionName = "Interact";
 
-    [Header("Debug Input")]
-    [SerializeField] private Key openSelectionKey = Key.B;
+    private ItemOffer currentOffer;
+    private InputAction interactAction;
+    private int openedFrame = -1;
 
-    private const int DefaultCardCount = 3;
+    private bool IsOpen => currentOffer != null && screenRoot != null && screenRoot.activeSelf;
 
     private void Awake()
     {
@@ -26,31 +26,55 @@ public class ItemSelectScreen : MonoBehaviour
             return;
         }
 
-        // Se screenRoot for este mesmo objeto, desativar ele aqui mata o Update e o atalho B nunca dispara.
+        // Se screenRoot for este mesmo objeto, desativar ele aqui tira o script do canal de ofertas
         if (screenRoot == gameObject)
         {
-            Debug.LogWarning("[ItemSelectScreen] screenRoot points to the same object as the script. Use a child/panel as root so it can be opened with B.");
+            Debug.LogWarning("[ItemSelectScreen] screenRoot points to the same object as the script. Use a child/panel as root.");
             return;
         }
 
-        Close();
+        screenRoot.SetActive(false);
     }
 
-    private void Update()
+    private void OnEnable()
     {
-        if (screenRoot != null && screenRoot.activeSelf)
-        {
-            return;
-        }
-
-        // botão temporário para abrir — depois você troca por outro gatilho
-        if (Keyboard.current != null && Keyboard.current[openSelectionKey].wasPressedThisFrame)
-            Open();
+        if (offerChannel != null)
+            offerChannel.Requested += Open;
+        else
+            Debug.LogWarning("[ItemSelectScreen] offerChannel was not assigned.");
     }
 
-    public void Open()
+    private void OnDisable()
+    {
+        if (offerChannel != null)
+            offerChannel.Requested -= Open;
+
+        GlobalUIBlurController.SetBlurActive(this, false);
+    }
+
+    // No LateUpdate, depois do Update do PauseScreen: o mesmo Esc não abre o pause
+    private void LateUpdate()
+    {
+        if (!IsOpen)
+            return;
+
+        bool escapePressed = Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
+
+        // O aperto que abriu a tela não pode fechá-la no mesmo frame
+        bool interactPressed = interactAction != null
+            && Time.frameCount != openedFrame
+            && interactAction.WasPressedThisFrame();
+
+        if (escapePressed || interactPressed)
+            Close();
+    }
+
+    public void Open(ItemOffer offer)
     {
         if (GameManager.Instance.CurrentState != GameManager.GameState.Playing)
+            return;
+
+        if (offer == null || offer.IsExhausted)
             return;
 
         if (screenRoot == null)
@@ -71,26 +95,10 @@ public class ItemSelectScreen : MonoBehaviour
             return;
         }
 
-        int cardCount = Mathf.Min(DefaultCardCount, cards.Length);
-
-        if (pool == null || pool.Count < cardCount)
-        {
-            Debug.LogWarning($"The item pool needs at least {cardCount} items.");
-            return;
-        }
-
-        List<ItemData> selected = pool.PickRandom(cardCount);
-
-        for (int i = 0; i < cardCount; i++)
-        {
-            if (cards[i] == null)
-            {
-                Debug.LogWarning($"[ItemSelectScreen] Card {i} is null.");
-                continue;
-            }
-
-            cards[i].Setup(selected[i], OnItemSelected);
-        }
+        currentOffer = offer;
+        interactAction = FindInteractAction();
+        openedFrame = Time.frameCount;
+        RefreshCards();
 
         screenRoot.SetActive(true);
 
@@ -98,9 +106,44 @@ public class ItemSelectScreen : MonoBehaviour
         GameManager.Instance.PauseGame();
     }
 
+    // A tecla fica definida só no arquivo de input, na action do player
+    private InputAction FindInteractAction()
+    {
+        if (!playerReference.Player.TryGetComponent(out PlayerInput playerInput))
+        {
+            Debug.LogWarning("[ItemSelectScreen] The player has no PlayerInput.");
+            return null;
+        }
+
+        InputAction action = playerInput.actions.FindAction(InteractActionName);
+        if (action == null)
+            Debug.LogWarning($"[ItemSelectScreen] Action '{InteractActionName}' not found.");
+
+        return action;
+    }
+
+    // Mostra um card por item da oferta e esconde os que sobrarem
+    private void RefreshCards()
+    {
+        for (int i = 0; i < cards.Length; i++)
+        {
+            if (cards[i] == null)
+            {
+                Debug.LogWarning($"[ItemSelectScreen] Card {i} is null.");
+                continue;
+            }
+
+            bool hasItem = i < currentOffer.Items.Count;
+            cards[i].gameObject.SetActive(hasItem);
+
+            if (hasItem)
+                cards[i].Setup(currentOffer.Items[i], OnItemSelected);
+        }
+    }
+
     private void OnItemSelected(ItemData itemData)
     {
-        if (itemData == null)
+        if (itemData == null || currentOffer == null)
         {
             Debug.LogWarning("[ItemSelectScreen] The selected item is null.");
             return;
@@ -114,20 +157,32 @@ public class ItemSelectScreen : MonoBehaviour
             return;
         }
 
-        inventory.TryAddItem(itemData, 1);
+        // Só sai da oferta se coube no inventário
+        if (inventory.TryAddItem(itemData, 1) <= 0)
+        {
+            Debug.LogWarning($"[ItemSelectScreen] No room in the inventory for {itemData.ItemName}.");
+            return;
+        }
+
+        currentOffer.Take(itemData);
         Debug.Log($"[SELECTED] {itemData.ItemName}");
 
-        Close();
-
-        GlobalUIBlurController.SetBlurActive(this, false);
-        GameManager.Instance.ResumeGame();
+        if (currentOffer.IsExhausted)
+            Close();
+        else
+            RefreshCards();
     }
 
     public void Close()
     {
-        if (screenRoot != null)
-        {
-            screenRoot.SetActive(false);
-        }
+        if (!IsOpen)
+            return;
+
+        screenRoot.SetActive(false);
+        currentOffer = null;
+        interactAction = null;
+
+        GlobalUIBlurController.SetBlurActive(this, false);
+        GameManager.Instance.ResumeGame();
     }
 }
