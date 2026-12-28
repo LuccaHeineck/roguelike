@@ -9,15 +9,9 @@ public class PlayerControl : MonoBehaviour
 
     [SerializeField] private PlayerReference playerReference;
 
-    [Header("Movement")]
-    [SerializeField] private float dashDistance = 15f;
-    [SerializeField] private float dashDuration = 0.15f;
-
     public float MovSpeed => Stats != null ? Stats.CurrentMoveSpeed : 0f;
     public float MovSpeedMultiplier { get; private set; }
 
-    public float DashDistance => dashDistance;
-    public float DashDuration => dashDuration;
     public Rigidbody2D Rb { get; private set; }
     public Animator Animator { get; private set; }
     public Vector2 MoveInput { get; private set; }
@@ -25,13 +19,9 @@ public class PlayerControl : MonoBehaviour
     public StateMachine StateMachine { get; private set; }
     public Health Health { get; private set; }
     public PlayerStats Stats { get; private set; }
-    public bool DashPressed { get; private set; }
-    public float LastDashAt { get; private set; }
-    public float DashCooldown { get; private set; } = 0.5f;
 
     public PlayerIdleState IdleState { get; private set; }
     public PlayerRunState RunState { get; private set; }
-    public PlayerDashState DashState { get; private set; }
 
     public PlayerAbilities Abilities { get; private set; }
 
@@ -53,7 +43,6 @@ public class PlayerControl : MonoBehaviour
 
         IdleState = new PlayerIdleState(this);
         RunState = new PlayerRunState(this);
-        DashState = new PlayerDashState(this);
         Abilities = GetComponent<PlayerAbilities>();
     }
 
@@ -114,11 +103,9 @@ public class PlayerControl : MonoBehaviour
 
     public void Dash(InputAction.CallbackContext context)
     {
-        if (context.performed && (Time.time - LastDashAt > DashCooldown))
-            DashPressed = true;
+        if (context.performed)
+            Abilities.Press(AbilitySlotType.Movement);
     }
-
-    public void RegisterDashEnd() { LastDashAt = Time.time; }
 
     public void StartIdle()
     {
@@ -129,14 +116,6 @@ public class PlayerControl : MonoBehaviour
     {
         StateMachine.ChangeState(RunState);
     }
-
-    public void StartDash()
-    {
-        ConsumeDash();
-        StateMachine.ChangeState(DashState);
-    }
-
-    public void ConsumeDash() => DashPressed = false;
 
     private void ResolveAttackRequest()
     {

@@ -16,12 +16,6 @@ public class PlayerIdleState : IState
 
     public void Update()
     {
-        if (player.DashPressed)
-        {
-            player.StartDash();
-            return;
-        }
-
         if (player.Abilities.TryUsePressed())
             return;
 
