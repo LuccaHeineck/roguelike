@@ -6,6 +6,12 @@ using System;
  * PlayerStats:
  * Responsável por armazenar modificadores (flat, percent, override)
  * e calcular o valor final de um stat com base em um valor base.
+ *
+ * Valor = (base + soma dos fixos) × (1 + p) de cada porcentagem.
+ * Com Override, vale o último adicionado.
+ *
+ * Stat novo: entrada no fim do enum StatType, campo base aqui e uma linha em GetBaseValue.
+ * Só mexa em ClampStat se o stat precisar de arredondamento ou mínimo diferente de 0.
  */
 
 public class PlayerStats : MonoBehaviour, IMaxHealthProvider, ICurrentHealthState, IDamageProvider, IDefenseProvider
@@ -25,23 +31,26 @@ public class PlayerStats : MonoBehaviour, IMaxHealthProvider, ICurrentHealthStat
     [SerializeField] private int debugDamage;
     [SerializeField] private float debugAttackSpeed;
 
-    private readonly Dictionary<StatType, float> flatBonuses = new();
-    private readonly Dictionary<StatType, float> percentBonuses = new();
-    private readonly Dictionary<StatType, float> overrideValues = new();
+    // Cada bônus fica guardado, e não só a soma, para remover sempre voltar ao valor original
+    private readonly Dictionary<StatType, List<float>> flatBonuses = new();
+    private readonly Dictionary<StatType, List<float>> percentBonuses = new();
+    private readonly Dictionary<StatType, List<float>> overrideValues = new();
 
     private Health healthComponent;
 
-    public int CurrentMaxHealth { get; private set; }
     public float BaseMoveSpeed => baseMoveSpeed;
     public int BaseMaxHealth => baseMaxHealth;
     public int BaseDamage => baseDamage;
     public int BaseDefense => baseDefense;
     public float BaseAttackSpeed => baseAttackSpeed;
+
+    // Calculados na hora, a partir dos bônus guardados
+    public int CurrentMaxHealth => Mathf.RoundToInt(CalculateStat(StatType.MaxHealth));
+    public int CurrentDefense => Mathf.RoundToInt(CalculateStat(StatType.Defense));
+    public float CurrentMoveSpeed => CalculateStat(StatType.MoveSpeed);
+    public int CurrentDamage => Mathf.RoundToInt(CalculateStat(StatType.Damage));
+    public float CurrentAttackSpeed => CalculateStat(StatType.AttackSpeed);
     public int CurrentHeal { get; private set; }
-    public int CurrentDefense { get; private set; }
-    public float CurrentMoveSpeed { get; private set; }
-    public int CurrentDamage { get; private set; }
-    public float CurrentAttackSpeed { get; private set; }
     public int CurrentHealth { get; private set; }
 
     int ICurrentHealthState.CurrentHealth
@@ -56,9 +65,8 @@ public class PlayerStats : MonoBehaviour, IMaxHealthProvider, ICurrentHealthStat
 
     private void Awake()
     {
-        // temporario para testes - remover apenas ao implementar atualizacao destes stats
+        // temporario para testes - remover apenas ao implementar atualizacao deste stat
         CurrentHeal = 0;
-        CurrentAttackSpeed = 0f;
 
         healthComponent = GetComponent<Health>();
 
@@ -82,27 +90,17 @@ public class PlayerStats : MonoBehaviour, IMaxHealthProvider, ICurrentHealthStat
 
     public void AddBonus(StatType stat, StatModifierType type, float value)
     {
-        if (type == StatModifierType.Override)
-        {
-            overrideValues[stat] = value;
-        }
-        else
-        {
-            applyStackBonus(stat, type, value);
-        }
-
+        GetBonusList(type, stat).Add(value);
         RecalculateStat(stat);
     }
 
     public void RemoveBonus(StatType stat, StatModifierType type, float value)
     {
-        if (type == StatModifierType.Override)
+        // Tira só uma ocorrência; os outros bônus iguais continuam
+        if (!GetBonusList(type, stat).Remove(value))
         {
-            overrideValues.Remove(stat);
-        }
-        else
-        {
-            applyStackBonus(stat, type, -value);
+            Debug.LogWarning($"[PlayerStats] No {type} bonus of {value} on {stat} to remove.");
+            return;
         }
 
         RecalculateStat(stat);
@@ -110,110 +108,114 @@ public class PlayerStats : MonoBehaviour, IMaxHealthProvider, ICurrentHealthStat
 
     private void RecalculateStat(StatType stat)
     {
-        float newValue = 0;
-        switch (stat)
-        {
-            case StatType.MoveSpeed:
-                CurrentMoveSpeed = Mathf.Max(0, (float)GetStat(StatType.MoveSpeed, baseMoveSpeed));
-                newValue = CurrentMoveSpeed;
-                break;
-            case StatType.MaxHealth:
-                CurrentMaxHealth = GetMaxHealth();
-                newValue = CurrentMaxHealth;
-
-                if (healthComponent != null)
-                    healthComponent.SyncCurrentHealthToMax();
-                break;
-            case StatType.Defense:
-                CurrentDefense = GetDefense();
-                newValue = CurrentDefense;
-                break;
-            case StatType.Damage:
-                CurrentDamage = GetDamage();
-                newValue = CurrentDamage;
-                break;
-            case StatType.AttackSpeed:
-                CurrentAttackSpeed = GetAttackSpeed(baseAttackSpeed);
-                newValue = CurrentAttackSpeed;
-                break;
-        }
+        if (stat == StatType.MaxHealth && healthComponent != null)
+            healthComponent.SyncCurrentHealthToMax();
 
         SyncDebugStats();
 
-        OnStatChanged?.Invoke(stat, newValue);
+        OnStatChanged?.Invoke(stat, CalculateStat(stat));
     }
 
+    // Valor final de qualquer stat: conta dos bônus, depois arredondamento e mínimo
+    public float GetCurrentStat(StatType stat)
+    {
+        return CalculateStat(stat);
+    }
+
+    // Conta dos bônus sem arredondamento nem mínimo, a partir de um valor base qualquer
     public float GetStat(StatType stat, float baseValue)
     {
-        if (overrideValues.TryGetValue(stat, out float overrideValue))
-            return overrideValue;
+        List<float> overrides = FindBonusList(overrideValues, stat);
+        if (overrides != null && overrides.Count > 0)
+            return overrides[overrides.Count - 1];
 
-        float flat = GetValue(flatBonuses, stat);
-        float percent = GetValue(percentBonuses, stat);
-
-        return (baseValue + flat) * (1f + percent);
-    }
-
-    private void applyStackBonus(StatType stat, StatModifierType type, float value)
-    {
-        switch (type)
+        float flat = 0f;
+        List<float> flats = FindBonusList(flatBonuses, stat);
+        if (flats != null)
         {
-            case StatModifierType.Flat:
-                flatBonuses[stat] = Mathf.Max(GetValue(flatBonuses, stat) + value, 0f);
-                break;
-
-            case StatModifierType.Percent:
-                percentBonuses[stat] = Mathf.Max(GetValue(percentBonuses, stat) + value, 0f);
-                break;
+            foreach (float value in flats)
+                flat += value;
         }
+
+        float multiplier = 1f;
+        List<float> percents = FindBonusList(percentBonuses, stat);
+        if (percents != null)
+        {
+            // Cada porcentagem multiplica a anterior, e nenhuma deixa o valor negativo
+            foreach (float percent in percents)
+                multiplier *= Mathf.Max(0f, 1f + percent);
+        }
+
+        return (baseValue + flat) * multiplier;
     }
 
-    private static float GetValue(Dictionary<StatType, float> dict, StatType stat)
+    private float CalculateStat(StatType stat)
     {
-        return dict.TryGetValue(stat, out float value) ? value : 0f;
+        return ClampStat(stat, GetStat(stat, GetBaseValue(stat)));
     }
 
-    public int GetMaxHealth()
-    {
-        return Mathf.Max(1, Mathf.RoundToInt(GetStat(StatType.MaxHealth, baseMaxHealth)));
-    }
-
-    public int GetDamage()
-    {
-        return Mathf.Max(1, Mathf.RoundToInt(GetStat(StatType.Damage, baseDamage)));
-    }
-
-    public int GetDefense()
-    {
-        return Mathf.Max(0, Mathf.RoundToInt(GetStat(StatType.Defense, baseDefense)));
-    }
-
-    public float GetAttackSpeed(float baseAttackSpeed)
-    {
-        return Mathf.Max(0f, GetStat(StatType.AttackSpeed, baseAttackSpeed));
-    }
-
-    public float GetCurrentStat(StatType stat)
+    // O único lugar que diz o valor base de cada stat
+    private float GetBaseValue(StatType stat)
     {
         return stat switch
         {
-            StatType.MoveSpeed => CurrentMoveSpeed,
-            StatType.MaxHealth => CurrentMaxHealth,
-            StatType.Damage => CurrentDamage,
-            StatType.Defense => CurrentDefense,
-            StatType.AttackSpeed => CurrentAttackSpeed,
+            StatType.MoveSpeed => baseMoveSpeed,
+            StatType.MaxHealth => baseMaxHealth,
+            StatType.Defense => baseDefense,
+            StatType.Damage => baseDamage,
+            StatType.AttackSpeed => baseAttackSpeed,
             _ => 0f
         };
     }
 
+    // Arredondamento e mínimo; por padrão o stat não é arredondado e fica no mínimo 0
+    private static float ClampStat(StatType stat, float value)
+    {
+        return stat switch
+        {
+            StatType.MaxHealth => Mathf.Max(1, Mathf.RoundToInt(value)),
+            StatType.Damage => Mathf.Max(1, Mathf.RoundToInt(value)),
+            StatType.Defense => Mathf.Max(0, Mathf.RoundToInt(value)),
+            _ => Mathf.Max(0f, value)
+        };
+    }
+
+    private List<float> GetBonusList(StatModifierType type, StatType stat)
+    {
+        Dictionary<StatType, List<float>> bonuses = type switch
+        {
+            StatModifierType.Flat => flatBonuses,
+            StatModifierType.Percent => percentBonuses,
+            _ => overrideValues
+        };
+
+        if (!bonuses.TryGetValue(stat, out List<float> list))
+        {
+            list = new List<float>();
+            bonuses[stat] = list;
+        }
+
+        return list;
+    }
+
+    private static List<float> FindBonusList(Dictionary<StatType, List<float>> bonuses, StatType stat)
+    {
+        return bonuses.TryGetValue(stat, out List<float> list) ? list : null;
+    }
+
+    public int GetMaxHealth() => CurrentMaxHealth;
+
+    public int GetDamage() => CurrentDamage;
+
+    public int GetDefense() => CurrentDefense;
+
+    public float GetAttackSpeed(float baseAttackSpeed)
+    {
+        return ClampStat(StatType.AttackSpeed, GetStat(StatType.AttackSpeed, baseAttackSpeed));
+    }
+
     private void refreshCurrentStats()
     {
-        CurrentMoveSpeed = GetStat(StatType.MoveSpeed, baseMoveSpeed);
-        CurrentMaxHealth = GetMaxHealth();
-        CurrentDefense = GetDefense();
-        CurrentDamage = GetDamage();
-        CurrentAttackSpeed = GetAttackSpeed(baseAttackSpeed);
-
         if (healthComponent != null)
             healthComponent.SyncCurrentHealthToMax();
 
