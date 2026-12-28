@@ -2,23 +2,27 @@ using UnityEngine;
 
 public class Projectile : MonoBehaviour
 {
-    [SerializeField] private float Speed = 1f;
-    [SerializeField] private float LifeTime = 1f; // (Segundos)
-    private Rigidbody2D rb;
+    private Rigidbody2D rBody;
+    private Rigidbody2D ownerBody;
 
     void Awake()
     {
-        rb = GetComponent<Rigidbody2D>();
+        rBody = GetComponent<Rigidbody2D>();
     }
 
-    void Start()
+    private void OnTriggerEnter2D(Collider2D other)
     {
-        rb.linearVelocity = transform.right * Speed; // transform.right -> sera trocado pela direcao do mouse a obtida partir de Weapon
-        Destroy(gameObject, LifeTime);
-    }
+        // TODO: aplicar dano em collision.collider
+        if (ownerBody != null && other.attachedRigidbody == ownerBody) return;
 
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
         Destroy(gameObject);
     }
+
+    public void Launch(float speed, float lifeTime, Rigidbody2D owner)
+    {
+        rBody.linearVelocity = transform.right * speed;
+        ownerBody = owner;
+        Destroy(gameObject, lifeTime);
+    }
+
 }
