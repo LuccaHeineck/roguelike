@@ -8,7 +8,7 @@ public interface IDefenseProvider
 public class DamageDealer : MonoBehaviour
 {
     private DamageSource damageSource;
-    private ItemEffectController sourceEffectController;
+    private PassiveEffectController sourceEffectController;
 
     private void Awake()
     {
@@ -44,20 +44,20 @@ public class DamageDealer : MonoBehaviour
         }
     }
 
-    private ItemEffectController ResolveSourceEffectController()
+    private PassiveEffectController ResolveSourceEffectController()
     {
-        ItemEffectController controller = transform.root.GetComponent<ItemEffectController>();
+        PassiveEffectController controller = transform.root.GetComponent<PassiveEffectController>();
         if (controller != null)
         {
             return controller;
         }
 
-        controller = GetComponentInParent<ItemEffectController>();
+        controller = GetComponentInParent<PassiveEffectController>();
         if (controller != null)
         {
             return controller;
         }
 
-        return GetComponentInChildren<ItemEffectController>();
+        return GetComponentInChildren<PassiveEffectController>();
     }
 }

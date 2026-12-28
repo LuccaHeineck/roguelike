@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: faaf95002da735c43947573d4c1904c3, type: 3}
-  m_Name: ItemBoot
+  m_Name: WandererCloak
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemId: boot
   itemName: Bota

@@ -2,27 +2,27 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /* 
- * ItemEffectController é um componente que gerencia os efeitos de runtime dos itens adquiridos pelo jogador.
+ * PassiveEffectController é um componente que gerencia os efeitos passivos dos itens adquiridos pelo jogador.
  * Ele mantém uma lista de efeitos ativos e suas instâncias, e é responsável por aplicar, remover e atualizar esses efeitos durante o jogo.
  * O controlador também pode notificar os efeitos ativos quando o jogador causa um hit, permitindo que eles reajam a esse evento.
  */
 
-public class ItemEffectController : MonoBehaviour
+public class PassiveEffectController : MonoBehaviour
 {
-    private class ActiveRuntimeEntry
+    private class ActiveEntry
     {
         public ItemData ItemData;
-        public List<RuntimeItemEffectInstance> Instances;
+        public List<PassiveEffectInstance> Instances;
     }
 
-    private readonly List<ActiveRuntimeEntry> activeEntries = new List<ActiveRuntimeEntry>();
-    private readonly List<RuntimeItemEffectInstance> activeInstances = new List<RuntimeItemEffectInstance>();
+    private readonly List<ActiveEntry> activeEntries = new List<ActiveEntry>();
+    private readonly List<PassiveEffectInstance> activeInstances = new List<PassiveEffectInstance>();
 
-    private ItemEffectContext context;
+    private PassiveEffectContext context;
 
     private void Awake()
     {
-        context = new ItemEffectContext(gameObject);
+        context = new PassiveEffectContext(gameObject);
     }
 
     private void Update()
@@ -40,7 +40,7 @@ public class ItemEffectController : MonoBehaviour
 
     public void AddItemEffects(ItemData itemData, int stackCount)
     {
-        if (itemData == null || itemData.RuntimeEffects == null || stackCount <= 0)
+        if (itemData == null || itemData.PassiveEffects == null || stackCount <= 0)
         {
             return;
         }
@@ -53,22 +53,22 @@ public class ItemEffectController : MonoBehaviour
 
     private void AddSingleItemEffects(ItemData itemData)
     {
-        if (itemData == null || itemData.RuntimeEffects == null)
+        if (itemData == null || itemData.PassiveEffects == null)
         {
             return;
         }
 
-        List<RuntimeItemEffectInstance> createdInstances = new List<RuntimeItemEffectInstance>();
+        List<PassiveEffectInstance> createdInstances = new List<PassiveEffectInstance>();
 
-        for (int i = 0; i < itemData.RuntimeEffects.Count; i++)
+        for (int i = 0; i < itemData.PassiveEffects.Count; i++)
         {
-            RuntimeItemEffect runtimeEffect = itemData.RuntimeEffects[i];
-            if (runtimeEffect == null)
+            PassiveEffect passiveEffect = itemData.PassiveEffects[i];
+            if (passiveEffect == null)
             {
                 continue;
             }
 
-            RuntimeItemEffectInstance instance = runtimeEffect.CreateInstance();
+            PassiveEffectInstance instance = passiveEffect.CreateInstance();
             if (instance == null)
             {
                 continue;
@@ -80,7 +80,7 @@ public class ItemEffectController : MonoBehaviour
 
         if (createdInstances.Count > 0)
         {
-            activeEntries.Add(new ActiveRuntimeEntry
+            activeEntries.Add(new ActiveEntry
             {
                 ItemData = itemData,
                 Instances = createdInstances
@@ -119,7 +119,7 @@ public class ItemEffectController : MonoBehaviour
 
         for (int entryIndex = 0; entryIndex < activeEntries.Count; entryIndex++)
         {
-            ActiveRuntimeEntry entry = activeEntries[entryIndex];
+            ActiveEntry entry = activeEntries[entryIndex];
             if (entry.ItemData != itemData)
             {
                 continue;
@@ -127,7 +127,7 @@ public class ItemEffectController : MonoBehaviour
 
             for (int i = 0; i < entry.Instances.Count; i++)
             {
-                RuntimeItemEffectInstance instance = entry.Instances[i];
+                PassiveEffectInstance instance = entry.Instances[i];
                 instance.OnRemove(context);
                 activeInstances.Remove(instance);
             }
@@ -139,7 +139,7 @@ public class ItemEffectController : MonoBehaviour
         return false;
     }
 
-    public int GetRuntimeStackCount(ItemData itemData)
+    public int GetPassiveStackCount(ItemData itemData)
     {
         if (itemData == null)
         {

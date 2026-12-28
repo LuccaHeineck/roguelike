@@ -5,8 +5,8 @@ using UnityEngine;
  * Ele seta os valores do burn e em seu "onHitDealt" atribui o BurnEffect no health da entidade e aplica o burn
  */
 
-[CreateAssetMenu(fileName = "BurnOnHitEffect", menuName = "Game/Items/Runtime Effects/Burn On Hit")]
-public class BurnOnHitEffect : RuntimeItemEffect
+[CreateAssetMenu(fileName = "BurnOnHitEffect", menuName = "Game/Effects/Burn On Hit")]
+public class BurnOnHitEffect : PassiveEffect
 {
     [SerializeField, Range(0f, 1f)] private float procChance = 1f;
     [SerializeField, Min(1)] private int damagePerTick = 1;
@@ -15,7 +15,7 @@ public class BurnOnHitEffect : RuntimeItemEffect
     [SerializeField, Min(1)] private int maxStacks = 5;
     [SerializeField, Min(1)] private int stacksPerProc = 1;
 
-    public override RuntimeItemEffectInstance CreateInstance()
+    public override PassiveEffectInstance CreateInstance()
     {
         return new BurnOnHitEffectInstance(
             procChance,
@@ -26,7 +26,7 @@ public class BurnOnHitEffect : RuntimeItemEffect
             stacksPerProc);
     }
 
-    private class BurnOnHitEffectInstance : RuntimeItemEffectInstance
+    private class BurnOnHitEffectInstance : PassiveEffectInstance
     {
         private readonly float procChance;
         private readonly int damagePerTick;
@@ -51,7 +51,7 @@ public class BurnOnHitEffect : RuntimeItemEffect
             this.stacksPerProc = Mathf.Max(1, stacksPerProc);
         }
 
-        public override void OnHitDealt(ItemEffectContext context, HitEventData hitData)
+        public override void OnHitDealt(PassiveEffectContext context, HitEventData hitData)
         {
             if (hitData.TargetHealth == null || hitData.TargetHealth.IsDead)
             {

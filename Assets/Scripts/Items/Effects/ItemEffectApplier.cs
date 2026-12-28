@@ -1,7 +1,7 @@
 /* 
  * ItemEffectApplier é uma classe estática responsável por aplicar e remover os efeitos de um item nos stats do jogador.
  * Ela tem métodos para aplicar ou remover um item inteiro ou uma pilha de itens, iterando sobre os efeitos do item e aplicando ou removendo cada um deles dos PlayerStats do jogador.
- * Além disso, ela interage com o ItemEffectController para adicionar ou remover os efeitos de runtime associados ao item.
+ * Além disso, ela interage com o PassiveEffectController para adicionar ou remover os efeitos passivos associados ao item.
  */
 
 public static class ItemEffectApplier
@@ -31,7 +31,7 @@ public static class ItemEffectApplier
             }
         }
 
-        ItemEffectController runtimeController = ResolveOrCreateRuntimeController(playerStats);
+        PassiveEffectController runtimeController = ResolveOrCreateRuntimeController(playerStats);
 
         if (runtimeController != null)
         {
@@ -64,7 +64,7 @@ public static class ItemEffectApplier
             }
         }
 
-        ItemEffectController runtimeController = ResolveOrCreateRuntimeController(playerStats);
+        PassiveEffectController runtimeController = ResolveOrCreateRuntimeController(playerStats);
 
         if (runtimeController != null)
         {
@@ -72,18 +72,18 @@ public static class ItemEffectApplier
         }
     }
 
-    private static ItemEffectController ResolveOrCreateRuntimeController(PlayerStats playerStats)
+    private static PassiveEffectController ResolveOrCreateRuntimeController(PlayerStats playerStats)
     {
         if (playerStats == null)
             return null;
 
-        ItemEffectController controller = playerStats.GetComponent<ItemEffectController>()
-            ?? playerStats.GetComponentInParent<ItemEffectController>()
-            ?? playerStats.GetComponentInChildren<ItemEffectController>();
+        PassiveEffectController controller = playerStats.GetComponent<PassiveEffectController>()
+            ?? playerStats.GetComponentInParent<PassiveEffectController>()
+            ?? playerStats.GetComponentInChildren<PassiveEffectController>();
 
         if (controller != null)
             return controller;
 
-        return playerStats.transform.root.gameObject.AddComponent<ItemEffectController>();
+        return playerStats.transform.root.gameObject.AddComponent<PassiveEffectController>();
     }
 }
