@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faaf95002da735c43947573d4c1904c3, type: 3}
   m_Name: FlamingBanana
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  itemId: banana
+  itemId: flaming_banana
   itemName: Banana Flamejante
-  itemDescription: Banana Flamejante
+  itemDescription: "Ningu\xE9m sabe quem a acendeu. Ningu\xE9m teve coragem de provar."
   itemSprite: {fileID: -5621100807978757354, guid: 42e5714479a74ed48b6f8ac95b1dfa26, type: 3}
   statModifiers: []
   passiveEffects:

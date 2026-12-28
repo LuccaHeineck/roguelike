@@ -12,12 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faaf95002da735c43947573d4c1904c3, type: 3}
   m_Name: PulsingRing
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  itemId: life_ring
-  itemName: Anel de Vida
-  itemDescription: Anel de vida bem top
+  itemId: pulsing_ring
+  itemName: Anel Pulsante
+  itemDescription: "A pedra bate como um cora\xE7\xE3o. \xC0s vezes, fora do ritmo
+    do seu."
   itemSprite: {fileID: -3936300791184696328, guid: 42e5714479a74ed48b6f8ac95b1dfa26, type: 3}
   statModifiers:
   - stat: 1
     type: 0
     value: 20
-  passiveEffects: []
+  passiveEffects:
+  - {fileID: 11400000, guid: b8be61f5685d1c34da6099bcc5d0c811, type: 2}
+  isUnique: 0

@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faaf95002da735c43947573d4c1904c3, type: 3}
   m_Name: ExplorerTunic
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  itemId: shield
-  itemName: Escudo
-  itemDescription: Escudo bem escudado
+  itemId: explorer_tunic
+  itemName: "T\xFAnica do Explorador"
+  itemDescription: "Remendada por muitas m\xE3os. Cada remendo \xE9 de algu\xE9m que desceu antes."
   itemSprite: {fileID: -7186672017022009425, guid: 42e5714479a74ed48b6f8ac95b1dfa26, type: 3}
   statModifiers:
   - stat: 2
