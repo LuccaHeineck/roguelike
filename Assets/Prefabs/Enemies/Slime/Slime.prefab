@@ -243,8 +243,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 500394829
-  m_SortingLayer: -1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
   m_SortingOrder: 10
   m_MaskInteraction: 0
   m_Sprite: {fileID: -3263309154711798340, guid: 462cae15baa7b534e95dd62b903961f3, type: 3}
@@ -256,7 +256,7 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 0
+  m_SpriteSortPoint: 1
 --- !u!95 &4715748413885914547
 Animator:
   serializedVersion: 7
@@ -410,7 +410,7 @@ NavMeshAgent:
   m_GameObject: {fileID: 7220173918255507538}
   m_Enabled: 1
   m_AgentTypeID: 0
-  m_Radius: 2
+  m_Radius: 0.6
   m_Speed: 3
   m_Acceleration: 100
   avoidancePriority: 50
@@ -422,7 +422,7 @@ NavMeshAgent:
   m_Height: 4
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
-  m_ObstacleAvoidanceType: 0
+  m_ObstacleAvoidanceType: 4
 --- !u!114 &7229808871782995443
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -491,6 +491,7 @@ MonoBehaviour:
   deathShake: 0.12
   hitParticles: {fileID: 2699438287577270809, guid: a94c4c5ec670f63429ec239f0896ebb7, type: 3}
   bloodParticles: {fileID: 2699438287577270809, guid: ca6cdfb0c09042ea86c1f34af422b40e, type: 3}
+  deathParticles: {fileID: 2699438287577270809, guid: 83bf0979ba724dea8b06711124e18def, type: 3}
 --- !u!114 &64095830224883084
 MonoBehaviour:
   m_ObjectHideFlags: 0

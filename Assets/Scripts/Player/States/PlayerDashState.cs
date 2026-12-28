@@ -21,6 +21,9 @@ public class PlayerDashState : IState
         player.Animator.SetBool("isRunning", true);
         player.Animator.SetFloat("lastInputX", player.FacingDirection.x);
         player.Animator.SetFloat("lastInputY", player.FacingDirection.y);
+        // A animação de corrida usa estes dois; sem eles, o dash que sai do golpe mostra a direção antiga
+        player.Animator.SetFloat("InputX", player.FacingDirection.x);
+        player.Animator.SetFloat("InputY", player.FacingDirection.y);
     }
 
     public void Update()

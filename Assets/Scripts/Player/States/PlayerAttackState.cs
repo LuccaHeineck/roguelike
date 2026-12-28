@@ -27,7 +27,7 @@ public class PlayerAttackState : IState
         timer = 0f;
 
         // Hitbox e desenho saem na mesma direção, para o golpe acertar onde aparece
-        hitboxController.SetDirection(player.FacingCardinal);
+        hitboxController.StartStrike(player.FacingCardinal);
 
         player.Animator.SetFloat("lastInputX", player.FacingCardinal.x);
         player.Animator.SetFloat("lastInputY", player.FacingCardinal.y);
@@ -49,13 +49,14 @@ public class PlayerAttackState : IState
         // O passo não é preso em 4 direções: vai exatamente para onde o player mira
         player.MoveVelocity = player.FacingDirection * player.AttackData.GetLungeSpeed(timer);
 
-        bool isReleased = timer >= player.AttackData.ReleaseTime;
-
-        if (isReleased && player.DashPressed)
+        // O dash cancela o golpe a qualquer momento
+        if (player.DashPressed)
         {
             player.StartDash();
             return;
         }
+
+        bool isReleased = timer >= player.AttackData.ReleaseTime;
 
         // O último golpe só recomeça o combo depois de solto
         bool canStrikeAgain = IsLastStrike ? isReleased : timer >= player.AttackData.NextStrikeTime;
@@ -77,7 +78,7 @@ public class PlayerAttackState : IState
     public void Exit()
     {
         leftAt = Time.time;
-        hitboxController.DisableHitbox();
+        hitboxController.EndStrike();
         player.SpriteRenderer.flipX = false;
     }
 

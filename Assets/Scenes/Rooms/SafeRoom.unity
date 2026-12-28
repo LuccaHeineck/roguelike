@@ -223,7 +223,7 @@ GameObject:
   - component: {fileID: 199374494}
   m_Layer: 0
   m_Name: SafeLog
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -331,7 +331,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 10
+  m_SortingOrder: 9
   m_MaskInteraction: 0
   m_Sprite: {fileID: -7294292305250500948, guid: 19994947b724be8478b2e75217891a65, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -519,7 +519,7 @@ GameObject:
   - component: {fileID: 490888430}
   m_Layer: 0
   m_Name: SafeLog (2)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -627,7 +627,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 10
+  m_SortingOrder: 9
   m_MaskInteraction: 0
   m_Sprite: {fileID: -7294292305250500948, guid: 19994947b724be8478b2e75217891a65, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1284,7 +1284,7 @@ GameObject:
   - component: {fileID: 1144681650}
   m_Layer: 0
   m_Name: ShopBottom
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1336,7 +1336,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 10
+  m_SortingOrder: 9
   m_MaskInteraction: 0
   m_Sprite: {fileID: 4561651950170148225, guid: 69b79697044932f43b031321cc5ddb41, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -62971,7 +62971,7 @@ GameObject:
   - component: {fileID: 1295981233}
   m_Layer: 0
   m_Name: SafeLog (1)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -63079,7 +63079,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 10
+  m_SortingOrder: 9
   m_MaskInteraction: 0
   m_Sprite: {fileID: -7294292305250500948, guid: 19994947b724be8478b2e75217891a65, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -63300,7 +63300,7 @@ GameObject:
   - component: {fileID: 1406131841}
   m_Layer: 0
   m_Name: SafeLog (3)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -63408,7 +63408,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 10
+  m_SortingOrder: 9
   m_MaskInteraction: 0
   m_Sprite: {fileID: -7294292305250500948, guid: 19994947b724be8478b2e75217891a65, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -63448,7 +63448,7 @@ GameObject:
   - component: {fileID: 1431118225}
   m_Layer: 0
   m_Name: TotemBottom
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -63537,7 +63537,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 10
+  m_SortingOrder: 9
   m_MaskInteraction: 0
   m_Sprite: {fileID: 4611443001053857563, guid: 727aaa79ef4a82148a3949312b67cee2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
