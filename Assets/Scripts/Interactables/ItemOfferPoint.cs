@@ -10,6 +10,11 @@ public class ItemOfferPoint : MonoBehaviour, IInteractable
     [SerializeField] private ItemOfferChannel channel;
     [SerializeField] private GameObject interactionPopUp;
 
+    [Header("Run")]
+    [Tooltip("Nome deste ponto dentro da sala, sem repetir")]
+    [SerializeField] private string id;
+    [SerializeField] private RunState runState;
+
     private ItemOffer offer;
 
     private void Awake()
@@ -17,6 +22,19 @@ public class ItemOfferPoint : MonoBehaviour, IInteractable
         interactionPopUp.SetActive(false);
     }
 
+    private void Start()
+    {
+        if (!CanRemember())
+        {
+            Debug.LogWarning($"[ItemOfferPoint] '{name}' has no id or runState: the offer will not last the whole run.");
+            return;
+        }
+
+        if (runState.TryGetItemOffer(id, out ItemOffer savedOffer))
+            UseOffer(savedOffer);
+    }
+
+    // A oferta vive mais que o ponto: sem tirar a inscrição, ela chamaria um ponto destruído
     private void OnDestroy()
     {
         if (offer != null)
@@ -54,9 +72,27 @@ public class ItemOfferPoint : MonoBehaviour, IInteractable
             return false;
         }
 
-        offer = new ItemOffer(pool.PickRandom(cardCount), maxChoices);
-        offer.Changed += OnOfferChanged;
+        UseOffer(new ItemOffer(pool.PickRandom(cardCount), maxChoices));
+
+        if (CanRemember())
+            runState.SaveItemOffer(id, offer);
+
         return true;
+    }
+
+    private bool CanRemember() => runState != null && !string.IsNullOrEmpty(id);
+
+    private void UseOffer(ItemOffer newOffer)
+    {
+        if (offer == newOffer)
+            return;
+
+        // Troca a inscrição para nunca ficar inscrito duas vezes
+        if (offer != null)
+            offer.Changed -= OnOfferChanged;
+
+        offer = newOffer;
+        offer.Changed += OnOfferChanged;
     }
 
     private void OnOfferChanged()

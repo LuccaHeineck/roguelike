@@ -1107,6 +1107,8 @@ MonoBehaviour:
   maxChoices: 1
   channel: {fileID: 11400000, guid: d75b680a0fd7e8b49b1372515e975bb2, type: 2}
   interactionPopUp: {fileID: 1776297179}
+  id: statue
+  runState: {fileID: 11400000, guid: b1205f8da18db6c469e4c6af17771b1d, type: 2}
 --- !u!1 &883866878
 GameObject:
   m_ObjectHideFlags: 0
