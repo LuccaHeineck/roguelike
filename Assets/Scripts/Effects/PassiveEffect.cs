@@ -10,6 +10,9 @@ using UnityEngine;
 
 public abstract class PassiveEffect : ScriptableObject
 {
+    // Texto do efeito mostrado no jogo, montado a partir dos valores do próprio efeito
+    public abstract string Description { get; }
+
     public abstract PassiveEffectInstance CreateInstance();
 }
 

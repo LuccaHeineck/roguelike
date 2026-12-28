@@ -15,8 +15,9 @@ MonoBehaviour:
   itemId: sword
   itemName: Espada
   itemDescription: Espada gigante
-  itemEffectText: Da dano
   itemSprite: {fileID: -2368258300328625363, guid: 42e5714479a74ed48b6f8ac95b1dfa26, type: 3}
-  effects:
-  - {fileID: 11400000, guid: 43ed1df747bf3744586cfef63b7b4497, type: 2}
-  runtimeEffects: []
+  statModifiers:
+  - stat: 3
+    type: 0
+    value: 20
+  passiveEffects: []

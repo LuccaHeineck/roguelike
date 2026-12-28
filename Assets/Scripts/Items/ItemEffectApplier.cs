@@ -1,6 +1,6 @@
 /* 
  * ItemEffectApplier é uma classe estática responsável por aplicar e remover os efeitos de um item nos stats do jogador.
- * Ela tem métodos para aplicar ou remover um item inteiro ou uma pilha de itens, iterando sobre os efeitos do item e aplicando ou removendo cada um deles dos PlayerStats do jogador.
+ * Ela tem métodos para aplicar ou remover um item inteiro ou uma pilha de itens: cada bônus de status (StatModifier) entra ou sai dos PlayerStats uma vez por cópia.
  * Além disso, ela interage com o PassiveEffectController para adicionar ou remover os efeitos passivos associados ao item.
  */
 
@@ -20,22 +20,22 @@ public static class ItemEffectApplier
 
         for (int stackIndex = 0; stackIndex < stackCount; stackIndex++)
         {
-            foreach (ItemEffect effect in itemData.Effects)
+            foreach (StatModifier modifier in itemData.StatModifiers)
             {
-                if (effect == null)
+                if (modifier == null)
                 {
                     continue;
                 }
 
-                effect.Apply(playerStats);
+                playerStats.AddBonus(modifier.Stat, modifier.Type, modifier.Value);
             }
         }
 
-        PassiveEffectController runtimeController = ResolveOrCreateRuntimeController(playerStats);
+        PassiveEffectController passiveController = ResolveOrCreatePassiveController(playerStats);
 
-        if (runtimeController != null)
+        if (passiveController != null)
         {
-            runtimeController.AddItemEffects(itemData, stackCount);
+            passiveController.AddItemEffects(itemData, stackCount);
         }
     }
 
@@ -53,26 +53,26 @@ public static class ItemEffectApplier
 
         for (int stackIndex = 0; stackIndex < stackCount; stackIndex++)
         {
-            foreach (ItemEffect effect in itemData.Effects)
+            foreach (StatModifier modifier in itemData.StatModifiers)
             {
-                if (effect == null)
+                if (modifier == null)
                 {
                     continue;
                 }
 
-                effect.Remove(playerStats);
+                playerStats.RemoveBonus(modifier.Stat, modifier.Type, modifier.Value);
             }
         }
 
-        PassiveEffectController runtimeController = ResolveOrCreateRuntimeController(playerStats);
+        PassiveEffectController passiveController = ResolveOrCreatePassiveController(playerStats);
 
-        if (runtimeController != null)
+        if (passiveController != null)
         {
-            runtimeController.RemoveItemEffects(itemData, stackCount);
+            passiveController.RemoveItemEffects(itemData, stackCount);
         }
     }
 
-    private static PassiveEffectController ResolveOrCreateRuntimeController(PlayerStats playerStats)
+    private static PassiveEffectController ResolveOrCreatePassiveController(PlayerStats playerStats)
     {
         if (playerStats == null)
             return null;

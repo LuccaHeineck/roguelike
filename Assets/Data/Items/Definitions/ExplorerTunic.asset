@@ -15,8 +15,9 @@ MonoBehaviour:
   itemId: shield
   itemName: Escudo
   itemDescription: Escudo bem escudado
-  itemEffectText: Mais defesa
   itemSprite: {fileID: -7186672017022009425, guid: 42e5714479a74ed48b6f8ac95b1dfa26, type: 3}
-  effects:
-  - {fileID: 11400000, guid: 9c067d490553a6c499859fd544c2a198, type: 2}
-  runtimeEffects: []
+  statModifiers:
+  - stat: 2
+    type: 0
+    value: 10
+  passiveEffects: []

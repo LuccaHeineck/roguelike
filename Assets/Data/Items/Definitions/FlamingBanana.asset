@@ -15,9 +15,8 @@ MonoBehaviour:
   itemId: banana
   itemName: Banana Flamejante
   itemDescription: Banana Flamejante
-  itemEffectText: Taca fogo
   itemSprite: {fileID: -5621100807978757354, guid: 42e5714479a74ed48b6f8ac95b1dfa26, type: 3}
-  effects: []
-  runtimeEffects:
+  statModifiers: []
+  passiveEffects:
   - {fileID: 11400000, guid: 5802d2f26e46fe94d98d6a871c630a64, type: 2}
   isUnique: 1

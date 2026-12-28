@@ -15,6 +15,20 @@ public class BurnOnHitEffect : PassiveEffect
     [SerializeField, Min(1)] private int maxStacks = 5;
     [SerializeField, Min(1)] private int stacksPerProc = 1;
 
+    // Ex.: "25% de chance de queimar: 5 de dano por segundo, por 3 segundos"
+    public override string Description
+    {
+        get
+        {
+            string chance = StatModifier.FormatNumber(procChance * 100f);
+            string damagePerSecond = StatModifier.FormatNumber(damagePerTick / tickInterval);
+            string seconds = StatModifier.FormatNumber(duration);
+            string secondsWord = Mathf.Approximately(duration, 1f) ? "segundo" : "segundos";
+
+            return $"{chance}% de chance de queimar: {damagePerSecond} de dano por segundo, por {seconds} {secondsWord}";
+        }
+    }
+
     public override PassiveEffectInstance CreateInstance()
     {
         return new BurnOnHitEffectInstance(

@@ -15,9 +15,10 @@ MonoBehaviour:
   itemId: sword2
   itemName: Espada mucho foda
   itemDescription: "espada\t"
-  itemEffectText: "Espada que d\xE1 mais dano que a outra"
   itemSprite: {fileID: -3051635539441258797, guid: 42e5714479a74ed48b6f8ac95b1dfa26, type: 3}
-  effects:
-  - {fileID: 11400000, guid: 6dab9e076d451c54dbf46005838011ed, type: 2}
-  runtimeEffects: []
+  statModifiers:
+  - stat: 3
+    type: 1
+    value: 0.1
+  passiveEffects: []
   isUnique: 1
