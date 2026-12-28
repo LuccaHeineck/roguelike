@@ -21,8 +21,8 @@ public class Projectile : MonoBehaviour
 
         if (other.CompareTag("Hurtbox"))
         {
-            Health health = other.gameObject.GetComponentInParent<Health>();
-            if (health != null) health.TakeDamage(damageSource.Damage);
+            Vector2 hitPoint = other.ClosestPoint(transform.position);
+            damageSource.TryHit(other, rBody.linearVelocity.normalized, hitPoint);
             Destroy(gameObject);
         }
     }
@@ -31,6 +31,7 @@ public class Projectile : MonoBehaviour
     {
         rBody.linearVelocity = transform.right * speed;
         ownerBody = owner;
+        damageSource.SetOwner(owner != null ? owner.gameObject : null);
         Destroy(gameObject, lifeTime);
     }
 

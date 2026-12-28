@@ -43,7 +43,7 @@ public class InventorySlot : MonoBehaviour
 
         this.ID = itemInv.ItemId;
         this.title = itemInv.ItemName;
-        this.quantityText.text = stack.Quantity + "";
+        this.quantityText.text = $"{stack.Quantity}x";
         this.description = itemInv.ItemDescription;
         this.effects = itemInv.ItemEffectText;
         this.image.sprite = itemInv.ItemSprite;

@@ -525,9 +525,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
   baseMoveSpeed: 10
-  baseMaxHealth: 10
-  baseDamage: 2
-  baseDefense: 1
+  baseMaxHealth: 100
+  baseDamage: 20
+  baseDefense: 10
   baseAttackSpeed: 1
   debugCurrentHealth: 0
   debugMoveSpeed: 0
@@ -579,9 +579,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb04a1f8e8c8a2b4a948025dd7d1ffd6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerLevelUp
-  bonusMaxHealth: 5
-  bonusDamage: 1
-  bonusDefense: 0.5
+  bonusMaxHealth: 50
+  bonusDamage: 10
+  bonusDefense: 5
   bonusMoveSpeed: 0.1
 --- !u!114 &100277978128683591
 MonoBehaviour:

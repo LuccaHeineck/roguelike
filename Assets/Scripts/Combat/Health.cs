@@ -62,13 +62,15 @@ public class Health : MonoBehaviour
         OnHealthChanged?.Invoke(CurrentHealth, MaxHealth);
     }
 
-    public void TakeHit(HitInfo hit)
+    // Devolve falso quando o golpe não entrou: morto, invencível ou desviando
+    public bool TakeHit(HitInfo hit)
     {
-        if (IsDead || IsInvincible || IsDodging) return;
+        if (IsDead || IsInvincible || IsDodging) return false;
 
         invincibleUntil = Time.time + invincibleTime;
         TakeDamage(hit.Damage);
         OnHit?.Invoke(hit);
+        return true;
     }
 
     public void TakeDamage(int damage)
