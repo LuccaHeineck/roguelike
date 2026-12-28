@@ -15,6 +15,8 @@ public class HitFeedback : MonoBehaviour
     [Header("Partículas")]
     [SerializeField] private ParticleSystem hitParticles;
     [SerializeField] private ParticleSystem bloodParticles;
+    [Tooltip("Sai no lugar do sangue no golpe que mata. Vazio = usa o sangue normal")]
+    [SerializeField] private ParticleSystem deathParticles;
 
     private Health health;
     private CinemachineImpulseSource impulseSource;
@@ -37,7 +39,7 @@ public class HitFeedback : MonoBehaviour
         float shake = health.IsDead ? deathShake : hitShake;
         impulseSource.GenerateImpulseWithVelocity(hit.Direction * shake);
         SpawnParticles(hitParticles, hit);
-        SpawnParticles(bloodParticles, hit);
+        SpawnParticles(health.IsDead && deathParticles != null ? deathParticles : bloodParticles, hit);
     }
 
     // As partículas do prefab saem para a direita; aqui elas giram para a direção do golpe
