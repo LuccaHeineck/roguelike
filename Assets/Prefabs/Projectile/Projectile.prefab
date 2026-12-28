@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 2956189951008794790}
   - component: {fileID: 7865974231785022884}
   - component: {fileID: 4830224090144769960}
+  - component: {fileID: 3173977905467503480}
   m_Layer: 0
   m_Name: Projectile
   m_TagString: Untagged
@@ -170,3 +171,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 400ae61c7b2e71f4ebeb2f0bee71bab5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Projectile
+--- !u!114 &3173977905467503480
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1740877255393371399}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00e64fac96c38464081275aa9354437b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DamageSource
+  baseDamage: 1

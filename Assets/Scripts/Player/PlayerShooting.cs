@@ -1,18 +1,18 @@
 using UnityEngine;
-using UnityEngine.Animations;
 using UnityEngine.InputSystem;
 
 public class PlayerShooting : MonoBehaviour
 {
     [SerializeField] private RangedWeapon Weapon;
-    [SerializeField] private Transform WeaponHolder;
-
+    private Transform WeaponHolder;
     private Camera mainCamera;
 
     void Awake()
     {
         mainCamera = Camera.main;
+        WeaponHolder = Weapon.GetComponentInParent<Transform>();
     }
+
     void Update()
     {
         if (Mouse.current == null) return;
