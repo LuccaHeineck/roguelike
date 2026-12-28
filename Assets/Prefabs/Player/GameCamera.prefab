@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3916751315332352498}
   - component: {fileID: 830581062675805280}
   - component: {fileID: 1773707023384455566}
+  - component: {fileID: 6402718835519027743}
   m_Layer: 0
   m_Name: CM Main
   m_TagString: Untagged
@@ -123,6 +124,21 @@ MonoBehaviour:
     m_FrequencyGain: 1
     m_Duration: 1
     m_NoiseOffsets: {x: 0, y: 0, z: 0}
+--- !u!114 &6402718835519027743
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4998718202529964209}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffdf6042c6bb447db26652261d477fc7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraAimOffset
+  followAmount: 0.25
+  maxDistance: 3
+  smoothTime: 0.25
 --- !u!1 &6428041303072543859
 GameObject:
   m_ObjectHideFlags: 0
