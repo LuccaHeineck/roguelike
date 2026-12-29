@@ -31,6 +31,7 @@ public class PlayerControl : MonoBehaviour
     public event Action OnTeleported;
 
     private bool attackRequested;
+    private bool secondaryAttackRequested;
 
     void Awake()
     {
@@ -64,7 +65,7 @@ public class PlayerControl : MonoBehaviour
 
     void Update()
     {
-        ResolveAttackRequest();
+        ResolveClickRequests();
         UpdateAnimationSpeed();
         StateMachine.Update();
     }
@@ -101,10 +102,22 @@ public class PlayerControl : MonoBehaviour
             attackRequested = true;
     }
 
+    public void SecondaryAttack(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+            secondaryAttackRequested = true;
+    }
+
     public void Dash(InputAction.CallbackContext context)
     {
         if (context.performed)
             Abilities.Press(AbilitySlotType.Movement);
+    }
+
+    public void Special(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+            Abilities.Press(AbilitySlotType.Special);
     }
 
     public void StartIdle()
@@ -117,21 +130,19 @@ public class PlayerControl : MonoBehaviour
         StateMachine.ChangeState(RunState);
     }
 
-    private void ResolveAttackRequest()
+    // Os cliques esperam o Update para saber se foram em cima da UI
+    private void ResolveClickRequests()
     {
-        if (!attackRequested)
+        if (!attackRequested && !secondaryAttackRequested) return;
+
+        if (!IsPointerOverUI())
         {
-            return;
+            if (attackRequested) Abilities.Press(AbilitySlotType.Primary);
+            if (secondaryAttackRequested) Abilities.Press(AbilitySlotType.Secondary);
         }
 
         attackRequested = false;
-
-        if (IsPointerOverUI())
-        {
-            return;
-        }
-
-        Abilities.Press(AbilitySlotType.Primary);
+        secondaryAttackRequested = false;
     }
 
     private static bool IsPointerOverUI()
