@@ -6,11 +6,12 @@ public class PlayerShooting : MonoBehaviour
     [SerializeField] private RangedWeapon Weapon;
     private Transform WeaponHolder;
     private Camera mainCamera;
+    private Vector2 mousePosition;
 
     void Awake()
     {
         mainCamera = Camera.main;
-        WeaponHolder = Weapon.GetComponentInParent<Transform>();
+        WeaponHolder = Weapon.transform.parent;
     }
 
     void Update()
@@ -20,19 +21,24 @@ public class PlayerShooting : MonoBehaviour
         // Pausado, no inventário ou na tela de morte o player não mira nem atira
         if (GameManager.Instance.CurrentState != GameManager.GameState.Playing) return;
 
+        mousePosition = GetMousePosition();
         Aim();
 
         if (Mouse.current.leftButton.isPressed)
-            Weapon.TryFire();
+            Weapon.TryFire(mousePosition);
     }
 
-    private void Aim()
+    private Vector2 GetMousePosition()
     {
         Vector3 mouseScreen = Mouse.current.position.ReadValue();
         mouseScreen.z = WeaponHolder.position.z - mainCamera.transform.position.z;
 
-        Vector3 mouseWorld = mainCamera.ScreenToWorldPoint(mouseScreen);
-        Vector2 direction = mouseWorld - WeaponHolder.position;
+        return mainCamera.ScreenToWorldPoint(mouseScreen);
+    }
+
+    private void Aim()
+    {
+        Vector2 direction = mousePosition - (Vector2)WeaponHolder.position;
 
         WeaponHolder.right = direction;
 

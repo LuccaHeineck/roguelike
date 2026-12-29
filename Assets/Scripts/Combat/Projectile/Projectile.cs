@@ -29,7 +29,7 @@ public abstract class Projectile : MonoBehaviour
         }
     }
 
-    public virtual void Launch(Rigidbody2D owner, int shotDamage, float speed, float lifeTime)
+    public virtual void Launch(Rigidbody2D owner, int shotDamage, float speed, float lifeTime, Vector2 target)
     {
         ownerRigidBody = owner;
         damage = shotDamage;

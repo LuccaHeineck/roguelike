@@ -20,43 +20,38 @@ public class RangedWeapon : MonoBehaviour
     [SerializeField] private Projectile ProjectilePrefab;
 
     [Tooltip("Multiplicador do dano atual do jogador ao usar este projetil.")]
-    [SerializeField] float DamageMultiplier = 1f;
+    [SerializeField] private float DamageMultiplier = 1f;
 
     [SerializeField] private float Speed = 1f;
 
     [Tooltip("Em segundos.")]
     [SerializeField] private float LifeTime = 10f;
 
+    // ==================== Owner Information ====================
     private DamageSource ownerDamage;
-
-    // ==================== ====================
     private Rigidbody2D ownerBody;
-
 
     void Awake()
     {
         timeBetweenFires = 60f / FireRate;
         ownerBody = GetComponentInParent<Rigidbody2D>();
-
         ownerDamage = GetComponentInParent<DamageSource>();
     }
 
-    // Update is called once per frame
-    public void TryFire()
+    public void TryFire(Vector2 target)
     {
-        if (nextFireTime <= Time.time)
-        {
-            nextFireTime = Time.time + timeBetweenFires;
-            Fire();
-        }
+        if (Time.time < nextFireTime) return;
+
+        nextFireTime = Time.time + timeBetweenFires;
+        Fire(target);
     }
 
-    private void Fire()
+    private void Fire(Vector2 target)
     {
         Projectile projectile = Instantiate(ProjectilePrefab, FirePoint.position, FirePoint.rotation);
 
         int shotDamage = Mathf.Max(1, Mathf.RoundToInt(ownerDamage.Damage * DamageMultiplier));
 
-        projectile.Launch(ownerBody, shotDamage, Speed, LifeTime);
+        projectile.Launch(ownerBody, shotDamage, Speed, LifeTime, target);
     }
 }
