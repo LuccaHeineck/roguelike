@@ -33,9 +33,6 @@ public abstract class Projectile : MonoBehaviour
     {
         ownerRigidBody = owner;
         damage = shotDamage;
-
-        rBody.linearVelocity = transform.right * speed;
         damageSource.SetOwner(owner != null ? owner.gameObject : null);
-        Destroy(gameObject, lifeTime);
     }
 }

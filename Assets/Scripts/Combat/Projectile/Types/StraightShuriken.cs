@@ -7,6 +7,6 @@ public class StraightShuriken : StraightProjectileModel
     public override void Launch(Rigidbody2D owner, int shotDamage, float speed, float lifeTime)
     {
         base.Launch(owner, shotDamage, speed, lifeTime);
-        rBody.angularVelocity = AngularVelocity;
+        rBody.angularVelocity = -AngularVelocity;
     }
 }
