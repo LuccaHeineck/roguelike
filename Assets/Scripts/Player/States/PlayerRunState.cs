@@ -18,17 +18,8 @@ public class PlayerRunState : IState
         player.Animator.SetFloat("InputX", player.MoveDirection.x);
         player.Animator.SetFloat("InputY", player.MoveDirection.y);
 
-        if (player.DashPressed)
-        {
-            player.StartDash();
+        if (player.Abilities.TryUsePressed())
             return;
-        }
-
-        if (player.AttackPressed)
-        {
-            player.StartAttack();
-            return;
-        }
 
         if (!player.HasMoveInput)
             player.StartIdle();

@@ -1,15 +1,20 @@
-using System.Threading;
 using UnityEngine;
 
-public class PlayerDashState : IState
+public class PlayerDashState : PlayerAbilityState
 {
-    private PlayerControl player;
-    private float timer = 0f;
+    private readonly float distance;
+    private readonly float duration;
+
+    private float timer;
     private Vector2 initialDirection;
 
-    public PlayerDashState(PlayerControl player) => this.player = player;
+    public PlayerDashState(PlayerControl player, AbilitySlotType slot, float distance, float duration) : base(player, slot)
+    {
+        this.distance = distance;
+        this.duration = duration;
+    }
 
-    public void Enter()
+    public override void Enter()
     {
         player.Face(player.MoveDirection);
 
@@ -26,23 +31,18 @@ public class PlayerDashState : IState
         player.Animator.SetFloat("InputY", player.FacingDirection.y);
     }
 
-    public void Update()
+    public override void Update()
     {
         timer += Time.deltaTime;
-        player.MoveVelocity = initialDirection * (player.DashDistance / player.DashDuration);
+        player.MoveVelocity = initialDirection * (distance / duration);
 
-        if (timer >= player.DashDuration)
-        {
-            timer = 0f;
+        if (timer >= duration)
             player.StartIdle();
-            return;
-        }
-
     }
 
-    public void Exit()
+    public override void Exit()
     {
-        player.RegisterDashEnd();
+        player.Abilities.StartCooldown(slot, this);
         player.BodyCollider.excludeLayers = 0;
         player.Health.IsDodging = false;
         player.Animator.SetBool("isRunning", false);

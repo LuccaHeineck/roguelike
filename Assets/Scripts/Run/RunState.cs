@@ -11,6 +11,10 @@ public class RunState : ScriptableObject
     public RoomData CurrentRoom { get; private set; }
     public string ArrivalDoorId { get; private set; }
 
+    // Salas em que a recompensa já foi pega nesta run
+    private readonly HashSet<RoomData> claimedRewards = new();
+    public bool IsRewardClaimed => claimedRewards.Contains(CurrentRoom);
+
     public event Action<RoomData> OnRoomChanged;
 
     // Ofertas de itens da run, só em memória, para a sala não sortear de novo ao recarregar
@@ -21,14 +25,18 @@ public class RunState : ScriptableObject
     {
         CurrentRoom = null;
         ArrivalDoorId = "";
+        claimedRewards.Clear();
         itemOffers.Clear();
     }
 
     public void StartNewRun()
     {
+        claimedRewards.Clear();
         itemOffers.Clear();
         GoTo(firstRoom);
     }
+
+    public void ClaimReward() => claimedRewards.Add(CurrentRoom);
 
     public void GoTo(RoomData room, string doorId = "")
     {

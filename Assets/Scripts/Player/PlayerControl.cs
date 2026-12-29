@@ -9,18 +9,10 @@ public class PlayerControl : MonoBehaviour
 
     [SerializeField] private PlayerReference playerReference;
     [SerializeField] private PlayerCombatSettings combatSettings;
-    [SerializeField] private MeleeAttackData attackData;
-
-    [Header("Movement")]
-    [SerializeField] private float dashDistance = 15f;
-    [SerializeField] private float dashDuration = 0.15f;
 
     public float MovSpeed => Stats != null ? Stats.CurrentMoveSpeed : 0f;
     public float MovSpeedMultiplier { get; private set; }
 
-    public float DashDistance => dashDistance;
-    public float DashDuration => dashDuration;
-    public MeleeAttackData AttackData => attackData;
     public Rigidbody2D Rb { get; private set; }
     // Os estados escolhem a velocidade aqui; quem aplica no corpo é o ApplyVelocity
     public Vector2 MoveVelocity { get; set; }
@@ -36,16 +28,13 @@ public class PlayerControl : MonoBehaviour
     public StateMachine StateMachine { get; private set; }
     public Health Health { get; private set; }
     public PlayerStats Stats { get; private set; }
-    // Um clique feito um pouco antes da hora continua valendo por alguns instantes
-    public bool AttackPressed => Time.time - attackPressedAt <= combatSettings.InputBuffer;
-    public bool DashPressed { get; private set; }
-    public float LastDashAt { get; private set; }
-    public float DashCooldown { get; private set; } = 0.5f;
+    // Um aperto feito um pouco antes da hora continua valendo por alguns instantes
+    public float InputBuffer => combatSettings.InputBuffer;
 
     public PlayerIdleState IdleState { get; private set; }
     public PlayerRunState RunState { get; private set; }
-    public PlayerAttackState AttackState { get; private set; }
-    public PlayerDashState DashState { get; private set; }
+
+    public PlayerAbilities Abilities { get; private set; }
 
     public bool HasMoveInput => MoveInput.sqrMagnitude > moveInputDeadZoneSqr;
     public Vector2 MoveDirection => HasMoveInput ? MoveInput.normalized : Vector2.zero;
@@ -53,7 +42,7 @@ public class PlayerControl : MonoBehaviour
     public event Action OnTeleported;
 
     private bool attackRequested;
-    private float attackPressedAt = float.NegativeInfinity;
+    private bool secondaryAttackRequested;
     private Knockback knockback;
 
     void Awake()
@@ -70,8 +59,7 @@ public class PlayerControl : MonoBehaviour
 
         IdleState = new PlayerIdleState(this);
         RunState = new PlayerRunState(this);
-        AttackState = new PlayerAttackState(this);
-        DashState = new PlayerDashState(this);
+        Abilities = GetComponent<PlayerAbilities>();
     }
 
     void OnEnable()
@@ -92,7 +80,7 @@ public class PlayerControl : MonoBehaviour
 
     void Update()
     {
-        ResolveAttackRequest();
+        ResolveClickRequests();
         UpdateAnimationSpeed();
         StateMachine.Update();
         ApplyVelocity();
@@ -153,16 +141,23 @@ public class PlayerControl : MonoBehaviour
             attackRequested = true;
     }
 
-    public void Dash(InputAction.CallbackContext context)
+    public void SecondaryAttack(InputAction.CallbackContext context)
     {
-        // O tempo de espera só começa a contar no fim do dash, então durante ele o botão não vale
-        bool isDashing = StateMachine.CurrentState == DashState;
-
-        if (context.performed && !isDashing && Time.time - LastDashAt > DashCooldown)
-            DashPressed = true;
+        if (context.performed)
+            secondaryAttackRequested = true;
     }
 
-    public void RegisterDashEnd() { LastDashAt = Time.time; }
+    public void Dash(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+            Abilities.Press(AbilitySlotType.Movement);
+    }
+
+    public void Special(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+            Abilities.Press(AbilitySlotType.Special);
+    }
 
     public void StartIdle()
     {
@@ -174,38 +169,19 @@ public class PlayerControl : MonoBehaviour
         StateMachine.ChangeState(RunState);
     }
 
-    public void StartAttack()
+    // Os cliques esperam o Update para saber se foram em cima da UI
+    private void ResolveClickRequests()
     {
-        ConsumeAttack();
-        AttackState.ChooseStrike();
-        StateMachine.ChangeState(AttackState);
-    }
+        if (!attackRequested && !secondaryAttackRequested) return;
 
-    public void StartDash()
-    {
-        ConsumeDash();
-        StateMachine.ChangeState(DashState);
-    }
-
-    public void ConsumeAttack() => attackPressedAt = float.NegativeInfinity;
-
-    public void ConsumeDash() => DashPressed = false;
-
-    private void ResolveAttackRequest()
-    {
-        if (!attackRequested)
+        if (!IsPointerOverUI())
         {
-            return;
+            if (attackRequested) Abilities.Press(AbilitySlotType.Primary);
+            if (secondaryAttackRequested) Abilities.Press(AbilitySlotType.Secondary);
         }
 
         attackRequested = false;
-
-        if (IsPointerOverUI())
-        {
-            return;
-        }
-
-        attackPressedAt = Time.time;
+        secondaryAttackRequested = false;
     }
 
     private static bool IsPointerOverUI()

@@ -1,26 +1,35 @@
 using UnityEngine;
 
-public class PlayerAttackState : IState
+public class PlayerAttackState : PlayerAbilityState
 {
-    private PlayerControl player;
-    private PlayerAttackHitboxController hitboxController;
+    private readonly PlayerAttackHitboxController hitboxController;
+    private readonly MeleeAttackData attackData;
+    private readonly int comboHits;
 
     private float timer;
 
     private int comboStep;
     private float leftAt = float.NegativeInfinity;
-    private const int maxComboStep = 2;
-    private bool IsLastStrike => comboStep >= maxComboStep - 1;
+    private bool isChaining;
+    private bool IsLastStrike => comboStep >= comboHits - 1;
     private int NextStep => IsLastStrike ? 0 : comboStep + 1;
 
-    public PlayerAttackState(PlayerControl player, int step = 0)
+    public PlayerAttackState(PlayerControl player, AbilitySlotType slot, MeleeAttackData attackData, int comboHits)
+        : base(player, slot)
     {
-        this.player = player;
-        this.comboStep = step;
+        this.attackData = attackData;
+        this.comboHits = comboHits;
         hitboxController = player.GetComponent<PlayerAttackHitboxController>();
     }
 
-    public void Enter()
+    // Se o último golpe foi há pouco, continua o combo; senão, volta ao primeiro
+    public override void Prepare()
+    {
+        bool isRecent = Time.time - leftAt <= attackData.ComboMemory;
+        comboStep = isRecent ? NextStep : 0;
+    }
+
+    public override void Enter()
     {
         player.Face(player.GetAimDirection());
 
@@ -42,50 +51,47 @@ public class PlayerAttackState : IState
         player.Animator.SetTrigger("Attacking");
     }
 
-    public void Update()
+    public override void Update()
     {
         timer += Time.deltaTime;
 
         // O passo não é preso em 4 direções: vai exatamente para onde o player mira
-        player.MoveVelocity = player.FacingDirection * player.AttackData.GetLungeSpeed(timer);
+        player.MoveVelocity = player.FacingDirection * attackData.GetLungeSpeed(timer);
 
         // O dash cancela o golpe a qualquer momento
-        if (player.DashPressed)
+        if (player.Abilities.TryUse(AbilitySlotType.Movement))
+            return;
+
+        if (!IsLastStrike && timer >= attackData.NextStrikeTime && player.Abilities.ConsumePress(slot))
         {
-            player.StartDash();
+            comboStep++;
+            isChaining = true;
+            player.StateMachine.ChangeState(this);
             return;
         }
 
-        bool isReleased = timer >= player.AttackData.ReleaseTime;
+        bool isReleased = timer >= attackData.ReleaseTime;
 
-        // O último golpe só recomeça o combo depois de solto
-        bool canStrikeAgain = IsLastStrike ? isReleased : timer >= player.AttackData.NextStrikeTime;
-
-        if (canStrikeAgain && player.AttackPressed)
-        {
-            player.ConsumeAttack();
-            comboStep = NextStep;
-            player.StateMachine.ChangeState(player.AttackState);
+        // Depois de solto, já pode usar qualquer habilidade ou recomeçar o combo
+        if (isReleased && player.Abilities.TryUsePressed())
             return;
-        }
 
         if (isReleased && player.HasMoveInput)
             player.StartRun();
-        else if (timer >= player.AttackData.Duration)
+        else if (timer >= attackData.Duration)
             player.StartIdle();
     }
 
-    public void Exit()
+    public override void Exit()
     {
         leftAt = Time.time;
         hitboxController.EndStrike();
         player.SpriteRenderer.flipX = false;
-    }
 
-    // Se o último golpe foi há pouco, continua o combo; senão, volta ao primeiro
-    public void ChooseStrike()
-    {
-        bool isRecent = Time.time - leftAt <= player.AttackData.ComboMemory;
-        comboStep = isRecent ? NextStep : 0;
+        // Entre os golpes do mesmo combo a habilidade ainda não terminou
+        if (!isChaining)
+            player.Abilities.StartCooldown(slot, this);
+
+        isChaining = false;
     }
 }

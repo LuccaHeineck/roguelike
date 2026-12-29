@@ -17,7 +17,7 @@ public class RangedWeapon : MonoBehaviour
     // ==================== Projectile Information ====================
     [Header("Projectile Information:")]
 
-    [SerializeField] private Projectile ProjectilePrefab;
+    [SerializeField] private StraightProjectileModel ProjectilePrefab;
 
     [Tooltip("Multiplicador do dano atual do jogador ao usar este projetil.")]
     [SerializeField] float DamageMultiplier = 1f;
@@ -53,7 +53,7 @@ public class RangedWeapon : MonoBehaviour
 
     private void Fire()
     {
-        Projectile projectile = Instantiate(ProjectilePrefab, FirePoint.position, FirePoint.rotation);
+        StraightProjectileModel projectile = Instantiate(ProjectilePrefab, FirePoint.position, FirePoint.rotation);
 
         int shotDamage = Mathf.Max(1, Mathf.RoundToInt(ownerDamage.Damage * DamageMultiplier));
 

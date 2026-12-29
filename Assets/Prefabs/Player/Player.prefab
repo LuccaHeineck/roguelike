@@ -102,6 +102,7 @@ GameObject:
   - component: {fileID: 6901279677359738688}
   - component: {fileID: 2824431243306105113}
   - component: {fileID: 4866638694686460379}
+  - component: {fileID: 8486807837904090020}
   - component: {fileID: 100277978128683591}
   - component: {fileID: 8753603656234736929}
   - component: {fileID: 3969616949156866717}
@@ -416,6 +417,38 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: 9caa3d8a-6b2f-4e8e-8bad-6ede561bd9be
     m_ActionName: UI/TrackedDeviceOrientation
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 3616381809683050737}
+        m_TargetAssemblyTypeName: PlayerControl, Assembly-CSharp
+        m_MethodName: SecondaryAttack
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: ea894425-c6f0-4bff-81bc-36d2fc82ea8b
+    m_ActionName: 'Player/SecondaryAttack[/Mouse/rightButton]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 3616381809683050737}
+        m_TargetAssemblyTypeName: PlayerControl, Assembly-CSharp
+        m_MethodName: Special
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 74bef575-4649-442a-9cc1-f254e93cfd3f
+    m_ActionName: 'Player/Special[/Keyboard/r]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player
@@ -465,9 +498,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerControl
   playerReference: {fileID: 11400000, guid: 89d6fd6f774b2704991de6383660894b, type: 2}
   combatSettings: {fileID: 11400000, guid: 607911edee390bb107c333c1c08db646, type: 2}
-  attackData: {fileID: 11400000, guid: 85a65f481ff6320f22b98e999da63716, type: 2}
-  dashDistance: 5
-  dashDuration: 0.15
 --- !u!114 &1219147516959553264
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -582,6 +612,20 @@ MonoBehaviour:
   bonusDamage: 10
   bonusDefense: 5
   bonusMoveSpeed: 0.1
+--- !u!114 &8486807837904090020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7220173918255507538}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9862a7799d2485843aaf6db322fe3fee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAbilities
+  defaultCharacter: {fileID: 11400000, guid: 0caaa1b787fd82c4cab854fdc3100fb9, type: 2}
+  debugAbilities: []
 --- !u!114 &100277978128683591
 MonoBehaviour:
   m_ObjectHideFlags: 0

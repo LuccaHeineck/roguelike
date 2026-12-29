@@ -18,4 +18,7 @@ public class CharacterData : ScriptableObject
     public string weaponDescription;
 
     public Sprite weaponIcon;
+
+    [Header("Gameplay")]
+    public AbilityData primaryAbility;
 }
