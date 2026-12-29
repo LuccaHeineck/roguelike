@@ -35,7 +35,7 @@ public class PlayerDashState : PlayerAbilityState
 
     public override void Exit()
     {
-        player.Abilities.StartCooldown(slot);
+        player.Abilities.StartCooldown(slot, this);
         player.Animator.SetBool("isRunning", false);
     }
 }

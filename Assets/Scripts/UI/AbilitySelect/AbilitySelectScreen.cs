@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 // Tela de escolha de habilidade. Abre quando uma recompensa oferece opções ao player
 public class AbilitySelectScreen : PlayerBoundUI
@@ -12,6 +13,18 @@ public class AbilitySelectScreen : PlayerBoundUI
     private PlayerAbilities abilities;
 
     private void Awake() => screenRoot.SetActive(false);
+
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+        GameManager.Instance.OnStateChanged += HandleStateChanged;
+    }
+
+    protected override void OnDisable()
+    {
+        GameManager.Instance.OnStateChanged -= HandleStateChanged;
+        base.OnDisable();
+    }
 
     protected override void Bind(PlayerControl player)
     {
@@ -36,6 +49,7 @@ public class AbilitySelectScreen : PlayerBoundUI
                 cards[i].Setup(options[i], abilities.GetAbility(options[i].slot), Choose);
         }
 
+        ClearSelection();
         screenRoot.SetActive(true);
         GlobalUIBlurController.SetBlurActive(this, true);
         GameManager.Instance.PauseGame();
@@ -43,10 +57,26 @@ public class AbilitySelectScreen : PlayerBoundUI
 
     private void Choose(AbilityData ability)
     {
-        screenRoot.SetActive(false);
-        GlobalUIBlurController.SetBlurActive(this, false);
+        Close();
         GameManager.Instance.ResumeGame();
 
         abilities.Unlock(ability);
     }
+
+    private void Close()
+    {
+        ClearSelection();
+        screenRoot.SetActive(false);
+        GlobalUIBlurController.SetBlurActive(this, false);
+    }
+
+    // Se o player morrer com a escolha aberta, ela fecha para não despausar o jogo depois
+    private void HandleStateChanged(GameManager.GameState newState)
+    {
+        if (newState == GameManager.GameState.GameOver && screenRoot.activeSelf)
+            Close();
+    }
+
+    // O card clicado continua selecionado, e o Enter o escolheria de novo na próxima recompensa
+    private static void ClearSelection() => EventSystem.current.SetSelectedGameObject(null);
 }

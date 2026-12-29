@@ -123,9 +123,13 @@ public class PlayerAbilities : MonoBehaviour
     }
 
     // Chamado pela habilidade quando termina. Descarta o que foi apertado durante ela
-    public void StartCooldown(AbilitySlotType slotType)
+    public void StartCooldown(AbilitySlotType slotType, PlayerAbilityState state)
     {
         Slot slot = slots[(int)slotType];
+
+        // Foi trocada enquanto ainda rodava: a nova não herda o cooldown
+        if (slot.State != state) return;
+
         slot.Pressed = false;
         slot.ReadyAt = Time.time + slot.Ability.cooldown;
     }

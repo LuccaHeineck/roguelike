@@ -53,7 +53,7 @@ public class PlayerAttackState : PlayerAbilityState
             return;
         }
 
-        player.Abilities.StartCooldown(slot);
+        player.Abilities.StartCooldown(slot, this);
 
         if (player.HasMoveInput)
             player.StartRun();

@@ -12,7 +12,7 @@ public class PlayerHealState : PlayerAbilityState
 
     public override void Update()
     {
-        player.Abilities.StartCooldown(slot);
+        player.Abilities.StartCooldown(slot, this);
 
         if (player.HasMoveInput)
             player.StartRun();
