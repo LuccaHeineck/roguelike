@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class ShurikenProjectile : Projectile
+public class StraightShuriken : StraightProjectileModel
 {
     [Tooltip("Graus por segundo. Horario(+)/Antihorario(-).")]
     [SerializeField] private float AngularVelocity;

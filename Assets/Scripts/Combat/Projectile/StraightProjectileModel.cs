@@ -1,7 +1,6 @@
-using Unity.VisualScripting;
 using UnityEngine;
 
-public class Projectile : MonoBehaviour
+public class StraightProjectileModel : MonoBehaviour
 {
     protected Rigidbody2D rBody;
     private Rigidbody2D ownerRigidBody;
