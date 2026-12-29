@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 5724740266598893014}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.357, y: 0.4, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -43,7 +43,7 @@ GameObject:
   - component: {fileID: 7998829504437349298}
   - component: {fileID: 2504973754832569750}
   m_Layer: 0
-  m_Name: AK-47
+  m_Name: (Single)WeaponModel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -110,11 +110,11 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: -703205299
-  m_SortingLayer: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -269044091281536704, guid: 7a9d01cd0415b23439ba1ece1318e639, type: 3}
+  m_Sprite: {fileID: 4584038428357148285, guid: 5614896276c62f34b867c545459e0222, type: 3}
   m_Color: {r: 1, g: 0.9803922, b: 0.9803922, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -137,8 +137,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RangedWeapon
   FirePoint: {fileID: 4600507154152455929}
-  FireRate: 600
-  ProjectilePrefab: {fileID: 4830224090144769960, guid: ed3beb1c9d85e1b4392f939770db24e8, type: 3}
-  DamageMultiplier: 0.5
-  Speed: 10
-  LifeTime: 1
+  FireRate: 60
+  ProjectilePrefab: {fileID: 4830224090144769960, guid: 3e6a8cafa3b529147b128bccdb13ec7d, type: 3}
+  DamageMultiplier: 0
+  Speed: 1
+  LifeTime: 10
