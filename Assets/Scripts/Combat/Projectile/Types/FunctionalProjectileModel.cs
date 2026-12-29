@@ -7,8 +7,16 @@ public class FunctionalProjectileModel : Projectile
     "(1, 0) representa a posicao do cursor caso ele esteja dentro de [MinDistance, Range].\n" +
     "Terminar o grafico fora de (1,0) fara o projetil terminar a trajetoria em uma posicao diferente do cursor.")]
     [SerializeField] private AnimationCurve Curve;
-    [SerializeField] private float Amplitude = 1;
+
+    [Tooltip("Define o comprimento minimo da trajetoria para casos em que o cursor esta muito proximo do personagem.")]
     [SerializeField] private float MinDistance = 3;
+    [SerializeField] private float Amplitude = 1;
+
+    [Header("Randomization")]
+    [SerializeField] private bool RandomInversion = false;
+    [SerializeField] private bool RandomAmplitude = false;
+    [SerializeField, Range(0f, 1f)] private float AmplitudeMargin = 0;
+    private float currentAmplitude;
 
     private Vector2 startPoint;
     private Vector2 endPoint;
@@ -20,7 +28,7 @@ public class FunctionalProjectileModel : Projectile
     {
         Vector2 linePoint = Vector2.Lerp(startPoint, endPoint, t);
 
-        float height = Curve.Evaluate(t) * Amplitude;
+        float height = Curve.Evaluate(t) * currentAmplitude;
 
         Vector2 direction = (endPoint - startPoint).normalized;
         Vector2 normal = Vector2.Perpendicular(direction);
@@ -45,6 +53,10 @@ public class FunctionalProjectileModel : Projectile
     public override void Launch(Rigidbody2D owner, int shotDamage, float speed, float range, Vector2 target)
     {
         base.Launch(owner, shotDamage, speed, range, target);
+
+        currentAmplitude = Amplitude;
+        if (RandomAmplitude) currentAmplitude *= Random.Range(1f - AmplitudeMargin, 1f + AmplitudeMargin);
+        if (RandomInversion && Random.value < 0.5f) currentAmplitude = -currentAmplitude;
 
         startPoint = transform.position;
         Vector2 offset = target - startPoint;

@@ -175,11 +175,19 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 159219671389384769, guid: d17e90559a18f4148a21647faf905c37, type: 3}
       propertyPath: Speed
-      value: 10
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 159219671389384769, guid: d17e90559a18f4148a21647faf905c37, type: 3}
+      propertyPath: FireRate
+      value: 6000
       objectReference: {fileID: 0}
     - target: {fileID: 159219671389384769, guid: d17e90559a18f4148a21647faf905c37, type: 3}
       propertyPath: LifeTime
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 159219671389384769, guid: d17e90559a18f4148a21647faf905c37, type: 3}
+      propertyPath: DamageMultiplier
+      value: 0.3
       objectReference: {fileID: 0}
     - target: {fileID: 159219671389384769, guid: d17e90559a18f4148a21647faf905c37, type: 3}
       propertyPath: ProjectilePrefab
