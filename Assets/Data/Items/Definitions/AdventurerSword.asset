@@ -14,10 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemId: adventurer_sword
   itemName: Espada de Aventureiro
-  itemDescription: "Toda descida come\xE7a com uma destas. Poucas voltam, e nunca com o mesmo dono."
-  itemSprite: {fileID: -2368258300328625363, guid: 42e5714479a74ed48b6f8ac95b1dfa26, type: 3}
+  itemDescription: "Todo aventureiro precisa de uma dessas e pelo visto muitos j\xE1
+    a usaram."
+  itemSprite: {fileID: 21300000, guid: 66865e8bf0567ee41b0dc3e6c9125fd7, type: 3}
   statModifiers:
   - stat: 3
     type: 1
     value: 0.1
   passiveEffects: []
+  isUnique: 0
