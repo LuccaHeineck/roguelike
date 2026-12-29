@@ -22,7 +22,6 @@ public class DefeatAllEnemies : RoomObjective
     {
         if (roomState.AliveEnemyCount > 0) return;
 
-        roomState.OpenExit();
-        roomState.ReleaseReward();
+        Complete();
     }
 }

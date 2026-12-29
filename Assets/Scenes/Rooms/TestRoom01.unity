@@ -21119,6 +21119,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DefeatAllEnemies
   roomState: {fileID: 11400000, guid: 7eba8c108dcaadd4f9869d040604bd10, type: 2}
+  runState: {fileID: 11400000, guid: b1205f8da18db6c469e4c6af17771b1d, type: 2}
 --- !u!4 &1021221411
 Transform:
   m_ObjectHideFlags: 0
