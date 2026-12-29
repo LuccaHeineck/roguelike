@@ -11,13 +11,18 @@ public class RunState : ScriptableObject
     public RoomData CurrentRoom { get; private set; }
     public string ArrivalDoorId { get; private set; }
 
-    // Salas em que a recompensa já foi pega nesta run
-    private readonly HashSet<RoomData> claimedRewards = new();
-    public bool IsRewardClaimed => claimedRewards.Contains(CurrentRoom);
+    // Posição da sala atual no andar, começando em 1
+    public int RoomNumber { get; private set; }
+
+    // Salas com objetivo concluído nesta run
+    public int ClearedRoomCount { get; private set; }
+
+    // A recompensa da sala atual já foi pega
+    public bool IsRewardClaimed { get; private set; }
 
     public event Action<RoomData> OnRoomChanged;
 
-    // Ofertas de itens da run, só em memória, para a sala não sortear de novo ao recarregar
+    // Ofertas de itens da sala atual, para ela não sortear de novo ao reabrir
     private readonly Dictionary<string, ItemOffer> itemOffers = new Dictionary<string, ItemOffer>();
 
     // O asset pode guardar os valores do Play anterior no Editor: começa sempre limpo
@@ -25,40 +30,58 @@ public class RunState : ScriptableObject
     {
         CurrentRoom = null;
         ArrivalDoorId = "";
-        claimedRewards.Clear();
-        itemOffers.Clear();
+        RoomNumber = 0;
+        ClearedRoomCount = 0;
+        ClearRoomMemory();
     }
 
     public void StartNewRun()
     {
-        claimedRewards.Clear();
-        itemOffers.Clear();
+        RoomNumber = 0;
+        ClearedRoomCount = 0;
         GoTo(firstRoom);
     }
 
-    public void ClaimReward() => claimedRewards.Add(CurrentRoom);
+    public void ClaimReward() => IsRewardClaimed = true;
 
     public void GoTo(RoomData room, string doorId = "")
     {
         ArrivalDoorId = doorId;
         CurrentRoom = room;
+
+        ClearRoomMemory();
+        RoomNumber++;
+        LogProgress();
+
         OnRoomChanged?.Invoke(room);
+    }
+
+    public void CountClearedRoom()
+    {
+        ClearedRoomCount++;
+        LogProgress();
     }
 
     public bool TryGetItemOffer(string pointId, out ItemOffer offer)
     {
-        return itemOffers.TryGetValue(GetItemOfferKey(pointId), out offer);
+        return itemOffers.TryGetValue(pointId, out offer);
     }
 
     public void SaveItemOffer(string pointId, ItemOffer offer)
     {
-        itemOffers[GetItemOfferKey(pointId)] = offer;
+        itemOffers[pointId] = offer;
     }
 
-    // Junta a sala ao id, para salas diferentes poderem usar o mesmo id
-    private string GetItemOfferKey(string pointId)
+    // Não se volta para uma sala, então só a atual precisa ser lembrada
+    private void ClearRoomMemory()
     {
-        string roomName = CurrentRoom != null ? CurrentRoom.SceneName : "";
-        return $"{roomName}/{pointId}";
+        IsRewardClaimed = false;
+        itemOffers.Clear();
+    }
+
+    // Provisório, até o mapa mostrar o progresso
+    private void LogProgress()
+    {
+        Debug.Log($"[RunState] Room {RoomNumber}, cleared {ClearedRoomCount}");
     }
 }

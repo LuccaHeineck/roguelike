@@ -21089,6 +21089,52 @@ Transform:
   - {fileID: 21971975}
   m_Father: {fileID: 1370063662}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1021221409
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1021221411}
+  - component: {fileID: 1021221410}
+  m_Layer: 0
+  m_Name: RoomObjective
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1021221410
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1021221409}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7dd99d2c1445b8545b99b99d4e83da1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DefeatAllEnemies
+  roomState: {fileID: 11400000, guid: 7eba8c108dcaadd4f9869d040604bd10, type: 2}
+  runState: {fileID: 11400000, guid: b1205f8da18db6c469e4c6af17771b1d, type: 2}
+--- !u!4 &1021221411
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1021221409}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -9.68243, y: -4.66215, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1025741392
 GameObject:
   m_ObjectHideFlags: 0
@@ -28136,3 +28182,4 @@ SceneRoots:
   - {fileID: 1169007662}
   - {fileID: 1968240647}
   - {fileID: 7220932535670285780}
+  - {fileID: 1021221411}

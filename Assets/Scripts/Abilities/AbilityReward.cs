@@ -8,6 +8,7 @@ public class AbilityReward : MonoBehaviour
     [Header("References")]
     [SerializeField] private PlayerReference playerReference;
     [SerializeField] private RunState runState;
+    [SerializeField] private RoomState roomState;
 
     private PlayerAbilities abilities;
     private bool offered;
@@ -20,16 +21,31 @@ public class AbilityReward : MonoBehaviour
             return;
         }
 
+        // Espera a sala ser concluída: fica escondida, mas o resto do Start continua
+        if (!roomState.IsRewardReleased)
+        {
+            roomState.OnRewardReleased += Show;
+            gameObject.SetActive(false);
+        }
+
         if (playerReference.Player == null) return;
 
         abilities = playerReference.Player.Abilities;
         abilities.OnAbilityUnlocked += HandleAbilityUnlocked;
     }
 
+    // No OnDestroy, e não no OnDisable: o objeto fica desativado enquanto espera
     private void OnDestroy()
     {
+        roomState.OnRewardReleased -= Show;
+
         if (abilities != null)
             abilities.OnAbilityUnlocked -= HandleAbilityUnlocked;
+    }
+
+    private void Show()
+    {
+        gameObject.SetActive(true);
     }
 
     // Stay, e não Enter: se o player encostar com o inventário aberto, a escolha abre quando ele fechar

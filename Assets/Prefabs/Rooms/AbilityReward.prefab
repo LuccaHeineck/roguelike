@@ -144,3 +144,4 @@ MonoBehaviour:
   pool: {fileID: 11400000, guid: 645552679683b9b4fb7dfa3481a47b15, type: 2}
   playerReference: {fileID: 11400000, guid: 89d6fd6f774b2704991de6383660894b, type: 2}
   runState: {fileID: 11400000, guid: b1205f8da18db6c469e4c6af17771b1d, type: 2}
+  roomState: {fileID: 11400000, guid: 7eba8c108dcaadd4f9869d040604bd10, type: 2}
