@@ -1,7 +1,4 @@
-using System.Data;
-using NavMeshPlus.Extensions;
 using UnityEngine;
-using UnityEngine.AI;
 
 public class SlimeChaseState : IState
 {
@@ -36,9 +33,7 @@ public class SlimeChaseState : IState
             return;
         }
 
-        NavMeshPath path = new NavMeshPath();
-
-        if (slime.CanSeePlayer())
+        if (slime.CanKeepChasing())
             slime.Agent.SetDestination(slime.Target.position);
         else
             slime.StartIdle();

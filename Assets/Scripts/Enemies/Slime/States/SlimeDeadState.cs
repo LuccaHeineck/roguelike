@@ -8,7 +8,10 @@ public class SlimeDeadState : IState
 
     public void Enter()
     {
-        slime.BodyCollider.enabled = false;
+        // O corpo não deve parar projéteis
+        foreach (Collider2D collider in slime.GetComponentsInChildren<Collider2D>())
+            collider.enabled = false;
+
         slime.Animator.SetBool("isDead", true);
         slime.Rb.linearVelocity = Vector2.zero;
         slime.Agent.speed = 0f;
