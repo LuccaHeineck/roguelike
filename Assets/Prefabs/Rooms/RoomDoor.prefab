@@ -164,7 +164,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0}
-    oldSize: {x: 0.1, y: 0.15}
+    oldSize: {x: 0.625, y: 0.9375}
     newSize: {x: 0.1, y: 0.15}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -189,7 +189,9 @@ MonoBehaviour:
   targetDoorId: 
   runState: {fileID: 11400000, guid: b1205f8da18db6c469e4c6af17771b1d, type: 2}
   playerReference: {fileID: 11400000, guid: 89d6fd6f774b2704991de6383660894b, type: 2}
+  roomState: {fileID: 11400000, guid: 7eba8c108dcaadd4f9869d040604bd10, type: 2}
   arrivalPoint: {fileID: 7228216033821277634}
+  closedColor: {r: 0.35, g: 0.35, b: 0.35, a: 1}
 --- !u!212 &3516530473827074765
 SpriteRenderer:
   serializedVersion: 2
