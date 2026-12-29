@@ -22,10 +22,10 @@ public class RangedWeapon : MonoBehaviour
     [Tooltip("Multiplicador do dano atual do jogador ao usar este projetil.")]
     [SerializeField] private float DamageMultiplier = 1f;
 
-    [SerializeField] private float Speed = 1f;
+    [SerializeField, Min(0.01f)] private float Speed = 1f;
 
     [Tooltip("Em segundos.")]
-    [SerializeField] private float LifeTime = 10f;
+    [SerializeField, Min(0.01f)] private float Range = 15f;
 
     // ==================== Owner Information ====================
     private DamageSource ownerDamage;
@@ -52,6 +52,6 @@ public class RangedWeapon : MonoBehaviour
 
         int shotDamage = Mathf.Max(1, Mathf.RoundToInt(ownerDamage.Damage * DamageMultiplier));
 
-        projectile.Launch(ownerBody, shotDamage, Speed, LifeTime, target);
+        projectile.Launch(ownerBody, shotDamage, Speed, Range, target);
     }
 }

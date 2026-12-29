@@ -171,103 +171,50 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d38a13975f171404da2643e8ee19358e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FunctionalProjectileModel
-  curve:
+  Curve:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
-      inSlope: -1.0933063
-      outSlope: -1.0933063
-      tangentMode: 34
+      value: -0.0000011627562
+      inSlope: -5.904739
+      outSlope: -5.904739
+      tangentMode: 0
       weightedMode: 0
       inWeight: 0
-      outWeight: 0.33333334
+      outWeight: 0.2
     - serializedVersion: 3
-      time: 0.0958257
-      value: -0.104766846
-      inSlope: 0.39229077
-      outSlope: 0.39229077
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.20346503
-      value: 0.09736773
-      inSlope: -1.1250846
-      outSlope: -1.1250846
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.2992459
-      value: -0.29802114
-      inSlope: 0.92510915
-      outSlope: 0.92510915
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.3992233
-      value: 0.2996713
-      inSlope: -1.2629213
-      outSlope: -1.2629213
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.49337643
-      value: -0.50101805
-      inSlope: -0.36058593
-      outSlope: -0.36058593
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.62286216
-      value: 0.5067624
-      inSlope: 0.41466498
-      outSlope: 0.41466498
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.79558295
-      value: -0.69427174
-      inSlope: 4.1283126
-      outSlope: 4.1283126
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.84077275
-      value: -0.006924005
-      inSlope: 0.017761834
-      outSlope: 0.017761834
+      time: 0.25
+      value: 0.5
+      inSlope: -0.103612676
+      outSlope: -0.103612676
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
-      outWeight: 0.8067077
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.75
+      value: -0.5
+      inSlope: -0.09698819
+      outSlope: -0.09698819
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
     - serializedVersion: 3
       time: 1
       value: 0
-      inSlope: 0.043485053
-      outSlope: 0.043485053
-      tangentMode: 34
+      inSlope: -5.142857
+      outSlope: -5.142857
+      tangentMode: 0
       weightedMode: 0
-      inWeight: 0.33333334
+      inWeight: 0.23333335
       outWeight: 0
     m_PreInfinity: 2
-    m_PostInfinity: 0
+    m_PostInfinity: 2
     m_RotationOrder: 4
-  amplitude: 2.5
+  Amplitude: 1
+  MinDistance: 3
 --- !u!114 &3173977905467503480
 MonoBehaviour:
   m_ObjectHideFlags: 0

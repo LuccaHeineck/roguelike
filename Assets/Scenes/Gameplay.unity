@@ -175,7 +175,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 159219671389384769, guid: d17e90559a18f4148a21647faf905c37, type: 3}
       propertyPath: Speed
-      value: 15
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 159219671389384769, guid: d17e90559a18f4148a21647faf905c37, type: 3}
       propertyPath: LifeTime
@@ -184,7 +184,7 @@ PrefabInstance:
     - target: {fileID: 159219671389384769, guid: d17e90559a18f4148a21647faf905c37, type: 3}
       propertyPath: ProjectilePrefab
       value: 
-      objectReference: {fileID: 4830224090144769960, guid: 0fcf74e40e61f0749a9af5e381bf5f33, type: 3}
+      objectReference: {fileID: -1504222428399560339, guid: 66ed59c43522cc147be8e509229c53d1, type: 3}
     - target: {fileID: 222148525409895334, guid: d17e90559a18f4148a21647faf905c37, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.408
@@ -276,6 +276,14 @@ PrefabInstance:
     - target: {fileID: 4630057645362040146, guid: d17e90559a18f4148a21647faf905c37, type: 3}
       propertyPath: m_LocalScale.z
       value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4630057645362040146, guid: d17e90559a18f4148a21647faf905c37, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4630057645362040146, guid: d17e90559a18f4148a21647faf905c37, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4830772371631354895, guid: d17e90559a18f4148a21647faf905c37, type: 3}
       propertyPath: m_LocalPosition.x
@@ -404,7 +412,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 888591375509060304, guid: 06b82c76471bc0342beadba634d3c49f, type: 3}
       propertyPath: orthographic size
-      value: 8.90625
+      value: 11.25
       objectReference: {fileID: 0}
     - target: {fileID: 8300713037940672074, guid: 06b82c76471bc0342beadba634d3c49f, type: 3}
       propertyPath: m_LocalPosition.x
