@@ -17,7 +17,7 @@ public class ItemCard : MonoBehaviour
         currentItem = itemData;
 
         itemNameText.text = itemData.ItemName;
-        descriptionText.text = itemData.ItemDescription;
+        descriptionText.text = itemData.ItemEffectText;
 
         if (itemData.ItemSprite != null)
             iconImage.sprite = itemData.ItemSprite;

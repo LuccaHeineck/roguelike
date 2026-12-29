@@ -10,7 +10,7 @@ public class PlayerAbilities : MonoBehaviour
     {
         public AbilityData Ability;
         public PlayerAbilityState State;
-        public bool Pressed;
+        public float PressedAt = float.NegativeInfinity;
         public float ReadyAt;
     }
 
@@ -63,7 +63,7 @@ public class PlayerAbilities : MonoBehaviour
         Slot slot = slots[(int)ability.slot];
         slot.Ability = ability;
         slot.State = ability.behaviour.CreateState(player, ability.slot);
-        slot.Pressed = false;
+        slot.PressedAt = float.NegativeInfinity;
         slot.ReadyAt = 0f;
 
         OnAbilityUnlocked?.Invoke(ability);
@@ -87,39 +87,55 @@ public class PlayerAbilities : MonoBehaviour
     private bool CanOffer(AbilityData ability)
         => ability.slot != AbilitySlotType.Primary && GetAbility(ability.slot) != ability;
 
-    // Guarda o aperto até o player poder agir. Bloqueada, em cooldown ou jogo pausado: ignora
+    // Guarda o aperto por alguns instantes, até o player poder agir.
+    // Bloqueada, em cooldown ou jogo pausado: ignora
     public void Press(AbilitySlotType slotType)
     {
         Slot slot = slots[(int)slotType];
 
-        if (slot.State == null || Time.timeScale == 0f || Time.time < slot.ReadyAt)
+        if (slot.State == null || !IsGameRunning() || Time.time < slot.ReadyAt)
             return;
 
-        slot.Pressed = true;
+        slot.PressedAt = Time.time;
     }
+
+    // Pelo estado, e não pelo timeScale: quando um golpe acerta o tempo congela, e o clique ainda vale
+    private static bool IsGameRunning()
+        => GameManager.Instance.CurrentState is GameManager.GameState.Playing or GameManager.GameState.Inventory;
 
     public bool ConsumePress(AbilitySlotType slotType)
     {
         Slot slot = slots[(int)slotType];
-        bool wasPressed = slot.Pressed;
-        slot.Pressed = false;
+        bool wasPressed = Time.time - slot.PressedAt <= player.InputBuffer;
+        slot.PressedAt = float.NegativeInfinity;
         return wasPressed;
     }
 
-    // Usa a habilidade apertada, se houver
+    // Usa a primeira habilidade apertada, se houver
     public bool TryUsePressed()
     {
         foreach (AbilitySlotType slotType in useOrder)
         {
-            if (!ConsumePress(slotType)) continue;
-
-            PlayerAbilityState state = slots[(int)slotType].State;
-            state.Prepare();
-            player.StateMachine.ChangeState(state);
-            return true;
+            if (TryUse(slotType)) return true;
         }
 
         return false;
+    }
+
+    // Usa a habilidade deste slot, se ela foi apertada
+    public bool TryUse(AbilitySlotType slotType)
+    {
+        if (!ConsumePress(slotType)) return false;
+
+        Slot slot = slots[(int)slotType];
+
+        // Com cooldown, a habilidade em uso precisa terminar antes de repetir
+        bool isInUse = player.StateMachine.CurrentState == slot.State;
+        if (isInUse && slot.Ability.cooldown > 0f) return false;
+
+        slot.State.Prepare();
+        player.StateMachine.ChangeState(slot.State);
+        return true;
     }
 
     // Chamado pela habilidade quando termina. Descarta o que foi apertado durante ela
@@ -130,7 +146,7 @@ public class PlayerAbilities : MonoBehaviour
         // Foi trocada enquanto ainda rodava: a nova não herda o cooldown
         if (slot.State != state) return;
 
-        slot.Pressed = false;
+        slot.PressedAt = float.NegativeInfinity;
         slot.ReadyAt = Time.time + slot.Ability.cooldown;
     }
 }

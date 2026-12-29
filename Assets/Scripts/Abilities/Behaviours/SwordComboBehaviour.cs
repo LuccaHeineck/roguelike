@@ -3,8 +3,9 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "SwordCombo", menuName = "Game/Abilities/Sword Combo")]
 public class SwordComboBehaviour : AbilityBehaviour
 {
-    [SerializeField] private float hitDuration = 0.54f;
-    [SerializeField] private int comboHits = 2;
+    [Tooltip("Avanço e tempos de cada golpe")]
+    [SerializeField] private MeleeAttackData attackData;
+    [SerializeField, Min(1)] private int comboHits = 2;
 
-    public override PlayerAbilityState CreateState(PlayerControl player, AbilitySlotType slot) => new PlayerAttackState(player, slot, hitDuration, comboHits);
+    public override PlayerAbilityState CreateState(PlayerControl player, AbilitySlotType slot) => new PlayerAttackState(player, slot, attackData, comboHits);
 }

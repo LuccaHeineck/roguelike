@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 
-public class ResolutionOption : MonoBehaviour
+public class ResolutionOption : MonoBehaviour, ISettingOption
 {
     [SerializeField] private TextMeshProUGUI valueText;
 
@@ -25,6 +25,16 @@ public class ResolutionOption : MonoBehaviour
 
     private void OnEnable()
     {
+        BuildResolutions();
+
+        current = new Vector2Int(Screen.width, Screen.height);
+        index = resolutions.IndexOf(current);
+
+        UpdateText();
+    }
+
+    private void BuildResolutions()
+    {
         resolutions.Clear();
 
         int monitorWidth = Display.main.systemWidth;
@@ -42,10 +52,19 @@ public class ResolutionOption : MonoBehaviour
         // Mantem so as maiores, ainda em ordem crescente
         if (resolutions.Count > MaxOptions)
             resolutions.RemoveRange(0, resolutions.Count - MaxOptions);
+    }
 
-        current = new Vector2Int(Screen.width, Screen.height);
-        index = resolutions.IndexOf(current);
+    // Aplica a maior resolução junto com o modo padrão numa única chamada,
+    // porque o Screen.fullScreenMode só muda no fim do frame e chamadas separadas se desfariam
+    public void RestoreDefault()
+    {
+        // A lista pode estar vazia se esta opção nunca foi ativada
+        if (resolutions.Count == 0)
+            BuildResolutions();
 
+        index = resolutions.Count - 1;
+        current = resolutions[index];
+        Screen.SetResolution(current.x, current.y, ScreenModeOption.DefaultMode);
         UpdateText();
     }
 

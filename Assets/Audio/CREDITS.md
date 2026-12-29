@@ -1,9 +1,10 @@
 # Origem dos sons
 
-| Arquivo | Origem | Licença |
-|---|---|---|
-| UI/button_hover | click_002, da Kenney | CC0 |
-| UI/button_click | Edição nossa com click_002, bong_001 e glass_001, da Kenney | CC0 |
-| UI/option_change | click_003, da Kenney | CC0 |
+Os efeitos sonoros foram gravados e editados pelo grupo. A música foi composta e montada pelo grupo no LMMS, com instrumentos gravados de uma biblioteca livre.
 
-Pacote Interface Sounds: https://kenney.nl/assets/interface-sounds
+| Arquivo | Como foi feito |
+|---|---|
+| UI/button_click | Batida de dedo numa caixa de papelão e unha num copo de vidro |
+| UI/button_hover | Unha batendo num celular |
+| UI/option_change | Raspada numa caixa de papelão |
+| Music/menu_theme | Composta no LMMS, com contrabaixo, cordas e harpa da VSCO 2 Community Edition (CC0): https://github.com/sgossner/VSCO-2-CE |

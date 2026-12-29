@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d1df9ff75e7ad145a68e8239adb65e0, type: 3}
   m_Name: SwordCombo
   m_EditorClassIdentifier: Assembly-CSharp::SwordComboBehaviour
-  hitDuration: 0.54
+  attackData: {fileID: 11400000, guid: 85a65f481ff6320f22b98e999da63716, type: 2}
   comboHits: 2

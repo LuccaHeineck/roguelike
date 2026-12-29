@@ -3,33 +3,49 @@ using UnityEngine;
 public class PlayerAttackState : PlayerAbilityState
 {
     private readonly PlayerAttackHitboxController hitboxController;
-    private readonly float hitDuration;
+    private readonly MeleeAttackData attackData;
     private readonly int comboHits;
 
     private float timer;
-    private int comboStep;
-    private bool comboQueued;
 
-    public PlayerAttackState(PlayerControl player, AbilitySlotType slot, float hitDuration, int comboHits)
+    private int comboStep;
+    private float leftAt = float.NegativeInfinity;
+    private bool isChaining;
+    private bool IsLastStrike => comboStep >= comboHits - 1;
+    private int NextStep => IsLastStrike ? 0 : comboStep + 1;
+
+    public PlayerAttackState(PlayerControl player, AbilitySlotType slot, MeleeAttackData attackData, int comboHits)
         : base(player, slot)
     {
-        this.hitDuration = hitDuration;
+        this.attackData = attackData;
         this.comboHits = comboHits;
         hitboxController = player.GetComponent<PlayerAttackHitboxController>();
     }
 
-    // O Enter também roda entre os golpes, então o combo só zera aqui
-    public override void Prepare() => comboStep = 0;
+    // Se o último golpe foi há pouco, continua o combo; senão, volta ao primeiro
+    public override void Prepare()
+    {
+        bool isRecent = Time.time - leftAt <= attackData.ComboMemory;
+        comboStep = isRecent ? NextStep : 0;
+    }
 
     public override void Enter()
     {
-        comboQueued = false;
+        player.Face(player.GetAimDirection());
+
         timer = 0f;
 
-        hitboxController.SetDirection(player.LastMoveInput);
+        // Hitbox e desenho saem na mesma direção, para o golpe acertar onde aparece
+        hitboxController.StartStrike(player.FacingCardinal);
 
-        player.Animator.SetFloat("lastInputX", player.LastMoveInput.x);
-        player.Animator.SetFloat("lastInputY", player.LastMoveInput.y);
+        player.Animator.SetFloat("lastInputX", player.FacingCardinal.x);
+        player.Animator.SetFloat("lastInputY", player.FacingCardinal.y);
+
+        // Golpes para cima e para baixo espelham conforme o lado da mira.
+        // O desenho original de cima serve para a esquerda; o de baixo, para a direita
+        bool flipUp = player.FacingCardinal.y > 0f && player.FacingDirection.x > 0f;
+        bool flipDown = player.FacingCardinal.y < 0f && player.FacingDirection.x < 0f;
+        player.SpriteRenderer.flipX = flipUp || flipDown;
 
         player.Animator.SetInteger("ComboStep", comboStep);
         player.Animator.SetTrigger("Attacking");
@@ -39,27 +55,43 @@ public class PlayerAttackState : PlayerAbilityState
     {
         timer += Time.deltaTime;
 
-        player.Rb.linearVelocity = player.Rb.linearVelocity * 0.99f;
+        // O passo não é preso em 4 direções: vai exatamente para onde o player mira
+        player.MoveVelocity = player.FacingDirection * attackData.GetLungeSpeed(timer);
 
-        if (!comboQueued && player.Abilities.ConsumePress(slot))
-            comboQueued = true;
+        // O dash cancela o golpe a qualquer momento
+        if (player.Abilities.TryUse(AbilitySlotType.Movement))
+            return;
 
-        if (timer < hitDuration) return;
-
-        if (comboQueued && comboStep < comboHits - 1)
+        if (!IsLastStrike && timer >= attackData.NextStrikeTime && player.Abilities.ConsumePress(slot))
         {
             comboStep++;
+            isChaining = true;
             player.StateMachine.ChangeState(this);
             return;
         }
 
-        player.Abilities.StartCooldown(slot, this);
+        bool isReleased = timer >= attackData.ReleaseTime;
 
-        if (player.HasMoveInput)
+        // Depois de solto, já pode usar qualquer habilidade ou recomeçar o combo
+        if (isReleased && player.Abilities.TryUsePressed())
+            return;
+
+        if (isReleased && player.HasMoveInput)
             player.StartRun();
-        else
+        else if (timer >= attackData.Duration)
             player.StartIdle();
     }
 
-    public override void Exit() => player.Abilities.ConsumePress(slot);
+    public override void Exit()
+    {
+        leftAt = Time.time;
+        hitboxController.EndStrike();
+        player.SpriteRenderer.flipX = false;
+
+        // Entre os golpes do mesmo combo a habilidade ainda não terminou
+        if (!isChaining)
+            player.Abilities.StartCooldown(slot, this);
+
+        isChaining = false;
+    }
 }

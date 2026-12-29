@@ -17,17 +17,22 @@ public class RunState : ScriptableObject
 
     public event Action<RoomData> OnRoomChanged;
 
+    // Ofertas de itens da run, só em memória, para a sala não sortear de novo ao recarregar
+    private readonly Dictionary<string, ItemOffer> itemOffers = new Dictionary<string, ItemOffer>();
+
     // O asset pode guardar os valores do Play anterior no Editor: começa sempre limpo
     private void OnEnable()
     {
         CurrentRoom = null;
         ArrivalDoorId = "";
         claimedRewards.Clear();
+        itemOffers.Clear();
     }
 
     public void StartNewRun()
     {
         claimedRewards.Clear();
+        itemOffers.Clear();
         GoTo(firstRoom);
     }
 
@@ -38,5 +43,22 @@ public class RunState : ScriptableObject
         ArrivalDoorId = doorId;
         CurrentRoom = room;
         OnRoomChanged?.Invoke(room);
+    }
+
+    public bool TryGetItemOffer(string pointId, out ItemOffer offer)
+    {
+        return itemOffers.TryGetValue(GetItemOfferKey(pointId), out offer);
+    }
+
+    public void SaveItemOffer(string pointId, ItemOffer offer)
+    {
+        itemOffers[GetItemOfferKey(pointId)] = offer;
+    }
+
+    // Junta a sala ao id, para salas diferentes poderem usar o mesmo id
+    private string GetItemOfferKey(string pointId)
+    {
+        string roomName = CurrentRoom != null ? CurrentRoom.SceneName : "";
+        return $"{roomName}/{pointId}";
     }
 }

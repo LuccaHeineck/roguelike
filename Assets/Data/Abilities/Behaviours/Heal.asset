@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ef0da65c4b6fbd448081ca8abf58ba0, type: 3}
   m_Name: Heal
   m_EditorClassIdentifier: Assembly-CSharp::HealBehaviour
-  amount: 5
+  amount: 50
