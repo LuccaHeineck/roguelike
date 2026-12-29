@@ -214,7 +214,7 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   MinDistance: 3
-  Amplitude: 5
+  Amplitude: 3
   RandomInversion: 1
   RandomAmplitude: 1
   AmplitudeMargin: 0.75
