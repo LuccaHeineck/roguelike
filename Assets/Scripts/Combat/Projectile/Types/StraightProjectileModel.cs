@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class StraightProjectileModel : MonoBehaviour
+public class StraightProjectileModel : Projectile
 {
     protected Rigidbody2D rBody;
     private Rigidbody2D ownerRigidBody;
