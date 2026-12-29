@@ -3,10 +3,12 @@ using UnityEngine;
 public class FunctionalProjectileModel : Projectile
 {
     [CurveRange(0f, -1f, 1f, 1f)]
+    [Tooltip("Sempre inicie e termine o grafico em y=0.")]
     [SerializeField] private AnimationCurve curve;
     [SerializeField] private float amplitude = 1;
+    [SerializeField] private float minDistance = 3;
+    [SerializeField] private float maxDistance = 8;
 
-    private float maxDistance = 0;
     private Vector2 startPoint;
     private Vector2 endPoint;
     float progress = 0;
@@ -43,13 +45,15 @@ public class FunctionalProjectileModel : Projectile
     {
         base.Launch(owner, shotDamage, speed, lifeTime, target);
 
-        maxDistance = speed * lifeTime;
-
         startPoint = transform.position;
-        endPoint = startPoint + Vector2.ClampMagnitude(target - startPoint, maxDistance);
+        Vector2 offset = target - startPoint;
+
+        Vector2 direction = Vector2.Dot(offset, transform.right) > 0f ? offset.normalized : (Vector2)transform.right;
+
+        float length = Mathf.Clamp(offset.magnitude, minDistance, maxDistance);
+        endPoint = startPoint + direction * length;
 
         progress = 0f;
-        float length = Mathf.Max(Vector2.Distance(startPoint, endPoint), 0.01f);
-        progressPerSecond = speed / length;
+        progressPerSecond = speed / Mathf.Max(length, 0.01f);
     }
 }
