@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 // Habilidades do player nesta run. Slot vazio = bloqueado
@@ -20,6 +21,8 @@ public class PlayerAbilities : MonoBehaviour
         AbilitySlotType.Secondary, AbilitySlotType.Primary
     };
 
+    private const int choiceCount = 3;
+
     [Tooltip("De onde vem o M1 enquanto a run não guarda o personagem escolhido")]
     [SerializeField] private CharacterData defaultCharacter;
 
@@ -31,6 +34,7 @@ public class PlayerAbilities : MonoBehaviour
     private PlayerControl player;
 
     public event Action<AbilityData> OnAbilityUnlocked;
+    public event Action<IReadOnlyList<AbilityData>> OnChoiceOffered;
 
     private void Awake()
     {
@@ -44,6 +48,9 @@ public class PlayerAbilities : MonoBehaviour
     }
 
     public bool IsUnlocked(AbilitySlotType slot) => slots[(int)slot].State != null;
+
+    // null se o slot estiver vazio
+    public AbilityData GetAbility(AbilitySlotType slot) => slots[(int)slot].Ability;
 
     public void Unlock(AbilityData ability)
     {
@@ -61,6 +68,24 @@ public class PlayerAbilities : MonoBehaviour
 
         OnAbilityUnlocked?.Invoke(ability);
     }
+
+    // Sorteia as opções e avisa a tela de escolha
+    public void OfferChoice(AbilityPool pool)
+    {
+        List<AbilityData> options = pool.PickRandom(CanOffer, choiceCount);
+
+        if (options.Count == 0)
+        {
+            Debug.LogWarning("[PlayerAbilities] The pool has no ability to offer.");
+            return;
+        }
+
+        OnChoiceOffered?.Invoke(options);
+    }
+
+    // O M1 é do personagem, e a habilidade em uso não aparece de novo
+    private bool CanOffer(AbilityData ability)
+        => ability.slot != AbilitySlotType.Primary && GetAbility(ability.slot) != ability;
 
     // Guarda o aperto até o player poder agir. Bloqueada, em cooldown ou jogo pausado: ignora
     public void Press(AbilitySlotType slotType)
