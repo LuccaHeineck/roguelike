@@ -1,7 +1,4 @@
-using System.Data;
-using NavMeshPlus.Extensions;
 using UnityEngine;
-using UnityEngine.AI;
 
 public class SlimeWalkState : IState
 {
@@ -29,7 +26,10 @@ public class SlimeWalkState : IState
         }
 
         if (slime.CanSeePlayer())
+        {
             slime.StartChase();
+            return;
+        }
 
         if (slime.Agent.velocity.magnitude > 0.1f)
         {

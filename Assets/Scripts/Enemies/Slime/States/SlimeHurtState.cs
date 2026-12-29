@@ -23,7 +23,7 @@ public class SlimeHurtState : IState
 
         if (timer >= hurtAnimationDuration)
         {
-            if (slime.CanSeePlayer())
+            if (slime.CanKeepChasing())
             {
                 slime.StartChase();
                 return;

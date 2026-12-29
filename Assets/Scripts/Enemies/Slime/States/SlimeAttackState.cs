@@ -14,6 +14,15 @@ public class SlimeAttackState : IState
 
     public void Enter()
     {
+        // Vira para o player antes de atacar
+        if (slime.Target != null)
+        {
+            Vector2 direction = ((Vector2)(slime.Target.position - slime.transform.position)).normalized;
+
+            slime.Animator.SetFloat("moveDirectionX", direction.x);
+            slime.Animator.SetFloat("moveDirectionY", direction.y);
+        }
+
         slime.Animator.SetTrigger("Attacking");
         slime.IsAttacking = true;
 
