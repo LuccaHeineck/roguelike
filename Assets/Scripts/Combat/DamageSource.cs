@@ -31,6 +31,9 @@ public class DamageSource : MonoBehaviour
 
     // Todo golpe passa por aqui: defesa, TakeHit e o aviso aos efeitos passivos de quem bateu
     public bool TryHit(Collider2D target, Vector2 direction, Vector2 point)
+    => TryHit(target, direction, point, Damage);
+
+    public bool TryHit(Collider2D target, Vector2 direction, Vector2 point, int damage)
     {
         if (target == null) return false;
 
@@ -39,7 +42,7 @@ public class DamageSource : MonoBehaviour
 
         IDefenseProvider defenseProvider = health.GetComponent<IDefenseProvider>();
         int defense = defenseProvider != null ? defenseProvider.GetDefense() : 0;
-        int finalDamage = DamageFormula.Calculate(Damage, defense);
+        int finalDamage = DamageFormula.Calculate(damage, defense);
 
         if (!health.TakeHit(new HitInfo(finalDamage, direction, point))) return false;
 
