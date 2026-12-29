@@ -137,7 +137,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RangedWeapon
   FirePoint: {fileID: 4600507154152455929}
-  FireRate: 60
+  FireRate: 600
   ProjectilePrefab: {fileID: 4830224090144769960, guid: ed3beb1c9d85e1b4392f939770db24e8, type: 3}
-  Speed: 1
-  LifeTime: 10
+  DamageMultiplier: 0.5
+  Speed: 10
+  LifeTime: 1

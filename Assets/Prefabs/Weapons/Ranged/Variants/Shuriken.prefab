@@ -139,5 +139,6 @@ MonoBehaviour:
   FirePoint: {fileID: 4600507154152455929}
   FireRate: 120
   ProjectilePrefab: {fileID: -1326237779152327050, guid: 83bb3e2bdf3575c4a9d8602a1497b5cb, type: 3}
-  Speed: 10
-  LifeTime: 1.5
+  DamageMultiplier: 2
+  Speed: 7.5
+  LifeTime: 2
