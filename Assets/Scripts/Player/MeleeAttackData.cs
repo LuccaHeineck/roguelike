@@ -16,12 +16,15 @@ public class MeleeAttackData : ScriptableObject
     [SerializeField, Min(0f)] private float releaseTime = 0.3f;
     [Tooltip("Duração do golpe inteiro, se o player não fizer mais nada")]
     [SerializeField, Min(0f)] private float duration = 0.54f;
+    [Tooltip("Duração do último golpe do combo, que tem uma animação mais longa")]
+    [SerializeField, Min(0f)] private float finisherDuration = 0.67f;
     [Tooltip("Por quantos segundos depois de sair do golpe o próximo clique ainda continua o combo")]
     [SerializeField, Min(0f)] private float comboMemory = 0.3f;
 
     public float NextStrikeTime => nextStrikeTime;
     public float ReleaseTime => releaseTime;
     public float Duration => duration;
+    public float FinisherDuration => finisherDuration;
     public float ComboMemory => comboMemory;
 
     // Começa rápido e freia até parar. A área embaixo dessa curva é a lungeDistance

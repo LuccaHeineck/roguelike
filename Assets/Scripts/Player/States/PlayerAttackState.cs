@@ -12,6 +12,10 @@ public class PlayerAttackState : PlayerAbilityState
     private float leftAt = float.NegativeInfinity;
     private bool isChaining;
     private bool IsLastStrike => comboStep >= comboHits - 1;
+
+    // Um golpe único não é final de combo, então usa a duração normal
+    private bool IsFinisher => IsLastStrike && comboHits > 1;
+    private float StrikeDuration => IsFinisher ? attackData.FinisherDuration : attackData.Duration;
     private int NextStep => IsLastStrike ? 0 : comboStep + 1;
 
     public PlayerAttackState(PlayerControl player, AbilitySlotType slot, MeleeAttackData attackData, int comboHits)
@@ -78,7 +82,7 @@ public class PlayerAttackState : PlayerAbilityState
 
         if (isReleased && player.HasMoveInput)
             player.StartRun();
-        else if (timer >= attackData.Duration)
+        else if (timer >= StrikeDuration)
             player.StartIdle();
     }
 

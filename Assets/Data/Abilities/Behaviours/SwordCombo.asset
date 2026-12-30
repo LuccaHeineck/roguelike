@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: SwordCombo
   m_EditorClassIdentifier: Assembly-CSharp::SwordComboBehaviour
   attackData: {fileID: 11400000, guid: 85a65f481ff6320f22b98e999da63716, type: 2}
-  comboHits: 2
+  comboHits: 3
