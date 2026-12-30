@@ -179,7 +179,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 159219671389384769, guid: d17e90559a18f4148a21647faf905c37, type: 3}
       propertyPath: FireRate
-      value: 300
+      value: 1000
       objectReference: {fileID: 0}
     - target: {fileID: 159219671389384769, guid: d17e90559a18f4148a21647faf905c37, type: 3}
       propertyPath: LifeTime
