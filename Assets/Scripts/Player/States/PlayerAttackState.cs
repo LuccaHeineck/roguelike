@@ -46,10 +46,12 @@ public class PlayerAttackState : PlayerAbilityState
         player.Animator.SetFloat("lastInputY", player.FacingCardinal.y);
 
         // Golpes para cima e para baixo espelham conforme o lado da mira.
-        // O desenho original de cima serve para a esquerda; o de baixo, para a direita
+        // O desenho original de cima serve para a esquerda; o de baixo, para a direita.
+        // O de lado só existe para a direita
         bool flipUp = player.FacingCardinal.y > 0f && player.FacingDirection.x > 0f;
         bool flipDown = player.FacingCardinal.y < 0f && player.FacingDirection.x < 0f;
-        player.SpriteRenderer.flipX = flipUp || flipDown;
+        bool flipSide = player.FacingCardinal.x < 0f;
+        player.SpriteRenderer.flipX = flipUp || flipDown || flipSide;
 
         player.Animator.SetInteger("ComboStep", comboStep);
         player.Animator.SetTrigger("Attacking");
