@@ -16,3 +16,8 @@ MonoBehaviour:
   distance: 5.75
   shadowPrefab: {fileID: 5551089940020010898, guid: 71b343b6f6d96984490b0a6ddace499a, type: 3}
   shadowLifetime: 3
+  swapDelay: 0.2
+  mistPrefab: {fileID: 3799393912662425906, guid: 1e2d18958becc9a4ebcd5a476010bcc3, type: 3}
+  mistRadius: 2.5
+  swapDamagePercent: 0.5
+  explosionDamagePercent: 1

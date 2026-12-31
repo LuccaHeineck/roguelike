@@ -8,6 +8,10 @@ public class PlayerShadowSwapState : PlayerDashState
     private readonly ShadowClone shadowPrefab;
     private readonly float shadowLifetime;
     private readonly float swapDelay;
+    private readonly ShadowMist mistPrefab;
+    private readonly float mistRadius;
+    private readonly float swapDamagePercent;
+    private readonly float explosionDamagePercent;
 
     // Só existe uma sombra por vez
     private ShadowClone currentShadow;
@@ -21,11 +25,17 @@ public class PlayerShadowSwapState : PlayerDashState
         || (!isDashing && Time.time >= dashEndedAt + swapDelay);
 
     public PlayerShadowSwapState(PlayerControl player, AbilitySlotType slot, float distance, float duration,
-        ShadowClone shadowPrefab, float shadowLifetime, float swapDelay) : base(player, slot, distance, duration)
+        ShadowClone shadowPrefab, float shadowLifetime, float swapDelay,
+        ShadowMist mistPrefab, float mistRadius, float swapDamagePercent, float explosionDamagePercent)
+        : base(player, slot, distance, duration)
     {
         this.shadowPrefab = shadowPrefab;
         this.shadowLifetime = shadowLifetime;
         this.swapDelay = swapDelay;
+        this.mistPrefab = mistPrefab;
+        this.mistRadius = mistRadius;
+        this.swapDamagePercent = swapDamagePercent;
+        this.explosionDamagePercent = explosionDamagePercent;
     }
 
     public override void Enter()
@@ -90,6 +100,9 @@ public class PlayerShadowSwapState : PlayerDashState
         player.SetPosition(shadowPosition);
         player.MoveVelocity = Vector2.zero;
 
+        // A névoa fere em volta de onde o player chega
+        Burst(shadowPosition, swapDamagePercent);
+
         // Se a troca cancelou um golpe, o Animator ficaria no ataque até o fim
         player.Animator.ResetTrigger("Attacking");
         player.Animator.Play("Idle Blend Tree");
@@ -106,19 +119,45 @@ public class PlayerShadowSwapState : PlayerDashState
         currentShadow = Object.Instantiate(shadowPrefab);
         currentShadow.Show(player, player.FacingCardinal, shadowLifetime);
 
-        // Aqui, e não no construtor: ele roda num Awake, e o Health pode ainda não existir
+        currentShadow.Expired += HandleShadowExpired;
         currentShadow.Ended += HandleShadowEnded;
-        player.Health.OnDeath += DismissShadow;
+    }
+
+    // A sombra acabou sozinha: explode onde está
+    private void HandleShadowExpired()
+    {
+        Burst(currentShadow.transform.position, explosionDamagePercent);
     }
 
     private void HandleShadowEnded()
     {
         if (currentShadow != null)
+        {
+            currentShadow.Expired -= HandleShadowExpired;
             currentShadow.Ended -= HandleShadowEnded;
+        }
 
         currentShadow = null;
-        player.Health.OnDeath -= DismissShadow;
         player.Abilities.StartCooldown(slot, this);
+    }
+
+    // Névoa e dano em área, na troca e na explosão
+    private void Burst(Vector3 position, float damagePercent)
+    {
+        if (mistPrefab != null)
+            Object.Instantiate(mistPrefab).Show(position, mistRadius);
+        else
+            Debug.LogWarning("[PlayerShadowSwapState] mistPrefab was not assigned.");
+
+        DamageSource source = player.GetComponent<DamageSource>();
+        if (source == null) return;
+
+        int damage = Mathf.Max(1, Mathf.RoundToInt(source.Damage * damagePercent));
+
+        // Pés pelo offset, e não pelos bounds: logo depois da troca, a física ainda está na posição antiga
+        Vector2 groundPoint = position + player.transform.TransformVector(player.BodyCollider.offset);
+
+        AreaDamage.Hit(source, position, groundPoint, mistRadius, damage);
     }
 
     private void DismissShadow()

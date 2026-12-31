@@ -12,6 +12,17 @@ public class ShadowSwapBehaviour : AbilityBehaviour
     [Tooltip("Segundos depois do avanço até poder trocar")]
     [SerializeField, Min(0f)] private float swapDelay = 0.2f;
 
+    [Header("Mist")]
+    [Tooltip("Círculo provisório mostrado na área do dano")]
+    [SerializeField] private ShadowMist mistPrefab;
+    [Tooltip("Raio da área de dano")]
+    [SerializeField, Min(0f)] private float mistRadius = 2.5f;
+    [Tooltip("Dano na chegada da troca, em fração do dano do player (1 = 100%)")]
+    [SerializeField, Min(0f)] private float swapDamagePercent = 0.5f;
+    [Tooltip("Dano quando a sombra acaba sozinha, em fração do dano do player (0.5 = 50%)")]
+    [SerializeField, Min(0f)] private float explosionDamagePercent = 1f;
+
     public override PlayerAbilityState CreateState(PlayerControl player, AbilitySlotType slot)
-        => new PlayerShadowSwapState(player, slot, distance, duration, shadowPrefab, shadowLifetime, swapDelay);
+        => new PlayerShadowSwapState(player, slot, distance, duration, shadowPrefab, shadowLifetime, swapDelay,
+            mistPrefab, mistRadius, swapDamagePercent, explosionDamagePercent);
 }

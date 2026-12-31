@@ -109,3 +109,7 @@ MonoBehaviour:
   idleLeft: {fileID: 8570366619993729175, guid: 35def189b1f8040dd5b658e2fd4e8e2a, type: 3}
   idleRight: {fileID: 3174463896515855496, guid: 393a2c1b46caebe19a6dd8baaa5fc725, type: 3}
   fadeDuration: 0.2
+  warningDuration: 1
+  warningMinAlpha: 0.5
+  warningStartSpeed: 1.5
+  warningEndSpeed: 3
