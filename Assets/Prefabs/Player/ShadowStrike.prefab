@@ -137,6 +137,7 @@ MonoBehaviour:
   fadeDuration: 0.2
   feetMist: {fileID: 352397321790124471}
   capeMist: {fileID: 7578874886802993319}
+  swingSound: {fileID: 11400000, guid: 0a3adf73b681c7440b11b031f01c72a8, type: 2}
 --- !u!114 &906953336041313525
 MonoBehaviour:
   m_ObjectHideFlags: 0

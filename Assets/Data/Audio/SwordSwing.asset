@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: SwordSwing
   m_EditorClassIdentifier: Assembly-CSharp::SoundData
   clips:
-  - {fileID: 8300000, guid: d654577527e1ca84fbaf198a25773ddf, type: 3}
-  volume: 0.4
+  - {fileID: 8300000, guid: d6f58bbfca486674e845c33d609963d7, type: 3}
+  volume: 0.35
   pitchVariation: 0.05
   outputGroup: {fileID: 6931019927673553327, guid: 1c323ebe398059d44ab640dbe25baa6c, type: 2}
   minInterval: 0
