@@ -10,12 +10,15 @@ public class PlayerShooting : MonoBehaviour
     void Awake()
     {
         mainCamera = Camera.main;
-        WeaponHolder = Weapon.GetComponentInParent<Transform>();
+        WeaponHolder = Weapon.transform;
     }
 
     void Update()
     {
         if (Mouse.current == null) return;
+
+        // Com o WeaponHolder desligado no prefab, o player fica sem a arma
+        if (!Weapon.gameObject.activeInHierarchy) return;
 
         // Pausado, no inventário ou na tela de morte o player não mira nem atira
         if (GameManager.Instance.CurrentState != GameManager.GameState.Playing) return;

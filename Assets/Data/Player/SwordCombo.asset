@@ -17,4 +17,5 @@ MonoBehaviour:
   nextStrikeTime: 0.35
   releaseTime: 0.4
   duration: 0.54
+  finisherDuration: 0.67
   comboMemory: 0.3
