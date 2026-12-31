@@ -12,7 +12,7 @@ public class ShadowBladeBehaviour : AbilityBehaviour
     [SerializeField, Min(0.01f)] private float speed = 20f;
     [Tooltip("Distância máxima que o corte voa")]
     [SerializeField, Min(0f)] private float range = 10f;
-    [Tooltip("X = espessura na direção do voo, Y = largura")]
+    [Tooltip("Área que fere (X = espessura na direção do voo, Y = largura). Não muda o desenho")]
     [SerializeField, Min(0.01f)] private Vector2 size = new Vector2(0.5f, 1.5f);
     [Tooltip("Segundos até poder andar ou usar outra habilidade")]
     [SerializeField, Min(0f)] private float releaseTime = 0.25f;

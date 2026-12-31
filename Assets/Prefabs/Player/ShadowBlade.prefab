@@ -82,8 +82,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 11
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 0.03529412, g: 0.039215688, b: 0.078431375, a: 0.8627451}
+  m_Sprite: {fileID: -7588306324369176486, guid: acbd24a642d46644887ecb2a0262f2d5, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -104,3 +104,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd74a4b0644a8c04a88ec482782f110b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadowBlade
+  spawnFrames:
+  - {fileID: 2716034024809871287, guid: acbd24a642d46644887ecb2a0262f2d5, type: 3}
+  flightFrames:
+  - {fileID: -7588306324369176486, guid: acbd24a642d46644887ecb2a0262f2d5, type: 3}
+  - {fileID: 8905006760159598651, guid: acbd24a642d46644887ecb2a0262f2d5, type: 3}
+  - {fileID: 853590751065967427, guid: acbd24a642d46644887ecb2a0262f2d5, type: 3}
+  endFrames:
+  - {fileID: -6263586669497007932, guid: acbd24a642d46644887ecb2a0262f2d5, type: 3}
+  - {fileID: 4003841094139721031, guid: acbd24a642d46644887ecb2a0262f2d5, type: 3}
+  frameDuration: 0.06
