@@ -32,6 +32,7 @@ public class PlayerAbilities : MonoBehaviour
 
     private readonly Slot[] slots = { new(), new(), new(), new() };
     private PlayerControl player;
+    private bool isRoomLoading;
 
     public event Action<AbilityData> OnAbilityUnlocked;
     public event Action<IReadOnlyList<AbilityData>> OnChoiceOffered;
@@ -45,6 +46,50 @@ public class PlayerAbilities : MonoBehaviour
 
         foreach (AbilityData ability in debugAbilities)
             Unlock(ability);
+    }
+
+    private void OnEnable()
+    {
+        GameManager.Instance.OnStateChanged += HandleStateChanged;
+    }
+
+    private void OnDisable()
+    {
+        if (GameManager.Instance != null)
+            GameManager.Instance.OnStateChanged -= HandleStateChanged;
+    }
+
+    // Só a volta de um carregamento zera as recargas; pausa e inventário não
+    private void HandleStateChanged(GameManager.GameState newState)
+    {
+        switch (newState)
+        {
+            case GameManager.GameState.Loading:
+                isRoomLoading = true;
+                break;
+            case GameManager.GameState.Playing when isRoomLoading:
+                isRoomLoading = false;
+                ResetForNewRoom();
+                break;
+            case GameManager.GameState.GameOver:
+                isRoomLoading = false;
+                break;
+        }
+    }
+
+    // Sala nova: todas as habilidades voltam prontas
+    private void ResetForNewRoom()
+    {
+        // Primeiro sai da habilidade em uso: o Exit dela inicia a recarga,
+        // que a limpeza abaixo apaga em seguida
+        if (player.StateMachine.CurrentState is PlayerAbilityState)
+            player.StartIdle();
+
+        foreach (Slot slot in slots)
+        {
+            slot.ReadyAt = 0f;
+            slot.PressedAt = float.NegativeInfinity;
+        }
     }
 
     public bool IsUnlocked(AbilitySlotType slot) => slots[(int)slot].State != null;
