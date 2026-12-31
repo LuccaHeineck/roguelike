@@ -14,6 +14,9 @@ public class ShadowClone : MonoBehaviour
     [Tooltip("Segundos para sumir depois do tempo de vida")]
     [SerializeField, Min(0f)] private float fadeDuration = 0.2f;
 
+    [Tooltip("Opcional: névoa nos pés, num objeto filho")]
+    [SerializeField] private ShadowFeetMist feetMist;
+
     [Header("Aviso de fim")]
     [Tooltip("Segundos antes do fim do tempo de vida em que a sombra começa a piscar. 0 = sem aviso")]
     [SerializeField, Min(0f)] private float warningDuration = 1f;
@@ -29,6 +32,8 @@ public class ShadowClone : MonoBehaviour
     private float lifetime;
     private float timer;
     private float blinkPhase;
+    private float currentAlpha = 1f;
+    private float fadeStartAlpha = 1f;
     private bool hasEnded;
     private Health ownerHealth;
 
@@ -51,6 +56,9 @@ public class ShadowClone : MonoBehaviour
 
         spriteRenderer.sortingLayerID = player.SpriteRenderer.sortingLayerID;
         spriteRenderer.sortingOrder = player.SpriteRenderer.sortingOrder - 1;
+
+        if (feetMist != null)
+            feetMist.Show(spriteRenderer.sortingLayerID, spriteRenderer.sortingOrder - 1);
 
         // Sempre o sprite parado: o atual pode trazer o corte da espada junto
         spriteRenderer.sprite = PickSprite(facing);
@@ -98,7 +106,8 @@ public class ShadowClone : MonoBehaviour
             return;
         }
 
-        SetAlpha(1f - fadeTime / fadeDuration);
+        // Apaga a partir do alpha em que estava, sem voltar para 1
+        SetAlpha(fadeStartAlpha * (1f - fadeTime / fadeDuration));
     }
 
     // Pisca cada vez mais rápido perto do fim. A fase é somada, e não timer * velocidade,
@@ -109,6 +118,9 @@ public class ShadowClone : MonoBehaviour
         if (warningDuration <= 0f || remaining > warningDuration) return;
 
         float progress = 1f - remaining / warningDuration;
+        if (feetMist != null)
+            feetMist.SetPower(progress);
+
         float speed = Mathf.Lerp(warningStartSpeed, warningEndSpeed, progress);
         blinkPhase += speed * Time.deltaTime;
 
@@ -139,6 +151,9 @@ public class ShadowClone : MonoBehaviour
         if (hasEnded) return;
 
         hasEnded = true;
+
+        // O fade começa aqui (no fim natural e na troca), a partir do alpha atual
+        fadeStartAlpha = currentAlpha;
         Ended?.Invoke();
     }
 
@@ -153,8 +168,13 @@ public class ShadowClone : MonoBehaviour
     // Pela cor, e não pelo material: renderer.material criaria uma cópia
     private void SetAlpha(float alpha)
     {
+        currentAlpha = alpha;
+
         Color color = baseColor;
         color.a = baseColor.a * alpha;
         spriteRenderer.color = color;
+
+        if (feetMist != null)
+            feetMist.SetAlpha(alpha);
     }
 }

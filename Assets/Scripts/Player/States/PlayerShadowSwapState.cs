@@ -101,7 +101,7 @@ public class PlayerShadowSwapState : PlayerDashState
         player.MoveVelocity = Vector2.zero;
 
         // A névoa fere em volta de onde o player chega
-        Burst(shadowPosition, swapDamagePercent);
+        Burst(shadowPosition, swapDamagePercent, MistShape.Swap);
 
         // Se a troca cancelou um golpe, o Animator ficaria no ataque até o fim
         player.Animator.ResetTrigger("Attacking");
@@ -126,7 +126,7 @@ public class PlayerShadowSwapState : PlayerDashState
     // A sombra acabou sozinha: explode onde está
     private void HandleShadowExpired()
     {
-        Burst(currentShadow.transform.position, explosionDamagePercent);
+        Burst(currentShadow.transform.position, explosionDamagePercent, MistShape.Explosion);
     }
 
     private void HandleShadowEnded()
@@ -142,10 +142,10 @@ public class PlayerShadowSwapState : PlayerDashState
     }
 
     // Névoa e dano em área, na troca e na explosão
-    private void Burst(Vector3 position, float damagePercent)
+    private void Burst(Vector3 position, float damagePercent, MistShape shape)
     {
         if (mistPrefab != null)
-            Object.Instantiate(mistPrefab).Show(position, mistRadius);
+            Object.Instantiate(mistPrefab).Show(position, mistRadius, shape);
         else
             Debug.LogWarning("[PlayerShadowSwapState] mistPrefab was not assigned.");
 

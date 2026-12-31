@@ -13,7 +13,7 @@ public class ShadowSwapBehaviour : AbilityBehaviour
     [SerializeField, Min(0f)] private float swapDelay = 0.2f;
 
     [Header("Mist")]
-    [Tooltip("Círculo provisório mostrado na área do dano")]
+    [Tooltip("Névoa mostrada na área do dano, na troca e na explosão")]
     [SerializeField] private ShadowMist mistPrefab;
     [Tooltip("Raio da área de dano")]
     [SerializeField, Min(0f)] private float mistRadius = 2.5f;
