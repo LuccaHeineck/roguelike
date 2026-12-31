@@ -73,18 +73,42 @@ public class PlayerAbilities : MonoBehaviour
         OnAbilityUnlocked?.Invoke(ability);
     }
 
-    // Sorteia as opções e avisa a tela de escolha
-    public void OfferChoice(AbilityPool pool)
+    // Verdadeiro se ainda há algo a oferecer. Não sorteia nem abre a tela
+    public bool HasChoice(AbilityPool fallbackPool)
     {
+        AbilityPool pool = ResolvePool(fallbackPool);
+        return pool != null && pool.HasAny(CanOffer);
+    }
+
+    // Sorteia as opções e avisa a tela de escolha. Falso se não havia lista ou opção
+    public bool OfferChoice(AbilityPool fallbackPool)
+    {
+        AbilityPool pool = ResolvePool(fallbackPool);
+        if (pool == null)
+        {
+            Debug.LogWarning("[PlayerAbilities] No ability pool to offer.");
+            return false;
+        }
+
         List<AbilityData> options = pool.PickRandom(CanOffer, choiceCount);
 
         if (options.Count == 0)
         {
             Debug.LogWarning("[PlayerAbilities] The pool has no ability to offer.");
-            return;
+            return false;
         }
 
         OnChoiceOffered?.Invoke(options);
+        return true;
+    }
+
+    // A lista do personagem; sem ela, a geral que veio da recompensa
+    private AbilityPool ResolvePool(AbilityPool fallbackPool)
+    {
+        if (defaultCharacter != null && defaultCharacter.abilityPool != null)
+            return defaultCharacter.abilityPool;
+
+        return fallbackPool;
     }
 
     // O M1 é do personagem, e a habilidade em uso não aparece de novo

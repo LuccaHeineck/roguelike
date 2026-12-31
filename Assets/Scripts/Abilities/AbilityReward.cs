@@ -3,6 +3,7 @@ using UnityEngine;
 // Recompensa de uma sala: ao encostar, o player escolhe uma habilidade
 public class AbilityReward : MonoBehaviour
 {
+    [Tooltip("Lista geral, para personagens sem lista própria")]
     [SerializeField] private AbilityPool pool;
 
     [Header("References")]
@@ -32,6 +33,10 @@ public class AbilityReward : MonoBehaviour
 
         abilities = playerReference.Player.Abilities;
         abilities.OnAbilityUnlocked += HandleAbilityUnlocked;
+
+        // Já liberada e sem nada a oferecer: conta como pega e não aparece
+        if (roomState.IsRewardReleased && !abilities.HasChoice(pool))
+            Skip();
     }
 
     // No OnDestroy, e não no OnDisable: o objeto fica desativado enquanto espera
@@ -45,7 +50,20 @@ public class AbilityReward : MonoBehaviour
 
     private void Show()
     {
+        if (abilities != null && !abilities.HasChoice(pool))
+        {
+            Skip();
+            return;
+        }
+
         gameObject.SetActive(true);
+    }
+
+    // Sem skill para oferecer: a recompensa conta como pega e fica escondida
+    private void Skip()
+    {
+        runState.ClaimReward();
+        gameObject.SetActive(false);
     }
 
     // Stay, e não Enter: se o player encostar com o inventário aberto, a escolha abre quando ele fechar
@@ -58,7 +76,8 @@ public class AbilityReward : MonoBehaviour
         if (!other.TryGetComponent(out PlayerControl _)) return;
 
         offered = true;
-        abilities.OfferChoice(pool);
+        if (!abilities.OfferChoice(pool))
+            Skip();
     }
 
     private void HandleAbilityUnlocked(AbilityData ability)

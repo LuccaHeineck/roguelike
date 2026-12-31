@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Ability_ShadowBlade
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
   abilityName: "L\xE2mina de Sombra"
-  description: "Lan\xE7a um corte sombrio que atravessa os inimigos\n"
+  description: "Lan\xE7a um corte sombrio que atravessa os inimigos"
   icon: {fileID: 0}
   isLocked: 0
   lockedDescription: 

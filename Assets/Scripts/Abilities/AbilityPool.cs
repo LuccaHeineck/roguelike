@@ -11,7 +11,7 @@ public class AbilityPool : ScriptableObject
     public List<AbilityData> PickRandom(System.Predicate<AbilityData> canOffer, int count)
     {
         // FindAll devolve uma lista nova, então embaralhar não mexe no asset
-        List<AbilityData> remaining = abilities.FindAll(a => a != null && a.behaviour != null && canOffer(a));
+        List<AbilityData> remaining = abilities.FindAll(a => IsOfferable(a, canOffer));
         Shuffle(remaining);
 
         List<AbilityData> result = new();
@@ -31,6 +31,18 @@ public class AbilityPool : ScriptableObject
         }
 
         return result;
+    }
+
+    // Só confere se há alguma opção, sem sortear
+    public bool HasAny(System.Predicate<AbilityData> canOffer)
+    {
+        return abilities.Exists(a => IsOfferable(a, canOffer));
+    }
+
+    // Mesmo filtro no sorteio e na conferência
+    private static bool IsOfferable(AbilityData ability, System.Predicate<AbilityData> canOffer)
+    {
+        return ability != null && ability.behaviour != null && canOffer(ability);
     }
 
     private static void Shuffle(List<AbilityData> list)

@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Ability_ShadowEchoes
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
   abilityName: "Todos que j\xE1 Fui"
-  description: Ecos do passado lutam ao seu lado por alguns segundos
+  description: "Por alguns segundos, cada golpe de espada chama tr\xEAs ecos que
+    atacam juntos."
   icon: {fileID: 0}
   isLocked: 0
   lockedDescription: 

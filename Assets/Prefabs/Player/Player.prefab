@@ -625,7 +625,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9862a7799d2485843aaf6db322fe3fee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAbilities
-  defaultCharacter: {fileID: 11400000, guid: 0caaa1b787fd82c4cab854fdc3100fb9, type: 2}
+  defaultCharacter: {fileID: 11400000, guid: a841a9aec3201934fa2f601aab3a5fa8, type: 2}
   debugAbilities: []
 --- !u!114 &100277978128683591
 MonoBehaviour:

@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Ability_ShadowSwap
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
   abilityName: Troca das Sombras
-  description: "Avan\xE7a e deixa uma sombra para tr\xE1s"
+  description: "Avan\xE7a e deixa uma sombra. Aperte de novo para trocar de lugar
+    com ela."
   icon: {fileID: 0}
   isLocked: 0
   lockedDescription: 
