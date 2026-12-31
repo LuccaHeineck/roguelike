@@ -96,8 +96,14 @@ public class PlayerControl : MonoBehaviour
     // Muda o player de lugar na hora e avisa quem o segue, como a câmera
     public void Teleport(Vector3 position)
     {
-        transform.position = new Vector3(position.x, position.y, transform.position.z);
+        SetPosition(position);
         OnTeleported?.Invoke();
+    }
+
+    // Só muda a posição, mantendo o Z: a câmera desliza até lá em vez de pular
+    public void SetPosition(Vector3 position)
+    {
+        transform.position = new Vector3(position.x, position.y, transform.position.z);
     }
 
     public void Move(InputAction.CallbackContext context)

@@ -20,7 +20,7 @@ public class ShadowClone : MonoBehaviour
     private float timer;
     private bool hasEnded;
 
-    // Uma vez só: no começo do fade ou, se for destruída antes, no OnDestroy
+    // Uma vez só: no começo do fade, na troca ou, se for destruída antes, no OnDestroy
     public event Action Ended;
 
     private void Awake()
@@ -43,6 +43,16 @@ public class ShadowClone : MonoBehaviour
         this.lifetime = lifetime;
         timer = 0f;
         SetAlpha(1f);
+    }
+
+    // Na troca: vai para onde o player estava e começa a sumir na hora
+    public void SwapTo(Vector3 position, Vector2 facing)
+    {
+        transform.position = position;
+        spriteRenderer.sprite = PickSprite(facing);
+
+        lifetime = timer;
+        End();
     }
 
     // Time.deltaTime: com o jogo pausado, a sombra também para
