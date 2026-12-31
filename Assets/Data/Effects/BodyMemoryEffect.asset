@@ -15,3 +15,6 @@ MonoBehaviour:
   shadowPrefab: {fileID: 843598402302847051, guid: 2c68b9a11cb3b6443a6a0963dc7da422, type: 3}
   delay: 0.3
   damagePercent: 1
+  minSideOffset: 0.6
+  maxSideOffset: 1
+  forwardOffset: 0.7
