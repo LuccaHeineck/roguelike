@@ -1,31 +1,31 @@
 fileFormatVersion: 2
-guid: 972ccc4085520046074500dd2d6e8779
+guid: 3865f7d3c72ee54778433c03dcc54066
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 3375793502710256040
-    second: guy_run_left_0
+      213: 4659384138551334611
+    second: caligo_run_right_0
   - first:
-      213: -626630789329909723
-    second: guy_run_left_1
+      213: 7698520426198800051
+    second: caligo_run_right_1
   - first:
-      213: 4429762797901706068
-    second: guy_run_left_2
+      213: -3100471136622520324
+    second: caligo_run_right_2
   - first:
-      213: -9067618273686128302
-    second: guy_run_left_3
+      213: -8364683715818988089
+    second: caligo_run_right_3
   - first:
-      213: 1406096866987348644
-    second: guy_run_left_4
+      213: -7136104010409114967
+    second: caligo_run_right_4
   - first:
-      213: 7759533872758832412
-    second: guy_run_left_5
+      213: 3521509493479833449
+    second: caligo_run_right_5
   - first:
-      213: -1347678242088903365
-    second: guy_run_left_6
+      213: 8639501426460725422
+    second: caligo_run_right_6
   - first:
-      213: 8364494672229512138
-    second: guy_run_left_7
+      213: -5149747163407785138
+    second: caligo_run_right_7
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -134,7 +134,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: guy_run_left_0
+      name: caligo_run_right_0
       rect:
         serializedVersion: 2
         x: 0
@@ -149,14 +149,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 48fce96ecd244cf14d4934dd2c2c9ce7
-      internalID: 3375793502710256040
+      spriteID: 8aff90be7a1330e2adfd7310c0efd091
+      internalID: 4659384138551334611
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: guy_run_left_1
+      name: caligo_run_right_1
       rect:
         serializedVersion: 2
         x: 48
@@ -171,14 +171,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a9d0cf229874f151e31cbf03b2611df7
-      internalID: -626630789329909723
+      spriteID: c1f4988108d56214039009d34b4e480c
+      internalID: 7698520426198800051
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: guy_run_left_2
+      name: caligo_run_right_2
       rect:
         serializedVersion: 2
         x: 96
@@ -193,14 +193,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ba4f9f6bcac2d79ec4bc0d602c5cb25a
-      internalID: 4429762797901706068
+      spriteID: 418846a81c30075791e2bcf3a462f51e
+      internalID: -3100471136622520324
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: guy_run_left_3
+      name: caligo_run_right_3
       rect:
         serializedVersion: 2
         x: 144
@@ -215,14 +215,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 768a957472263a130559d47d4a60eb87
-      internalID: -9067618273686128302
+      spriteID: b95611f5088af6d25f889fd0de84b0ba
+      internalID: -8364683715818988089
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: guy_run_left_4
+      name: caligo_run_right_4
       rect:
         serializedVersion: 2
         x: 192
@@ -237,14 +237,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9c33256e4212072cdf1bdac2f5ff9bef
-      internalID: 1406096866987348644
+      spriteID: 210cbda43c52dc7f6cea8817d5a9faf2
+      internalID: -7136104010409114967
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: guy_run_left_5
+      name: caligo_run_right_5
       rect:
         serializedVersion: 2
         x: 240
@@ -259,14 +259,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 19c9f5f5bff5d52068cb42e22b9c1149
-      internalID: 7759533872758832412
+      spriteID: 33592cfc0678c000a0a40b7ff40a02bb
+      internalID: 3521509493479833449
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: guy_run_left_6
+      name: caligo_run_right_6
       rect:
         serializedVersion: 2
         x: 288
@@ -281,14 +281,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3f358a54c0a75c0d01778c5bce2bbdc6
-      internalID: -1347678242088903365
+      spriteID: a4bcb29b6c9f366362461efb3539907a
+      internalID: 8639501426460725422
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: guy_run_left_7
+      name: caligo_run_right_7
       rect:
         serializedVersion: 2
         x: 336
@@ -303,8 +303,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e41af95f6e10a844133f0e70b89d7436
-      internalID: 8364494672229512138
+      spriteID: c324f079d8c021cb4165fa8a39f684b7
+      internalID: -5149747163407785138
       vertices: []
       indices: 
       edges: []
@@ -313,7 +313,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: b4b40b358af5f934cb84a7918d6489be
+    spriteID: 37fedd3fa796a1a4eb0a836ac4a029b3
     internalID: 0
     vertices: []
     indices: 
@@ -323,14 +323,14 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      guy_run_left_0: 3375793502710256040
-      guy_run_left_1: -626630789329909723
-      guy_run_left_2: 4429762797901706068
-      guy_run_left_3: -9067618273686128302
-      guy_run_left_4: 1406096866987348644
-      guy_run_left_5: 7759533872758832412
-      guy_run_left_6: -1347678242088903365
-      guy_run_left_7: 8364494672229512138
+      caligo_run_right_0: 4659384138551334611
+      caligo_run_right_1: 7698520426198800051
+      caligo_run_right_2: -3100471136622520324
+      caligo_run_right_3: -8364683715818988089
+      caligo_run_right_4: -7136104010409114967
+      caligo_run_right_5: 3521509493479833449
+      caligo_run_right_6: 8639501426460725422
+      caligo_run_right_7: -5149747163407785138
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -1,28 +1,37 @@
 fileFormatVersion: 2
-guid: b590b86f26fffba0a4ecad6ccf3a4e33
+guid: 677c4936818642297c457a28abd910e1
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 372639556559537032
-    second: guy_attack1_up_0
+      213: -6443048771285336377
+    second: caligo_attack3_up_0
   - first:
-      213: 5530207096508322840
-    second: guy_attack1_up_1
+      213: 6451640643100255800
+    second: caligo_attack3_up_1
   - first:
-      213: 561231776125753603
-    second: guy_attack1_up_2
+      213: 2190319538723288007
+    second: caligo_attack3_up_2
   - first:
-      213: 5786754241731202363
-    second: guy_attack1_up_3
+      213: -7160138648466837323
+    second: caligo_attack3_up_3
   - first:
-      213: 3419849276451105994
-    second: guy_attack1_up_4
+      213: -3738659819482531
+    second: caligo_attack3_up_4
   - first:
-      213: 5729638045462480594
-    second: guy_attack1_up_5
+      213: -253039606217537432
+    second: caligo_attack3_up_5
   - first:
-      213: -6240810093978829657
-    second: guy_attack1_up_6
+      213: -7740917635140757748
+    second: caligo_attack3_up_6
+  - first:
+      213: -3297077683119965895
+    second: caligo_attack3_up_7
+  - first:
+      213: 5496854969702571787
+    second: caligo_attack3_up_8
+  - first:
+      213: 9017170234931337977
+    second: caligo_attack3_up_9
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -131,13 +140,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: guy_attack1_up_0
+      name: caligo_attack3_up_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
         width: 96
-        height: 80
+        height: 96
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -146,20 +155,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ac76f399480315c570f4e9626d2971bd
-      internalID: 372639556559537032
+      spriteID: f15f1bdf4df2d190e327a03ad807361e
+      internalID: -6443048771285336377
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: guy_attack1_up_1
+      name: caligo_attack3_up_1
       rect:
         serializedVersion: 2
         x: 96
         y: 0
         width: 96
-        height: 80
+        height: 96
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -168,20 +177,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5ff0e7d34d91e820edf8037ab047ea75
-      internalID: 5530207096508322840
+      spriteID: 70dccd8462b1e8b38e2c2938ee4717ce
+      internalID: 6451640643100255800
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: guy_attack1_up_2
+      name: caligo_attack3_up_2
       rect:
         serializedVersion: 2
         x: 192
         y: 0
         width: 96
-        height: 80
+        height: 96
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -190,20 +199,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2534e0141794cdeaca8aa4b80d05dd4f
-      internalID: 561231776125753603
+      spriteID: 93fa5bb220e2fb429cc1783821e8346f
+      internalID: 2190319538723288007
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: guy_attack1_up_3
+      name: caligo_attack3_up_3
       rect:
         serializedVersion: 2
         x: 288
         y: 0
         width: 96
-        height: 80
+        height: 96
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -212,20 +221,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c11128d007059f332a2fbe50c96c986d
-      internalID: 5786754241731202363
+      spriteID: 16ca47fab747c0ad572872cf4fee0789
+      internalID: -7160138648466837323
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: guy_attack1_up_4
+      name: caligo_attack3_up_4
       rect:
         serializedVersion: 2
         x: 384
         y: 0
         width: 96
-        height: 80
+        height: 96
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -234,20 +243,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ebe83a8898f3361dd75d63bcff79cbef
-      internalID: 3419849276451105994
+      spriteID: 0ded878bedec8c3c0cb463f799de1217
+      internalID: -3738659819482531
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: guy_attack1_up_5
+      name: caligo_attack3_up_5
       rect:
         serializedVersion: 2
         x: 480
         y: 0
         width: 96
-        height: 80
+        height: 96
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -256,20 +265,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b263074a45eb1efdd630a7d96342a5bc
-      internalID: 5729638045462480594
+      spriteID: 6581a1423d1fe0aa4ec35570aca18a21
+      internalID: -253039606217537432
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: guy_attack1_up_6
+      name: caligo_attack3_up_6
       rect:
         serializedVersion: 2
         x: 576
         y: 0
         width: 96
-        height: 80
+        height: 96
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -278,8 +287,74 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5c522c565edae768983340fd92dbb80d
-      internalID: -6240810093978829657
+      spriteID: a567ad78500ae3f62d4efa294fc07eaf
+      internalID: -7740917635140757748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caligo_attack3_up_7
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 893acb582df18f4e26bd5b1fe881e647
+      internalID: -3297077683119965895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caligo_attack3_up_8
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 071ac9fa0dfdeb8e2c4b1d7ac0797905
+      internalID: 5496854969702571787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caligo_attack3_up_9
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b124c7c1c7c50f073459258fb49e53ba
+      internalID: 9017170234931337977
       vertices: []
       indices: 
       edges: []
@@ -288,7 +363,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: e6cf61ee5f243f2c9c1cf3c35bd70fe9
+    spriteID: 8863a1f39613ed224f7544d79246c528
     internalID: 0
     vertices: []
     indices: 
@@ -298,13 +373,16 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      guy_attack1_up_0: 372639556559537032
-      guy_attack1_up_1: 5530207096508322840
-      guy_attack1_up_2: 561231776125753603
-      guy_attack1_up_3: 5786754241731202363
-      guy_attack1_up_4: 3419849276451105994
-      guy_attack1_up_5: 5729638045462480594
-      guy_attack1_up_6: -6240810093978829657
+      caligo_attack3_up_0: -6443048771285336377
+      caligo_attack3_up_1: 6451640643100255800
+      caligo_attack3_up_2: 2190319538723288007
+      caligo_attack3_up_3: -7160138648466837323
+      caligo_attack3_up_4: -3738659819482531
+      caligo_attack3_up_5: -253039606217537432
+      caligo_attack3_up_6: -7740917635140757748
+      caligo_attack3_up_7: -3297077683119965895
+      caligo_attack3_up_8: 5496854969702571787
+      caligo_attack3_up_9: 9017170234931337977
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
