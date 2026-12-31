@@ -33,6 +33,13 @@ public class HitFeedback : MonoBehaviour
 
     private void HandleHit(HitInfo hit)
     {
+        // Golpe de sombra: só as partículas do acerto, sem congelar, tremer ou sangue
+        if (hit.IsShadow)
+        {
+            SpawnParticles(hitParticles, hit);
+            return;
+        }
+
         GameManager.Instance.FreezeFrame(health.IsDead ? deathFreeze : hitFreeze);
 
         // A câmera treme na direção do golpe

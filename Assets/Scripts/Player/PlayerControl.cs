@@ -40,6 +40,8 @@ public class PlayerControl : MonoBehaviour
     public Vector2 MoveDirection => HasMoveInput ? MoveInput.normalized : Vector2.zero;
 
     public event Action OnTeleported;
+    // Quando o último golpe de um combo sai, acertando alguém ou não
+    public event Action<StrikeInfo> OnComboFinished;
 
     private bool attackRequested;
     private bool secondaryAttackRequested;
@@ -136,6 +138,11 @@ public class PlayerControl : MonoBehaviour
 
         Animator.SetInteger("ComboStep", comboStep);
         Animator.SetTrigger("Attacking");
+    }
+
+    public void NotifyComboFinished(StrikeInfo strike)
+    {
+        OnComboFinished?.Invoke(strike);
     }
 
     public Vector2 GetAimDirection()

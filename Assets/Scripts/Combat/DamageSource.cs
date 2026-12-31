@@ -35,16 +35,8 @@ public class DamageSource : MonoBehaviour
 
     public bool TryHit(Collider2D target, Vector2 direction, Vector2 point, int damage)
     {
-        if (target == null) return false;
-
-        Health health = target.GetComponentInParent<Health>();
-        if (health == null) return false;
-
-        IDefenseProvider defenseProvider = health.GetComponent<IDefenseProvider>();
-        int defense = defenseProvider != null ? defenseProvider.GetDefense() : 0;
-        int finalDamage = DamageFormula.Calculate(damage, defense);
-
-        if (!health.TakeHit(new HitInfo(finalDamage, direction, point))) return false;
+        if (!ApplyHit(target, direction, point, damage, false, out Health health, out int finalDamage))
+            return false;
 
         // Busca na hora do golpe: o controller pode ter sido criado depois deste objeto
         PassiveEffectController controller = Owner.GetComponentInParent<PassiveEffectController>();
@@ -52,5 +44,28 @@ public class DamageSource : MonoBehaviour
             controller.NotifyHitDealt(new HitEventData(health, target, finalDamage, point));
 
         return true;
+    }
+
+    // Golpe de sombra: mesma defesa e mesmo TakeHit, mas sem avisar os efeitos passivos
+    public bool TryShadowHit(Collider2D target, Vector2 direction, Vector2 point, int damage)
+    {
+        return ApplyHit(target, direction, point, damage, true, out _, out _);
+    }
+
+    private bool ApplyHit(Collider2D target, Vector2 direction, Vector2 point, int damage, bool isShadow,
+        out Health health, out int finalDamage)
+    {
+        health = null;
+        finalDamage = 0;
+        if (target == null) return false;
+
+        health = target.GetComponentInParent<Health>();
+        if (health == null) return false;
+
+        IDefenseProvider defenseProvider = health.GetComponent<IDefenseProvider>();
+        int defense = defenseProvider != null ? defenseProvider.GetDefense() : 0;
+        finalDamage = DamageFormula.Calculate(damage, defense);
+
+        return health.TakeHit(new HitInfo(finalDamage, direction, point, isShadow));
     }
 }

@@ -24,6 +24,18 @@ public class PassiveEffectController : MonoBehaviour
     private PassiveEffectContext context;
     private Health ownerHealth;
 
+    // O controller fica no próprio objeto do player; cria se ainda não houver
+    public static PassiveEffectController GetOrCreate(GameObject owner)
+    {
+        if (owner == null)
+            return null;
+
+        if (owner.TryGetComponent(out PassiveEffectController controller))
+            return controller;
+
+        return owner.AddComponent<PassiveEffectController>();
+    }
+
     private void Awake()
     {
         context = new PassiveEffectContext(gameObject);

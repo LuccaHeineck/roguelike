@@ -11,6 +11,8 @@ public class PlayerAttackState : PlayerAbilityState
     private int comboStep;
     private float leftAt = float.NegativeInfinity;
     private bool isChaining;
+    private bool hasNotifiedFinish;
+    private Vector3 strikePosition;
     private bool IsLastStrike => comboStep >= comboHits - 1;
 
     // Um golpe único não é final de combo, então usa a duração normal
@@ -38,6 +40,8 @@ public class PlayerAttackState : PlayerAbilityState
         player.Face(player.GetAimDirection());
 
         timer = 0f;
+        hasNotifiedFinish = false;
+        strikePosition = player.transform.position;
 
         // Hitbox e desenho saem na mesma direção, para o golpe acertar onde aparece
         hitboxController.StartStrike(player.FacingCardinal);
@@ -51,6 +55,14 @@ public class PlayerAttackState : PlayerAbilityState
 
         // O passo não é preso em 4 direções: vai exatamente para onde o player mira
         player.MoveVelocity = player.FacingDirection * attackData.GetLungeSpeed(timer);
+
+        // Antes do dash: o último golpe do combo conta assim que sai, mesmo sem acertar
+        if (IsFinisher && hitboxController.HasStruck && !hasNotifiedFinish)
+        {
+            hasNotifiedFinish = true;
+            player.NotifyComboFinished(new StrikeInfo(strikePosition, player.FacingDirection,
+                player.FacingCardinal, player.SpriteRenderer.flipX, comboStep, attackData));
+        }
 
         // O dash cancela o golpe a qualquer momento
         if (player.Abilities.TryUse(AbilitySlotType.Movement))
