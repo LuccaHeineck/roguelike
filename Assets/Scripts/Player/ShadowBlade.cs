@@ -17,6 +17,10 @@ public class ShadowBlade : MonoBehaviour
     [Tooltip("Segundos de cada quadro")]
     [SerializeField, Min(0.01f)] private float frameDuration = 0.06f;
 
+    [Header("Som")]
+    [Tooltip("Opcional: som do lançamento da Lâmina")]
+    [SerializeField] private SoundData launchSound;
+
     private readonly HashSet<Health> hitHealths = new HashSet<Health>();
 
     private SpriteRenderer spriteRenderer;
@@ -48,6 +52,7 @@ public class ShadowBlade : MonoBehaviour
         remainingRange = range;
         wallMask = LayerMask.GetMask("Walls");
         ownerHealth = source != null ? source.Owner.GetComponentInParent<Health>() : null;
+        AudioManager.TryPlay(launchSound);
 
         transform.position = new Vector3(origin.x, origin.y, transform.position.z);
         // Gira só em Z: o transform.right, para a esquerda, pode girar em Y e espelhar o desenho

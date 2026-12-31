@@ -47,6 +47,7 @@ public class PlayerAttackState : PlayerAbilityState
         hitboxController.StartStrike(player.FacingCardinal);
 
         player.PlayStrikeAnimation(comboStep);
+        AudioManager.TryPlay(attackData.SwingSound);
     }
 
     public override void Update()

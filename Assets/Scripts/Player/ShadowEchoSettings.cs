@@ -9,6 +9,8 @@ public class ShadowEchoSettings
     public ShadowStrike strikePrefab;
     [Tooltip("Opcional: névoa escura atrás do player enquanto o R está ativo")]
     public ShadowAura auraPrefab;
+    [Tooltip("Opcional: som ao ativar a Todos que já Fui")]
+    public SoundData activateSound;
     [Tooltip("Quantos ecos surgem a cada golpe do combo")]
     [Min(1)] public int echoCount = 3;
     [Tooltip("Segundos com o R ativo")]

@@ -26,8 +26,9 @@ public class PlayerShadowSwapState : PlayerDashState
 
     public PlayerShadowSwapState(PlayerControl player, AbilitySlotType slot, float distance, float duration,
         ShadowClone shadowPrefab, float shadowLifetime, float swapDelay,
-        ShadowMist mistPrefab, float mistRadius, float swapDamagePercent, float explosionDamagePercent)
-        : base(player, slot, distance, duration)
+        ShadowMist mistPrefab, float mistRadius, float swapDamagePercent, float explosionDamagePercent,
+        SoundData dashSound)
+        : base(player, slot, distance, duration, dashSound)
     {
         this.shadowPrefab = shadowPrefab;
         this.shadowLifetime = shadowLifetime;

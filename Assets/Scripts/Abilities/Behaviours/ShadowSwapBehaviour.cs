@@ -22,7 +22,11 @@ public class ShadowSwapBehaviour : AbilityBehaviour
     [Tooltip("Dano quando a sombra acaba sozinha, em fração do dano do player (0.5 = 50%)")]
     [SerializeField, Min(0f)] private float explosionDamagePercent = 1f;
 
+    [Header("Sound")]
+    [Tooltip("Opcional: som do avanço. Na troca de lugar não toca")]
+    [SerializeField] private SoundData dashSound;
+
     public override PlayerAbilityState CreateState(PlayerControl player, AbilitySlotType slot)
         => new PlayerShadowSwapState(player, slot, distance, duration, shadowPrefab, shadowLifetime, swapDelay,
-            mistPrefab, mistRadius, swapDamagePercent, explosionDamagePercent);
+            mistPrefab, mistRadius, swapDamagePercent, explosionDamagePercent, dashSound);
 }

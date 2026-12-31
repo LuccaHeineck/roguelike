@@ -21,11 +21,16 @@ public class MeleeAttackData : ScriptableObject
     [Tooltip("Por quantos segundos depois de sair do golpe o próximo clique ainda continua o combo")]
     [SerializeField, Min(0f)] private float comboMemory = 0.3f;
 
+    [Header("Sound")]
+    [Tooltip("Opcional: som da espada cortando o ar, uma vez por golpe")]
+    [SerializeField] private SoundData swingSound;
+
     public float NextStrikeTime => nextStrikeTime;
     public float ReleaseTime => releaseTime;
     public float Duration => duration;
     public float FinisherDuration => finisherDuration;
     public float ComboMemory => comboMemory;
+    public SoundData SwingSound => swingSound;
 
     // Começa rápido e freia até parar. A área embaixo dessa curva é a lungeDistance
     public float GetLungeSpeed(float time)

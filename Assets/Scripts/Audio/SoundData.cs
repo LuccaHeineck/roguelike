@@ -8,11 +8,14 @@ public class SoundData : ScriptableObject
     [SerializeField, Range(0f, 1f)] private float volume = 1f;
     [SerializeField, Range(0f, 0.3f)] private float pitchVariation = 0f;
     [SerializeField] private AudioMixerGroup outputGroup; // opcional
+    [Tooltip("Segundos mínimos entre dois toques deste mesmo som. 0 = sem limite")]
+    [SerializeField, Min(0f)] private float minInterval = 0f;
 
     public AudioClip[] Clips => clips;
     public float Volume => volume;
     public float PitchVariation => pitchVariation;
     public AudioMixerGroup OutputGroup => outputGroup;
+    public float MinInterval => minInterval;
 
     public AudioClip GetRandomClip()
     {

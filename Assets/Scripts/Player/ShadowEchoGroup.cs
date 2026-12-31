@@ -43,6 +43,7 @@ public class ShadowEchoGroup : MonoBehaviour
         this.settings = settings;
         timer = 0f;
         source = player.GetComponent<DamageSource>();
+        AudioManager.TryPlay(settings.activateSound);
 
         if (settings.auraPrefab != null)
         {

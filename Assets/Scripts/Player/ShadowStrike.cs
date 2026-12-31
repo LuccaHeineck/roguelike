@@ -22,6 +22,10 @@ public class ShadowStrike : MonoBehaviour
     [Tooltip("Opcional: névoa saindo de trás da capa, num objeto filho")]
     [SerializeField] private ShadowCapeMist capeMist;
 
+    [Header("Som")]
+    [Tooltip("Opcional: som do golpe da sombra")]
+    [SerializeField] private SoundData swingSound;
+
     private readonly HashSet<Health> hitHealths = new HashSet<Health>();
     private readonly List<Collider2D> overlapResults = new List<Collider2D>();
     private readonly List<RaycastHit2D> castResults = new List<RaycastHit2D>();
@@ -109,6 +113,7 @@ public class ShadowStrike : MonoBehaviour
             ownerHealth.OnDeath += Dismiss;
 
         isShown = true;
+        AudioManager.TryPlay(swingSound);
     }
 
     // Time.deltaTime: com o jogo pausado, a sombra também para
