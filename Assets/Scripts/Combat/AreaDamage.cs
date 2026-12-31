@@ -9,7 +9,6 @@ public static class AreaDamage
     {
         if (source == null) return;
 
-        int wallMask = LayerMask.GetMask("Walls");
         Health ownerHealth = source.Owner.GetComponentInParent<Health>();
 
         // Sem filtro de layer: a hurtbox do slime fica na layer Enemies
@@ -27,7 +26,7 @@ public static class AreaDamage
             // Cada Health leva o golpe uma vez só
             if (!hitHealths.Add(health)) continue;
 
-            if (Physics2D.Linecast(groundPoint, GetFeet(health), wallMask)) continue;
+            if (IsBehindWall(groundPoint, health)) continue;
 
             Vector2 direction = ((Vector2)health.transform.position - center).normalized;
             if (direction == Vector2.zero)
@@ -35,6 +34,12 @@ public static class AreaDamage
 
             source.TryHit(collider, direction, collider.ClosestPoint(center), damage);
         }
+    }
+
+    // Verdadeiro se uma parede fica entre o ponto no chão e os pés do inimigo
+    public static bool IsBehindWall(Vector2 groundPoint, Health health)
+    {
+        return Physics2D.Linecast(groundPoint, GetFeet(health), LayerMask.GetMask("Walls"));
     }
 
     // Centro do collider da raiz do inimigo (o objeto do Health): os pés.

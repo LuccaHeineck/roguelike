@@ -42,19 +42,7 @@ public class PlayerAttackState : PlayerAbilityState
         // Hitbox e desenho saem na mesma direção, para o golpe acertar onde aparece
         hitboxController.StartStrike(player.FacingCardinal);
 
-        player.Animator.SetFloat("lastInputX", player.FacingCardinal.x);
-        player.Animator.SetFloat("lastInputY", player.FacingCardinal.y);
-
-        // Golpes para cima e para baixo espelham conforme o lado da mira.
-        // O desenho original de cima serve para a esquerda; o de baixo, para a direita.
-        // O de lado só existe para a direita
-        bool flipUp = player.FacingCardinal.y > 0f && player.FacingDirection.x > 0f;
-        bool flipDown = player.FacingCardinal.y < 0f && player.FacingDirection.x < 0f;
-        bool flipSide = player.FacingCardinal.x < 0f;
-        player.SpriteRenderer.flipX = flipUp || flipDown || flipSide;
-
-        player.Animator.SetInteger("ComboStep", comboStep);
-        player.Animator.SetTrigger("Attacking");
+        player.PlayStrikeAnimation(comboStep);
     }
 
     public override void Update()

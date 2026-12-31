@@ -120,6 +120,24 @@ public class PlayerControl : MonoBehaviour
             FacingDirection = direction.normalized;
     }
 
+    // Desenho do golpe na direção da mira, usado pela espada e pela Lâmina de Sombra
+    public void PlayStrikeAnimation(int comboStep)
+    {
+        Animator.SetFloat("lastInputX", FacingCardinal.x);
+        Animator.SetFloat("lastInputY", FacingCardinal.y);
+
+        // Golpes para cima e para baixo espelham conforme o lado da mira.
+        // O desenho original de cima serve para a esquerda; o de baixo, para a direita.
+        // O de lado só existe para a direita
+        bool flipUp = FacingCardinal.y > 0f && FacingDirection.x > 0f;
+        bool flipDown = FacingCardinal.y < 0f && FacingDirection.x < 0f;
+        bool flipSide = FacingCardinal.x < 0f;
+        SpriteRenderer.flipX = flipUp || flipDown || flipSide;
+
+        Animator.SetInteger("ComboStep", comboStep);
+        Animator.SetTrigger("Attacking");
+    }
+
     public Vector2 GetAimDirection()
     {
         if (combatSettings.AimMode == AimMode.Mouse && Mouse.current != null)
