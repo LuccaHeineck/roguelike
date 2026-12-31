@@ -16,6 +16,12 @@ public class ShadowStrike : MonoBehaviour
     [Tooltip("Segundos finais em que a sombra some aos poucos")]
     [SerializeField, Min(0f)] private float fadeDuration = 0.2f;
 
+    [Header("Névoa")]
+    [Tooltip("Opcional: névoa nos pés, num objeto filho")]
+    [SerializeField] private ShadowFeetMist feetMist;
+    [Tooltip("Opcional: névoa saindo de trás da capa, num objeto filho")]
+    [SerializeField] private ShadowCapeMist capeMist;
+
     private readonly HashSet<Health> hitHealths = new HashSet<Health>();
     private readonly List<Collider2D> overlapResults = new List<Collider2D>();
 
@@ -58,6 +64,14 @@ public class ShadowStrike : MonoBehaviour
 
         transform.position = strike.Position;
         transform.localScale = player.transform.lossyScale;
+
+        // Sempre atrás do player, mesmo com a sombra na frente: a névoa nunca cobre personagens
+        int mistLayer = player.SpriteRenderer.sortingLayerID;
+        int mistOrder = player.SpriteRenderer.sortingOrder - 2;
+        if (feetMist != null)
+            feetMist.Show(mistLayer, mistOrder);
+        if (capeMist != null)
+            capeMist.Show(mistLayer, mistOrder, strike.Cardinal);
 
         spriteRenderer.sortingLayerID = player.SpriteRenderer.sortingLayerID;
         // Mais para baixo que o player, fica na frente dele; senão, atrás
@@ -221,7 +235,13 @@ public class ShadowStrike : MonoBehaviour
     private void SetAlpha(float alpha)
     {
         Color color = baseColor;
-        color.a = baseColor.a * Mathf.Clamp01(alpha);
+        alpha = Mathf.Clamp01(alpha);
+        color.a = baseColor.a * alpha;
         spriteRenderer.color = color;
+
+        if (feetMist != null)
+            feetMist.SetAlpha(alpha);
+        if (capeMist != null)
+            capeMist.SetAlpha(alpha);
     }
 }

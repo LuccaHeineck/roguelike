@@ -5,7 +5,8 @@ public enum MistShape
 {
     Swap = 0,
     Explosion = 1,
-    Feet = 2
+    Feet = 2,
+    Cape = 3
 }
 
 // Base das névoas da Troca das Sombras: tamanho, valores do shader e alpha
@@ -18,10 +19,13 @@ public abstract class MistSprite : MonoBehaviour
     protected static readonly int ProgressId = Shader.PropertyToID("_Progress");
     protected static readonly int PowerId = Shader.PropertyToID("_Power");
     protected static readonly int MistTimeId = Shader.PropertyToID("_MistTime");
+    protected static readonly int BackXId = Shader.PropertyToID("_BackX");
+    protected static readonly int BackYId = Shader.PropertyToID("_BackY");
 
     private SpriteRenderer spriteRenderer;
     private MaterialPropertyBlock propertyBlock;
     private Color baseColor;
+    private float mistTime;
 
     // Criado na primeira vez: um filho desativado no prefab ainda não rodou o Awake
     protected SpriteRenderer SpriteRenderer
@@ -68,6 +72,19 @@ public abstract class MistSprite : MonoBehaviour
         renderer.GetPropertyBlock(propertyBlock);
         propertyBlock.SetFloat(id, value);
         renderer.SetPropertyBlock(propertyBlock);
+    }
+
+    // Tempo do movimento da névoa, para as que ficam paradas nos personagens
+    protected void ResetMistTime()
+    {
+        mistTime = 0f;
+        SetFloat(MistTimeId, mistTime);
+    }
+
+    protected void AdvanceMistTime(float deltaTime)
+    {
+        mistTime += deltaTime;
+        SetFloat(MistTimeId, mistTime);
     }
 
     public void SetAlpha(float alpha)

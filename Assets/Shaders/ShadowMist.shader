@@ -15,6 +15,8 @@ Shader "Custom/ShadowMist"
         [HideInInspector] _Seed ("Seed", Float) = 0
         [HideInInspector] _Power ("Power", Float) = 0
         [HideInInspector] _MistTime ("Mist Time", Float) = 0
+        [HideInInspector] _BackX ("Back X", Float) = -1
+        [HideInInspector] _BackY ("Back Y", Float) = 0
     }
     SubShader
     {
@@ -35,12 +37,14 @@ Shader "Custom/ShadowMist"
             float4 _SoftColor;
             float4 _RimColor;
             float _PixelsPerUnit;
-            float _Shape;     // 0 = anel da troca, 1 = explosão, 2 = pés
+            float _Shape;     // 0 = anel da troca, 1 = explosão, 2 = pés, 3 = capa
             float _Progress;
             float _Radius;
             float _Seed;
             float _Power;
             float _MistTime;
+            float _BackX;     // Capa: para onde a névoa sai, o contrário do golpe
+            float _BackY;
 
             struct appdata
             {
@@ -120,6 +124,19 @@ Shader "Custom/ShadowMist"
                         density = fill - saturate((t - 0.3) / 0.7) * (1.1 - 0.3 * r) * (1.25 - n) * 1.1;
                         rim = (t < 0.35 && r < edge && r > edge - 1.5 / radiusPx) ? 1.0 : 0.0;
                     }
+                }
+                else if (_Shape > 2.5)
+                {
+                    // Capa: rastro que sai pelas costas, afina e se desfaz longe do corpo
+                    float2 back = float2(_BackX, _BackY);
+                    float along = dot(px, back);
+                    float across = dot(px, float2(-back.y, back.x));
+                    float2 flow = px - back * (_MistTime * 22.0) + 200.0;
+                    // De frente e de costas, a capa abre para os lados em vez de esticar
+                    float2 center = lerp(float2(8.0, 0.0), float2(1.0, 0.0), abs(back.y));
+                    float2 size = lerp(float2(15.0, 10.0), float2(11.0, 16.0), abs(back.y));
+                    float body = 1.0 - length((float2(along, across) - center) / size);
+                    density = (body > -0.3) ? Noise(flow, 5.0) * 0.65 + body * 0.55 - 0.08 : 0.0;
                 }
                 else
                 {

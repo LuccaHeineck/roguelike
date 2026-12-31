@@ -6,16 +6,13 @@ public class ShadowFeetMist : MistSprite
     [Tooltip("Raio da névoa dos pés")]
     [SerializeField, Min(0f)] private float radius = 1.6f;
 
-    private float mistTime;
-
     public void Show(int sortingLayerID, int sortingOrder)
     {
         SpriteRenderer.sortingLayerID = sortingLayerID;
         SpriteRenderer.sortingOrder = sortingOrder;
 
         Setup(MistShape.Feet, radius);
-        mistTime = 0f;
-        SetFloat(MistTimeId, mistTime);
+        ResetMistTime();
         SetPower(0f);
     }
 
@@ -28,7 +25,6 @@ public class ShadowFeetMist : MistSprite
     // Time.deltaTime: com o jogo pausado, a névoa também para
     private void Update()
     {
-        mistTime += Time.deltaTime;
-        SetFloat(MistTimeId, mistTime);
+        AdvanceMistTime(Time.deltaTime);
     }
 }
