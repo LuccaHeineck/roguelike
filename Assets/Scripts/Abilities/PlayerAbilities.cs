@@ -61,6 +61,10 @@ public class PlayerAbilities : MonoBehaviour
         }
 
         Slot slot = slots[(int)ability.slot];
+
+        if (slot.State != null)
+            slot.State.OnReplaced();
+
         slot.Ability = ability;
         slot.State = ability.behaviour.CreateState(player, ability.slot);
         slot.PressedAt = float.NegativeInfinity;
@@ -88,12 +92,12 @@ public class PlayerAbilities : MonoBehaviour
         => ability.slot != AbilitySlotType.Primary && GetAbility(ability.slot) != ability;
 
     // Guarda o aperto por alguns instantes, até o player poder agir.
-    // Bloqueada, em cooldown ou jogo pausado: ignora
+    // Bloqueada, em cooldown, sem poder ser usada ou jogo pausado: ignora
     public void Press(AbilitySlotType slotType)
     {
         Slot slot = slots[(int)slotType];
 
-        if (slot.State == null || !IsGameRunning() || Time.time < slot.ReadyAt)
+        if (slot.State == null || !slot.State.CanUse || !IsGameRunning() || Time.time < slot.ReadyAt)
             return;
 
         slot.PressedAt = Time.time;

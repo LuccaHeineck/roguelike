@@ -42,9 +42,15 @@ public class PlayerDashState : PlayerAbilityState
 
     public override void Exit()
     {
-        player.Abilities.StartCooldown(slot, this);
+        OnDashEnded();
         player.BodyCollider.excludeLayers = 0;
         player.Health.IsDodging = false;
         player.Animator.SetBool("isRunning", false);
+    }
+
+    // Por padrão, a recarga começa quando o avanço termina
+    protected virtual void OnDashEnded()
+    {
+        player.Abilities.StartCooldown(slot, this);
     }
 }

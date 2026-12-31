@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 // Sombra parada que fica onde o player estava ao usar a Troca das Sombras
@@ -17,6 +18,10 @@ public class ShadowClone : MonoBehaviour
     private Color baseColor;
     private float lifetime;
     private float timer;
+    private bool hasEnded;
+
+    // Uma vez só: no começo do fade ou, se for destruída antes, no OnDestroy
+    public event Action Ended;
 
     private void Awake()
     {
@@ -46,6 +51,8 @@ public class ShadowClone : MonoBehaviour
         timer += Time.deltaTime;
         if (timer < lifetime) return;
 
+        End();
+
         float fadeTime = timer - lifetime;
         if (fadeDuration <= 0f || fadeTime >= fadeDuration)
         {
@@ -54,6 +61,26 @@ public class ShadowClone : MonoBehaviour
         }
 
         SetAlpha(1f - fadeTime / fadeDuration);
+    }
+
+    // Na troca de sala ela é descarregada junto com a cena e cai aqui
+    private void OnDestroy()
+    {
+        End();
+    }
+
+    // Some na hora, sem fade: na morte o tempo do jogo está parado
+    public void Dismiss()
+    {
+        Destroy(gameObject);
+    }
+
+    private void End()
+    {
+        if (hasEnded) return;
+
+        hasEnded = true;
+        Ended?.Invoke();
     }
 
     private Sprite PickSprite(Vector2 facing)
