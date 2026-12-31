@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 9054000329591580792}
   - component: {fileID: 3763987779940914971}
   - component: {fileID: 5551089940020010898}
-  - component: {fileID: 3059173578348132019}
   m_Layer: 0
   m_Name: ShadowClone
   m_TagString: Untagged
@@ -116,19 +115,6 @@ MonoBehaviour:
   warningMinAlpha: 0.5
   warningStartSpeed: 1.5
   warningEndSpeed: 3
---- !u!114 &3059173578348132019
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2105741218578145250}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5d7dc31f57538b243a179575b134e4de, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShadowFeetMist
-  radius: 1.6
 --- !u!1 &5173645510834990475
 GameObject:
   m_ObjectHideFlags: 0
