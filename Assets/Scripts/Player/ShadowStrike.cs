@@ -24,6 +24,7 @@ public class ShadowStrike : MonoBehaviour
 
     private readonly HashSet<Health> hitHealths = new HashSet<Health>();
     private readonly List<Collider2D> overlapResults = new List<Collider2D>();
+    private readonly List<RaycastHit2D> castResults = new List<RaycastHit2D>();
 
     private SpriteRenderer spriteRenderer;
     private Animator animator;
@@ -38,6 +39,8 @@ public class ShadowStrike : MonoBehaviour
     private float duration;
     private float timer;
     private int wallMask;
+    private bool stopAtEnemies;
+    private Vector2 bodySize;
     private bool isShown;
     private bool isDismissed;
 
@@ -51,12 +54,24 @@ public class ShadowStrike : MonoBehaviour
             hitbox.enabled = false;
     }
 
-    public void Show(PlayerControl player, StrikeInfo strike, int damage)
+    // maxDuration > 0 encurta a sombra, com o fade no fim.
+    // stopAtEnemies: o avanço para antes de entrar no corpo de um inimigo
+    public void Show(PlayerControl player, StrikeInfo strike, int damage, float maxDuration = 0f,
+        bool stopAtEnemies = false)
     {
         this.damage = damage;
+        this.stopAtEnemies = stopAtEnemies;
         attackData = strike.AttackData;
         direction = strike.Direction;
-        duration = attackData != null ? attackData.FinisherDuration : 0f;
+        bodySize = player.BodyCollider.bounds.size;
+
+        // Só o último golpe do combo usa a animação longa
+        duration = 0f;
+        if (attackData != null)
+            duration = strike.IsFinisher ? attackData.FinisherDuration : attackData.Duration;
+        if (maxDuration > 0f)
+            duration = Mathf.Min(duration, maxDuration);
+
         timer = 0f;
         wallMask = LayerMask.GetMask("Walls");
         source = player.GetComponent<DamageSource>();
@@ -165,7 +180,33 @@ public class ShadowStrike : MonoBehaviour
         if (wallHit.collider != null)
             step = Mathf.Max(0f, wallHit.distance - WallSkin);
 
+        if (stopAtEnemies)
+            step = LimitByEnemies(feet, step);
+
         transform.position += (Vector3)(direction * step);
+    }
+
+    // A caixa do corpo, nos pés, não entra no corpo (collider sólido) de um inimigo
+    private float LimitByEnemies(Vector2 feet, float step)
+    {
+        if (step <= 0f) return step;
+
+        ContactFilter2D filter = ContactFilter2D.noFilter;
+        filter.useTriggers = false;
+        int count = Physics2D.BoxCast(feet, bodySize, 0f, direction, filter, castResults, step + WallSkin);
+
+        for (int i = 0; i < count; i++)
+        {
+            Collider2D collider = castResults[i].collider;
+            if (collider == null) continue;
+
+            Health health = collider.GetComponentInParent<Health>();
+            if (health == null || health == ownerHealth) continue;
+
+            step = Mathf.Min(step, Mathf.Max(0f, castResults[i].distance - WallSkin));
+        }
+
+        return step;
     }
 
     private void SetupHitbox(PlayerControl player, Vector2 cardinal)

@@ -21,10 +21,7 @@ public class PlayerControl : MonoBehaviour
     public SpriteRenderer SpriteRenderer { get; private set; }
     public Vector2 MoveInput { get; private set; }
     public Vector2 FacingDirection { get; private set; } = Vector2.down;
-    // Os sprites só existem em 4 direções. Na diagonal exata, vale o lado
-    public Vector2 FacingCardinal => Mathf.Abs(FacingDirection.x) >= Mathf.Abs(FacingDirection.y)
-        ? new Vector2(Mathf.Sign(FacingDirection.x), 0f)
-        : new Vector2(0f, Mathf.Sign(FacingDirection.y));
+    public Vector2 FacingCardinal => ToCardinal(FacingDirection);
     public StateMachine StateMachine { get; private set; }
     public Health Health { get; private set; }
     public PlayerStats Stats { get; private set; }
@@ -42,6 +39,11 @@ public class PlayerControl : MonoBehaviour
     public event Action OnTeleported;
     // Quando o último golpe de um combo sai, acertando alguém ou não
     public event Action<StrikeInfo> OnComboFinished;
+    // Quando qualquer golpe de um combo sai, antes do OnComboFinished
+    public event Action<StrikeInfo> OnComboStrike;
+
+    // Ligado pelos ecos da Todos que já Fui enquanto eles estão ativos
+    public bool HasActiveEchoes { get; set; }
 
     private bool attackRequested;
     private bool secondaryAttackRequested;
@@ -128,21 +130,39 @@ public class PlayerControl : MonoBehaviour
         Animator.SetFloat("lastInputX", FacingCardinal.x);
         Animator.SetFloat("lastInputY", FacingCardinal.y);
 
-        // Golpes para cima e para baixo espelham conforme o lado da mira.
-        // O desenho original de cima serve para a esquerda; o de baixo, para a direita.
-        // O de lado só existe para a direita
-        bool flipUp = FacingCardinal.y > 0f && FacingDirection.x > 0f;
-        bool flipDown = FacingCardinal.y < 0f && FacingDirection.x < 0f;
-        bool flipSide = FacingCardinal.x < 0f;
-        SpriteRenderer.flipX = flipUp || flipDown || flipSide;
+        SpriteRenderer.flipX = GetStrikeFlipX(FacingDirection, FacingCardinal);
 
         Animator.SetInteger("ComboStep", comboStep);
         Animator.SetTrigger("Attacking");
     }
 
+    // Os sprites só existem em 4 direções. Na diagonal exata, vale o lado
+    public static Vector2 ToCardinal(Vector2 direction)
+    {
+        return Mathf.Abs(direction.x) >= Mathf.Abs(direction.y)
+            ? new Vector2(Mathf.Sign(direction.x), 0f)
+            : new Vector2(0f, Mathf.Sign(direction.y));
+    }
+
+    // Golpes para cima e para baixo espelham conforme o lado da mira.
+    // O desenho original de cima serve para a esquerda; o de baixo, para a direita.
+    // O de lado só existe para a direita
+    public static bool GetStrikeFlipX(Vector2 direction, Vector2 cardinal)
+    {
+        bool flipUp = cardinal.y > 0f && direction.x > 0f;
+        bool flipDown = cardinal.y < 0f && direction.x < 0f;
+        bool flipSide = cardinal.x < 0f;
+        return flipUp || flipDown || flipSide;
+    }
+
     public void NotifyComboFinished(StrikeInfo strike)
     {
         OnComboFinished?.Invoke(strike);
+    }
+
+    public void NotifyComboStrike(StrikeInfo strike)
+    {
+        OnComboStrike?.Invoke(strike);
     }
 
     public Vector2 GetAimDirection()

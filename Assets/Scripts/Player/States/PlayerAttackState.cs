@@ -11,7 +11,7 @@ public class PlayerAttackState : PlayerAbilityState
     private int comboStep;
     private float leftAt = float.NegativeInfinity;
     private bool isChaining;
-    private bool hasNotifiedFinish;
+    private bool hasNotifiedStrike;
     private Vector3 strikePosition;
     private bool IsLastStrike => comboStep >= comboHits - 1;
 
@@ -40,7 +40,7 @@ public class PlayerAttackState : PlayerAbilityState
         player.Face(player.GetAimDirection());
 
         timer = 0f;
-        hasNotifiedFinish = false;
+        hasNotifiedStrike = false;
         strikePosition = player.transform.position;
 
         // Hitbox e desenho saem na mesma direção, para o golpe acertar onde aparece
@@ -56,13 +56,8 @@ public class PlayerAttackState : PlayerAbilityState
         // O passo não é preso em 4 direções: vai exatamente para onde o player mira
         player.MoveVelocity = player.FacingDirection * attackData.GetLungeSpeed(timer);
 
-        // Antes do dash: o último golpe do combo conta assim que sai, mesmo sem acertar
-        if (IsFinisher && hitboxController.HasStruck && !hasNotifiedFinish)
-        {
-            hasNotifiedFinish = true;
-            player.NotifyComboFinished(new StrikeInfo(strikePosition, player.FacingDirection,
-                player.FacingCardinal, player.SpriteRenderer.flipX, comboStep, attackData));
-        }
+        // Antes do dash: o golpe conta assim que a hitbox sai, mesmo sem acertar
+        NotifyStrike();
 
         // O dash cancela o golpe a qualquer momento
         if (player.Abilities.TryUse(AbilitySlotType.Movement))
@@ -86,6 +81,21 @@ public class PlayerAttackState : PlayerAbilityState
             player.StartRun();
         else if (timer >= StrikeDuration)
             player.StartIdle();
+    }
+
+    // Todo golpe de um combo avisa uma vez; o último avisa também o fim do combo.
+    // Golpe Único (comboHits 1) não é combo e não avisa
+    private void NotifyStrike()
+    {
+        if (comboHits <= 1 || hasNotifiedStrike || !hitboxController.HasStruck) return;
+
+        hasNotifiedStrike = true;
+        StrikeInfo strike = new StrikeInfo(strikePosition, player.FacingDirection, player.FacingCardinal,
+            player.SpriteRenderer.flipX, comboStep, attackData, IsFinisher);
+
+        player.NotifyComboStrike(strike);
+        if (IsFinisher)
+            player.NotifyComboFinished(strike);
     }
 
     public override void Exit()

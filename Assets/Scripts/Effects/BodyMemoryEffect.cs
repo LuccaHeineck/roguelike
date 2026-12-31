@@ -83,6 +83,9 @@ public class BodyMemoryEffect : PassiveEffect
 
         private void HandleComboFinished(StrikeInfo strike)
         {
+            // Com os ecos do R ativos, eles golpeiam no lugar da sombra
+            if (player.HasActiveEchoes) return;
+
             pendingStrike = strike;
             hasPending = true;
             timer = 0f;
@@ -115,7 +118,7 @@ public class BodyMemoryEffect : PassiveEffect
             int damage = Mathf.Max(1, Mathf.RoundToInt(source.Damage * effect.damagePercent));
             StrikeInfo strike = pendingStrike;
             StrikeInfo shadowStrike = new StrikeInfo(PickPosition(strike), strike.Direction, strike.Cardinal,
-                strike.FlipX, strike.ComboStep, strike.AttackData);
+                strike.FlipX, strike.ComboStep, strike.AttackData, strike.IsFinisher);
 
             Object.Instantiate(effect.shadowPrefab).Show(player, shadowStrike, damage);
         }
@@ -134,25 +137,8 @@ public class BodyMemoryEffect : PassiveEffect
             float maxOffset = Mathf.Max(effect.minSideOffset, effect.maxSideOffset);
             float sideOffset = Random.Range(minOffset, maxOffset);
 
-            Vector2 forward = strike.Direction * effect.forwardOffset;
-            Vector2 perpendicular = new Vector2(-strike.Direction.y, strike.Direction.x);
-
-            // Pés do player no golpe: a parede é testada no chão
-            Vector2 groundOffset = player.transform.TransformVector(player.BodyCollider.offset);
-            Vector2 feet = (Vector2)strike.Position + groundOffset;
-            int wallMask = LayerMask.GetMask("Walls");
-
-            // Tenta o lado da vez, depois o outro; com parede nos dois, fica no lugar do golpe
-            for (int attempt = 0; attempt < 2; attempt++)
-            {
-                Vector2 offset = forward + perpendicular * (side * sideOffset);
-                if (!Physics2D.Linecast(feet, feet + offset, wallMask))
-                    return strike.Position + (Vector3)offset;
-
-                side = -side;
-            }
-
-            return strike.Position;
+            return EchoPlacement.PlaceBeside(player, strike.Position, strike.Direction,
+                effect.forwardOffset, sideOffset, side);
         }
     }
 }
