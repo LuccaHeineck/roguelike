@@ -19,3 +19,4 @@ MonoBehaviour:
   duration: 0.54
   finisherDuration: 0.67
   comboMemory: 0.3
+  swingSound: {fileID: 11400000, guid: b98e88be24329804d97f6472bb85ca02, type: 2}
