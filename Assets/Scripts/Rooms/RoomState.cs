@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Situação da sala carregada: inimigos vivos, saída e recompensa
+// Situação da sala carregada: inimigos vivos, saída, recompensa e limite da câmera
 [CreateAssetMenu(fileName = "RoomState", menuName = "Game/Room State")]
 public class RoomState : ScriptableObject
 {
@@ -16,10 +16,15 @@ public class RoomState : ScriptableObject
     public event Action OnExitOpened;
     public event Action OnRewardReleased;
 
+    // Até onde a câmera pode mostrar. null: a sala não tem limite
+    public Collider2D CameraBounds { get; private set; }
+    public event Action<Collider2D> OnCameraBoundsChanged;
+
     // O asset pode guardar os valores do Play anterior no Editor: começa sempre limpo
     private void OnEnable()
     {
         aliveEnemies.Clear();
+        CameraBounds = null;
         Unlock();
     }
 
@@ -50,6 +55,19 @@ public class RoomState : ScriptableObject
 
         IsRewardReleased = true;
         OnRewardReleased?.Invoke();
+    }
+
+    public void SetCameraBounds(Collider2D bounds)
+    {
+        CameraBounds = bounds;
+        OnCameraBoundsChanged?.Invoke(bounds);
+    }
+
+    // Só limpa o próprio limite: na troca, a sala nova pode já ter posto o dela
+    public void ClearCameraBounds(Collider2D bounds)
+    {
+        if (CameraBounds == bounds)
+            SetCameraBounds(null);
     }
 
     public void AddEnemy(RoomEnemy enemy) => aliveEnemies.Add(enemy);
