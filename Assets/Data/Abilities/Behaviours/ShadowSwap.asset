@@ -21,3 +21,4 @@ MonoBehaviour:
   mistRadius: 2.5
   swapDamagePercent: 0.5
   explosionDamagePercent: 1
+  dashSound: {fileID: 11400000, guid: c693ebe4e0e292845ab310fbe1e64d74, type: 2}
