@@ -114,3 +114,4 @@ MonoBehaviour:
   - {fileID: -6263586669497007932, guid: acbd24a642d46644887ecb2a0262f2d5, type: 3}
   - {fileID: 4003841094139721031, guid: acbd24a642d46644887ecb2a0262f2d5, type: 3}
   frameDuration: 0.06
+  launchSound: {fileID: 11400000, guid: 8284cf04f49dabc4d94a8f35ef6e33cf, type: 2}
