@@ -23,5 +23,5 @@ MonoBehaviour:
     delayStep: 0.07
     echoLifetime: 0.4
     targetRange: 4
-    targetGap: 1
-    maxTargetGap: 2
+    targetGap: 2
+    maxTargetGap: 2.5

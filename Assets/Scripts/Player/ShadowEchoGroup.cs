@@ -173,13 +173,15 @@ public class ShadowEchoGroup : MonoBehaviour
         bool hasTarget = entry.Target != null && entry.Hurtbox != null;
         Vector3 position;
         if (hasTarget && EchoPlacement.TryPlaceAroundTarget(player, entry.Hurtbox, strikeDirection, index,
-            entry.Used, settings.targetGap, settings.maxTargetGap, out Vector2 spot))
+            entry.Used, settings.targetGap, settings.maxTargetGap, settings.minTargetGap,
+            settings.minEchoDistance, out Vector2 spot))
         {
             position = new Vector3(spot.x, spot.y, player.transform.position.z);
         }
         else
         {
-            position = EchoPlacement.PlaceAroundPlayer(player, strikeDirection, index);
+            position = EchoPlacement.PlaceAroundPlayer(player, strikeDirection, index, entry.Used,
+                settings.freeForward, settings.freeSide, settings.freeFront, settings.minEchoDistance);
         }
 
         entry.Used.Add(position);

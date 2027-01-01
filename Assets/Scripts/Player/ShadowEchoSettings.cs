@@ -29,4 +29,14 @@ public class ShadowEchoSettings
     [Min(0f)] public float targetGap = 1f;
     [Tooltip("Até onde o eco pode se afastar do alvo quando o lugar está ocupado")]
     [Min(0f)] public float maxTargetGap = 2f;
+    [Tooltip("O mais perto do alvo que o eco fica quando falta espaço")]
+    [Min(0f)] public float minTargetGap = 1f;
+    [Tooltip("Distância mínima entre os ecos do mesmo golpe")]
+    [Min(0f)] public float minEchoDistance = 1.2f;
+    [Tooltip("Sem alvo ou sem lugar: quanto os ecos dos lados ficam à frente do player")]
+    [Min(0f)] public float freeForward = 0.5f;
+    [Tooltip("Sem alvo ou sem lugar: quanto os ecos dos lados se afastam para o lado do player")]
+    [Min(0f)] public float freeSide = 1.8f;
+    [Tooltip("Sem alvo ou sem lugar: quanto o terceiro eco fica à frente do player")]
+    [Min(0f)] public float freeFront = 2.2f;
 }
