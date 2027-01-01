@@ -15,6 +15,7 @@ MonoBehaviour:
   settings:
     strikePrefab: {fileID: 843598402302847051, guid: 2c68b9a11cb3b6443a6a0963dc7da422, type: 3}
     auraPrefab: {fileID: 4362625084097401225, guid: 8b8dd12fdf851764b8befc57a5c26a60, type: 3}
+    activateSound: {fileID: 11400000, guid: f4726afc7ebd7a5499ae7c4331830fda, type: 2}
     echoCount: 3
     duration: 6
     damagePercent: 0.3
