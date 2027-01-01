@@ -26,7 +26,7 @@ public static class ItemEffectApplier
             }
         }
 
-        PassiveEffectController passiveController = ResolveOrCreatePassiveController(playerStats);
+        PassiveEffectController passiveController = PassiveEffectController.GetOrCreate(playerStats.gameObject);
 
         foreach (PassiveEffect effect in itemData.PassiveEffects)
         {
@@ -54,20 +54,11 @@ public static class ItemEffectApplier
             }
         }
 
-        PassiveEffectController passiveController = ResolveOrCreatePassiveController(playerStats);
+        PassiveEffectController passiveController = PassiveEffectController.GetOrCreate(playerStats.gameObject);
 
         foreach (PassiveEffect effect in itemData.PassiveEffects)
         {
             passiveController.Remove(effect, itemData, stackCount);
         }
-    }
-
-    // O controller fica no mesmo objeto do PlayerStats
-    private static PassiveEffectController ResolveOrCreatePassiveController(PlayerStats playerStats)
-    {
-        if (playerStats.TryGetComponent(out PassiveEffectController controller))
-            return controller;
-
-        return playerStats.gameObject.AddComponent<PassiveEffectController>();
     }
 }

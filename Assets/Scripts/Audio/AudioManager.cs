@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
 
@@ -12,13 +13,17 @@ public class AudioManager : MonoBehaviour
 
     public const int DefaultVolume = 100;
 
-    private const int SourceCount = 8;
+    // Na luta, vários sons tocam juntos: com poucas fontes, um corta o outro
+    private const int SourceCount = 16;
     private const float MinDecibels = -80f;
     private const float MusicFadeDuration = 1f;
 
     private AudioMixer mixer;
     private AudioSource[] sources;
     private int nextSource;
+
+    // Último toque de cada som, em tempo sem escala, para o minInterval
+    private readonly Dictionary<SoundData, float> lastPlayedAt = new Dictionary<SoundData, float>();
 
     // Fonte só da música, fora do rodízio dos efeitos
     private AudioSource musicSource;
@@ -128,12 +133,29 @@ public class AudioManager : MonoBehaviour
             return;
         }
 
+        // Tocou há pouco: ignora, para o mesmo som não se empilhar
+        float now = Time.unscaledTime;
+        if (sound.MinInterval > 0f && lastPlayedAt.TryGetValue(sound, out float lastTime)
+            && now - lastTime < sound.MinInterval)
+            return;
+
+        lastPlayedAt[sound] = now;
+
         AudioSource source = GetSource();
         source.clip = clip;
         source.volume = sound.Volume;
         source.pitch = sound.GetRandomPitch();
         source.outputAudioMixerGroup = sound.OutputGroup;
         source.Play();
+    }
+
+    // Para campos opcionais: sem som ou sem AudioManager, não faz nada
+    public static void TryPlay(SoundData sound)
+    {
+        if (sound == null || Instance == null)
+            return;
+
+        Instance.Play(sound);
     }
 
     public void PlayMusic(SoundData music)

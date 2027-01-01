@@ -11,6 +11,8 @@ public class PlayerAttackState : PlayerAbilityState
     private int comboStep;
     private float leftAt = float.NegativeInfinity;
     private bool isChaining;
+    private bool hasNotifiedStrike;
+    private Vector3 strikePosition;
     private bool IsLastStrike => comboStep >= comboHits - 1;
 
     // Um golpe único não é final de combo, então usa a duração normal
@@ -38,23 +40,14 @@ public class PlayerAttackState : PlayerAbilityState
         player.Face(player.GetAimDirection());
 
         timer = 0f;
+        hasNotifiedStrike = false;
+        strikePosition = player.transform.position;
 
         // Hitbox e desenho saem na mesma direção, para o golpe acertar onde aparece
         hitboxController.StartStrike(player.FacingCardinal);
 
-        player.Animator.SetFloat("lastInputX", player.FacingCardinal.x);
-        player.Animator.SetFloat("lastInputY", player.FacingCardinal.y);
-
-        // Golpes para cima e para baixo espelham conforme o lado da mira.
-        // O desenho original de cima serve para a esquerda; o de baixo, para a direita.
-        // O de lado só existe para a direita
-        bool flipUp = player.FacingCardinal.y > 0f && player.FacingDirection.x > 0f;
-        bool flipDown = player.FacingCardinal.y < 0f && player.FacingDirection.x < 0f;
-        bool flipSide = player.FacingCardinal.x < 0f;
-        player.SpriteRenderer.flipX = flipUp || flipDown || flipSide;
-
-        player.Animator.SetInteger("ComboStep", comboStep);
-        player.Animator.SetTrigger("Attacking");
+        player.PlayStrikeAnimation(comboStep);
+        AudioManager.TryPlay(attackData.SwingSound);
     }
 
     public override void Update()
@@ -63,6 +56,9 @@ public class PlayerAttackState : PlayerAbilityState
 
         // O passo não é preso em 4 direções: vai exatamente para onde o player mira
         player.MoveVelocity = player.FacingDirection * attackData.GetLungeSpeed(timer);
+
+        // Antes do dash: o golpe conta assim que a hitbox sai, mesmo sem acertar
+        NotifyStrike();
 
         // O dash cancela o golpe a qualquer momento
         if (player.Abilities.TryUse(AbilitySlotType.Movement))
@@ -86,6 +82,21 @@ public class PlayerAttackState : PlayerAbilityState
             player.StartRun();
         else if (timer >= StrikeDuration)
             player.StartIdle();
+    }
+
+    // Todo golpe de um combo avisa uma vez; o último avisa também o fim do combo.
+    // Golpe Único (comboHits 1) não é combo e não avisa
+    private void NotifyStrike()
+    {
+        if (comboHits <= 1 || hasNotifiedStrike || !hitboxController.HasStruck) return;
+
+        hasNotifiedStrike = true;
+        StrikeInfo strike = new StrikeInfo(strikePosition, player.FacingDirection, player.FacingCardinal,
+            player.SpriteRenderer.flipX, comboStep, attackData, IsFinisher);
+
+        player.NotifyComboStrike(strike);
+        if (IsFinisher)
+            player.NotifyComboFinished(strike);
     }
 
     public override void Exit()

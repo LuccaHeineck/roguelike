@@ -31,6 +31,9 @@ public class Knockback : MonoBehaviour
 
     private void HandleHit(HitInfo hit)
     {
+        // Golpe de sombra não empurra
+        if (hit.IsShadow) return;
+
         direction = hit.Direction;
         timer = 0f;
         traveled = 0f;

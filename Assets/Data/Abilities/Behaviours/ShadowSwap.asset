@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47eb4a7462a2777409c06caaa86c4adb, type: 3}
+  m_Name: ShadowSwap
+  m_EditorClassIdentifier: Assembly-CSharp::ShadowSwapBehaviour
+  duration: 0.16
+  distance: 5.75
+  shadowPrefab: {fileID: 5551089940020010898, guid: 71b343b6f6d96984490b0a6ddace499a, type: 3}
+  shadowLifetime: 3
+  swapDelay: 0.2
+  mistPrefab: {fileID: 3799393912662425906, guid: 1e2d18958becc9a4ebcd5a476010bcc3, type: 3}
+  mistRadius: 2.5
+  swapDamagePercent: 0.5
+  explosionDamagePercent: 1
+  dashSound: {fileID: 11400000, guid: c693ebe4e0e292845ab310fbe1e64d74, type: 2}

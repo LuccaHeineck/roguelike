@@ -24,20 +24,12 @@ public class UIButtonSound : MonoBehaviour, IPointerEnterHandler
     public void OnPointerEnter(PointerEventData eventData)
     {
         if (button.IsInteractable())
-            PlaySound(hoverSound);
+            AudioManager.TryPlay(hoverSound);
     }
 
     // onClick dispara com mouse, teclado (Enter/Espaço) e controle
     private void OnClick()
     {
-        PlaySound(clickSound);
-    }
-
-    private static void PlaySound(SoundData sound)
-    {
-        if (sound == null || AudioManager.Instance == null)
-            return;
-
-        AudioManager.Instance.Play(sound);
+        AudioManager.TryPlay(clickSound);
     }
 }

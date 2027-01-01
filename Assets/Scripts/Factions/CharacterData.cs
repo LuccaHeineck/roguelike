@@ -21,4 +21,7 @@ public class CharacterData : ScriptableObject
 
     [Header("Gameplay")]
     public AbilityData primaryAbility;
+
+    [Tooltip("Skills que as recompensas oferecem para este personagem. Vazio = lista geral")]
+    public AbilityPool abilityPool;
 }

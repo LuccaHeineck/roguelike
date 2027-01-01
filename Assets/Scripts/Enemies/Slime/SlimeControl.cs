@@ -91,6 +91,9 @@ public class SlimeControl : MonoBehaviour
 
     public void StartHurt(HitInfo hit)
     {
+        // Golpe de sombra não interrompe
+        if (hit.IsShadow) return;
+
         // Só não interrompe no instante em que o golpe dele está saindo
         if (attackHitbox.enabled || Health.IsDead) return;
 

@@ -109,6 +109,8 @@ GameObject:
   - component: {fileID: 4866003585441445033}
   - component: {fileID: 6906661354443822769}
   - component: {fileID: 589449697794600838}
+  - component: {fileID: 6559306548776049175}
+  - component: {fileID: -417882611463847714}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -624,7 +626,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9862a7799d2485843aaf6db322fe3fee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAbilities
-  defaultCharacter: {fileID: 11400000, guid: 0caaa1b787fd82c4cab854fdc3100fb9, type: 2}
+  defaultCharacter: {fileID: 11400000, guid: a841a9aec3201934fa2f601aab3a5fa8, type: 2}
   debugAbilities: []
 --- !u!114 &100277978128683591
 MonoBehaviour:
@@ -645,6 +647,8 @@ MonoBehaviour:
   hitParticles: {fileID: 2699438287577270809, guid: a94c4c5ec670f63429ec239f0896ebb7, type: 3}
   bloodParticles: {fileID: 2699438287577270809, guid: ca6cdfb0c09042ea86c1f34af422b40e, type: 3}
   deathParticles: {fileID: 0}
+  hitSound: {fileID: 0}
+  shadowHitSound: {fileID: 0}
 --- !u!114 &8753603656234736929
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -751,6 +755,34 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   Weapon: {fileID: 0}
+--- !u!114 &6559306548776049175
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7220173918255507538}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a360490268beed048a62bffaf40da7f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RacePassive
+  effect: {fileID: 11400000, guid: ccb9434339fd8ea4c89e4bb1fdce1361, type: 2}
+--- !u!114 &-417882611463847714
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7220173918255507538}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f47ce2960e76c44e9746a4121aa5f9d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerFootsteps
+  stepSound: {fileID: 11400000, guid: a025efb8fd3dc7849b392e1b58020aa2, type: 2}
+  firstStep: 0.375
+  secondStep: 0.875
 --- !u!1 &7560271310619543095
 GameObject:
   m_ObjectHideFlags: 0
