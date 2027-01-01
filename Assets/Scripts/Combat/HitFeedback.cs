@@ -19,8 +19,10 @@ public class HitFeedback : MonoBehaviour
     [SerializeField] private ParticleSystem deathParticles;
 
     [Header("Som")]
-    [Tooltip("Opcional: som do acerto, em golpe normal e de sombra")]
+    [Tooltip("Opcional: som do acerto")]
     [SerializeField] private SoundData hitSound;
+    [Tooltip("Som do acerto de golpe de sombra. Vazio = usa o som normal")]
+    [SerializeField] private SoundData shadowHitSound;
 
     private Health health;
     private CinemachineImpulseSource impulseSource;
@@ -37,7 +39,11 @@ public class HitFeedback : MonoBehaviour
 
     private void HandleHit(HitInfo hit)
     {
-        AudioManager.TryPlay(hitSound);
+        // Sombra sem som próprio usa o som normal
+        if (hit.IsShadow && shadowHitSound != null)
+            AudioManager.TryPlay(shadowHitSound);
+        else
+            AudioManager.TryPlay(hitSound);
 
         // Golpe de sombra: só as partículas do acerto, sem congelar, tremer ou sangue
         if (hit.IsShadow)

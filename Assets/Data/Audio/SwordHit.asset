@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SoundData
   clips:
   - {fileID: 8300000, guid: 180e79432b874884fbfec9851978a93e, type: 3}
-  volume: 0.4
+  volume: 0.5
   pitchVariation: 0.05
   outputGroup: {fileID: 6931019927673553327, guid: 1c323ebe398059d44ab640dbe25baa6c, type: 2}
   minInterval: 0.1
