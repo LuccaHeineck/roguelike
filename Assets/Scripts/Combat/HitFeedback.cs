@@ -39,8 +39,8 @@ public class HitFeedback : MonoBehaviour
 
     private void HandleHit(HitInfo hit)
     {
-        // Sombra sem som próprio usa o som normal
-        if (hit.IsShadow && shadowHitSound != null)
+        // Sem som de sombra próprio, usa o som normal
+        if (hit.UsesShadowSound && shadowHitSound != null)
             AudioManager.TryPlay(shadowHitSound);
         else
             AudioManager.TryPlay(hitSound);

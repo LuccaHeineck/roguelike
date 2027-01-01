@@ -158,7 +158,7 @@ public class PlayerShadowSwapState : PlayerDashState
         // Pés pelo offset, e não pelos bounds: logo depois da troca, a física ainda está na posição antiga
         Vector2 groundPoint = position + player.transform.TransformVector(player.BodyCollider.offset);
 
-        AreaDamage.Hit(source, position, groundPoint, mistRadius, damage);
+        AreaDamage.Hit(source, position, groundPoint, mistRadius, damage, usesShadowSound: true);
     }
 
     private void DismissShadow()

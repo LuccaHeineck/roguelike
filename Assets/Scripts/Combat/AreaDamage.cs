@@ -5,7 +5,8 @@ using UnityEngine;
 public static class AreaDamage
 {
     // groundPoint: os pés de quem causa o dano, para a parede proteger mesmo com o tronco por cima dela
-    public static void Hit(DamageSource source, Vector2 center, Vector2 groundPoint, float radius, int damage)
+    public static void Hit(DamageSource source, Vector2 center, Vector2 groundPoint, float radius, int damage,
+        bool usesShadowSound = false)
     {
         if (source == null) return;
 
@@ -32,7 +33,7 @@ public static class AreaDamage
             if (direction == Vector2.zero)
                 direction = Vector2.down;
 
-            source.TryHit(collider, direction, collider.ClosestPoint(center), damage);
+            source.TryHit(collider, direction, collider.ClosestPoint(center), damage, usesShadowSound);
         }
     }
 

@@ -106,3 +106,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShadowMist
   swapDuration: 0.5
   explosionDuration: 0.65
+  swapSound: {fileID: 11400000, guid: acccf721c24932a41b42a97fb12b2b49, type: 2}
+  explosionSound: {fileID: 11400000, guid: 74fe5b33fdd2a264d818097be4691d15, type: 2}

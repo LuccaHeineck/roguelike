@@ -33,9 +33,10 @@ public class DamageSource : MonoBehaviour
     public bool TryHit(Collider2D target, Vector2 direction, Vector2 point)
     => TryHit(target, direction, point, Damage);
 
-    public bool TryHit(Collider2D target, Vector2 direction, Vector2 point, int damage)
+    public bool TryHit(Collider2D target, Vector2 direction, Vector2 point, int damage,
+        bool usesShadowSound = false)
     {
-        if (!ApplyHit(target, direction, point, damage, false, out Health health, out int finalDamage))
+        if (!ApplyHit(target, direction, point, damage, false, usesShadowSound, out Health health, out int finalDamage))
             return false;
 
         // Busca na hora do golpe: o controller pode ter sido criado depois deste objeto
@@ -49,11 +50,11 @@ public class DamageSource : MonoBehaviour
     // Golpe de sombra: mesma defesa e mesmo TakeHit, mas sem avisar os efeitos passivos
     public bool TryShadowHit(Collider2D target, Vector2 direction, Vector2 point, int damage)
     {
-        return ApplyHit(target, direction, point, damage, true, out _, out _);
+        return ApplyHit(target, direction, point, damage, true, false, out _, out _);
     }
 
     private bool ApplyHit(Collider2D target, Vector2 direction, Vector2 point, int damage, bool isShadow,
-        out Health health, out int finalDamage)
+        bool usesShadowSound, out Health health, out int finalDamage)
     {
         health = null;
         finalDamage = 0;
@@ -66,6 +67,6 @@ public class DamageSource : MonoBehaviour
         int defense = defenseProvider != null ? defenseProvider.GetDefense() : 0;
         finalDamage = DamageFormula.Calculate(damage, defense);
 
-        return health.TakeHit(new HitInfo(finalDamage, direction, point, isShadow));
+        return health.TakeHit(new HitInfo(finalDamage, direction, point, isShadow, usesShadowSound));
     }
 }
