@@ -19,5 +19,5 @@ MonoBehaviour:
   lockedDescription: 
   lockedIcon: {fileID: 0}
   slot: 1
-  cooldown: 4
+  cooldown: 2
   behaviour: {fileID: 11400000, guid: a4bf5a35c63e4dd4cab068e31d1712ec, type: 2}
