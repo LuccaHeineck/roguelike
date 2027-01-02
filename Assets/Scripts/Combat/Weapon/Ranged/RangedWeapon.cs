@@ -37,6 +37,10 @@ public class RangedWeapon : MonoBehaviour
     [Tooltip("Distancia em graus entre os projeteis.")]
     [SerializeField] private float DistanceBetweenProjectiles = 15f;
 
+    [Tooltip("Gira toda a dispersao, em graus: anti-horario(+) e horario(-).")]
+    [SerializeField] private float Offset = 0f;
+
+
     [Tooltip("Ignora a distancia acima e distribui igualmente em 360 graus.")]
     [SerializeField] private bool MaximizeDistance = false;
 
@@ -59,26 +63,26 @@ public class RangedWeapon : MonoBehaviour
 
         float angle = MaximizeDistance ? 360f / NumberOfProjectiles : Mathf.Min(DistanceBetweenProjectiles, 360f / NumberOfProjectiles);
 
-        float offSet = -NumberOfProjectiles / 2;
+        float spread = -NumberOfProjectiles / 2;
 
         if (NumberOfProjectiles % 2 == 0)
-            offSet += 0.5f;
+            spread += 0.5f;
 
         for (int i = 0; i < NumberOfProjectiles; i++)
         {
-            Fire(target, offSet * angle);
+            Fire(target, spread * angle + Offset);
 
-            offSet += 1f;
+            spread += 1f;
         }
     }
 
     private void Fire(Vector2 target, float angle)
     {
-        Quaternion offSet = Quaternion.Euler(0f, 0f, angle);
+        Quaternion spread = Quaternion.Euler(0f, 0f, angle);
         Vector2 origin = FirePoint.position;
-        Vector2 rotatedTarget = origin + (Vector2)(offSet * (target - origin));
+        Vector2 rotatedTarget = origin + (Vector2)(spread * (target - origin));
 
-        Projectile projectile = Instantiate(ProjectilePrefab, FirePoint.position, FirePoint.rotation * offSet);
+        Projectile projectile = Instantiate(ProjectilePrefab, FirePoint.position, FirePoint.rotation * spread);
         int shotDamage = Mathf.Max(1, Mathf.RoundToInt(ownerDamage.Damage * DamageMultiplier));
         projectile.Launch(ownerBody, shotDamage, Speed, Range, rotatedTarget);
     }

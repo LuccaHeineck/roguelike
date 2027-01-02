@@ -187,12 +187,24 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 159219671389384769, guid: d17e90559a18f4148a21647faf905c37, type: 3}
       propertyPath: DamageMultiplier
-      value: 30
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 159219671389384769, guid: d17e90559a18f4148a21647faf905c37, type: 3}
+      propertyPath: MaximizeDistance
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 159219671389384769, guid: d17e90559a18f4148a21647faf905c37, type: 3}
       propertyPath: ProjectilePrefab
       value: 
-      objectReference: {fileID: -1029290669689744720, guid: 81b1a8e770a5e8a4481f598c80239e62, type: 3}
+      objectReference: {fileID: -1326237779152327050, guid: 83bb3e2bdf3575c4a9d8602a1497b5cb, type: 3}
+    - target: {fileID: 159219671389384769, guid: d17e90559a18f4148a21647faf905c37, type: 3}
+      propertyPath: NumberOfProjectiles
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 159219671389384769, guid: d17e90559a18f4148a21647faf905c37, type: 3}
+      propertyPath: DistanceBetweenProjectiles
+      value: 180
+      objectReference: {fileID: 0}
     - target: {fileID: 222148525409895334, guid: d17e90559a18f4148a21647faf905c37, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.408
