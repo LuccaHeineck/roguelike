@@ -24,8 +24,21 @@ public class RangedWeapon : MonoBehaviour
 
     [SerializeField, Min(0.01f)] private float Speed = 1f;
 
-    [Tooltip("Em segundos.")]
+    [Tooltip("Alcance maximo do projetil, em unidades.")]
     [SerializeField, Min(0.01f)] private float Range = 15f;
+
+    // ==================== Projectile Information ====================
+
+    [Header("Multi-projectile shot")]
+
+    [Tooltip("Numeros de projeteis criados simultaneamente em um disparo.")]
+    [SerializeField, Min(1)] private int NumberOfProjectiles = 1;
+
+    [Tooltip("Distancia em graus entre os projeteis.")]
+    [SerializeField] private float DistanceBetweenProjectiles = 15f;
+
+    [Tooltip("Ignora a distancia acima e distribui igualmente em 360 graus.")]
+    [SerializeField] private bool MaximizeDistance = false;
 
     // ==================== Owner Information ====================
     private DamageSource ownerDamage;
@@ -43,15 +56,30 @@ public class RangedWeapon : MonoBehaviour
         if (Time.time < nextFireTime) return;
 
         nextFireTime = Time.time + timeBetweenFires;
-        Fire(target);
+
+        float angle = MaximizeDistance ? 360f / NumberOfProjectiles : Mathf.Min(DistanceBetweenProjectiles, 360f / NumberOfProjectiles);
+
+        float offSet = -NumberOfProjectiles / 2;
+
+        if (NumberOfProjectiles % 2 == 0)
+            offSet += 0.5f;
+
+        for (int i = 0; i < NumberOfProjectiles; i++)
+        {
+            Fire(target, offSet * angle);
+
+            offSet += 1f;
+        }
     }
 
-    private void Fire(Vector2 target)
+    private void Fire(Vector2 target, float angle)
     {
-        Projectile projectile = Instantiate(ProjectilePrefab, FirePoint.position, FirePoint.rotation);
+        Quaternion offSet = Quaternion.Euler(0f, 0f, angle);
+        Vector2 origin = FirePoint.position;
+        Vector2 rotatedTarget = origin + (Vector2)(offSet * (target - origin));
 
+        Projectile projectile = Instantiate(ProjectilePrefab, FirePoint.position, FirePoint.rotation * offSet);
         int shotDamage = Mathf.Max(1, Mathf.RoundToInt(ownerDamage.Damage * DamageMultiplier));
-
-        projectile.Launch(ownerBody, shotDamage, Speed, Range, target);
+        projectile.Launch(ownerBody, shotDamage, Speed, Range, rotatedTarget);
     }
 }
