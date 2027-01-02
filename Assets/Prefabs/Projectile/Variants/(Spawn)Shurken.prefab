@@ -13,9 +13,9 @@ GameObject:
   - component: {fileID: 2956189951008794790}
   - component: {fileID: 7865974231785022884}
   - component: {fileID: 3173977905467503480}
-  - component: {fileID: -1326237779152327050}
+  - component: {fileID: -1029290669689744720}
   m_Layer: 0
-  m_Name: Shuriken
+  m_Name: (Spawn)Shurken
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -31,7 +31,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
+  m_LocalScale: {x: 1.5, y: 1.5, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -117,7 +117,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.23, y: 0.23}
+  m_Size: {x: 0.16, y: 0.26}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -157,7 +157,7 @@ CapsuleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Size: {x: 0.3, y: 0.3}
+  m_Size: {x: 0.25, y: 0.25}
   m_Direction: 1
 --- !u!114 &3173977905467503480
 MonoBehaviour:
@@ -171,8 +171,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00e64fac96c38464081275aa9354437b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageSource
-  baseDamage: 20
---- !u!114 &-1326237779152327050
+  baseDamage: 1
+--- !u!114 &-1029290669689744720
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -181,7 +181,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 1740877255393371399}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6533eaf07e85f164d8e0ca5119c41b49, type: 3}
+  m_Script: {fileID: 11500000, guid: 5020db8fa2bbf3e4ea4339f30cbbcb61, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: '::'
-  AngularVelocity: 720
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnProjectileModel
+  Scale: {x: 1, y: 1}
+  SpawnTimer: 1
+  Duration: 3
+  DespawnTimer: 1
+  DamageUntilDisapears: 1
+  DestroyOnHit: 1
