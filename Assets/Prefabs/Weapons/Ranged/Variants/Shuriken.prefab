@@ -59,7 +59,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4600507154152455929}
@@ -140,5 +140,5 @@ MonoBehaviour:
   FireRate: 120
   ProjectilePrefab: {fileID: -1326237779152327050, guid: 83bb3e2bdf3575c4a9d8602a1497b5cb, type: 3}
   DamageMultiplier: 2
-  Speed: 7.5
-  LifeTime: 2
+  Speed: 2
+  Range: 15

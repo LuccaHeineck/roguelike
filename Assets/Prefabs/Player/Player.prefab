@@ -1085,6 +1085,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3697b02cef962bd4a826b82dddb076bf, type: 3}
+--- !u!114 &159219671389384769 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2504973754832569750, guid: 3697b02cef962bd4a826b82dddb076bf, type: 3}
+  m_PrefabInstance: {fileID: 2375329022689408471}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b992c16d24704cc47b7abe67e4590df1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RangedWeapon
 --- !u!4 &4630057645362040146 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6969208052103854213, guid: 3697b02cef962bd4a826b82dddb076bf, type: 3}

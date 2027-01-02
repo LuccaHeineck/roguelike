@@ -173,6 +173,38 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 159219671389384769, guid: d17e90559a18f4148a21647faf905c37, type: 3}
+      propertyPath: Speed
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 159219671389384769, guid: d17e90559a18f4148a21647faf905c37, type: 3}
+      propertyPath: FireRate
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 159219671389384769, guid: d17e90559a18f4148a21647faf905c37, type: 3}
+      propertyPath: LifeTime
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 159219671389384769, guid: d17e90559a18f4148a21647faf905c37, type: 3}
+      propertyPath: DamageMultiplier
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 159219671389384769, guid: d17e90559a18f4148a21647faf905c37, type: 3}
+      propertyPath: MaximizeDistance
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 159219671389384769, guid: d17e90559a18f4148a21647faf905c37, type: 3}
+      propertyPath: ProjectilePrefab
+      value: 
+      objectReference: {fileID: -1326237779152327050, guid: 83bb3e2bdf3575c4a9d8602a1497b5cb, type: 3}
+    - target: {fileID: 159219671389384769, guid: d17e90559a18f4148a21647faf905c37, type: 3}
+      propertyPath: NumberOfProjectiles
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 159219671389384769, guid: d17e90559a18f4148a21647faf905c37, type: 3}
+      propertyPath: DistanceBetweenProjectiles
+      value: 180
+      objectReference: {fileID: 0}
     - target: {fileID: 222148525409895334, guid: d17e90559a18f4148a21647faf905c37, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.408
@@ -253,6 +285,26 @@ PrefabInstance:
       propertyPath: m_LocalPosition.x
       value: 2.34
       objectReference: {fileID: 0}
+    - target: {fileID: 4630057645362040146, guid: d17e90559a18f4148a21647faf905c37, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4630057645362040146, guid: d17e90559a18f4148a21647faf905c37, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4630057645362040146, guid: d17e90559a18f4148a21647faf905c37, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4630057645362040146, guid: d17e90559a18f4148a21647faf905c37, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4630057645362040146, guid: d17e90559a18f4148a21647faf905c37, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4830772371631354895, guid: d17e90559a18f4148a21647faf905c37, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -261,6 +313,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5762162367030173285, guid: d17e90559a18f4148a21647faf905c37, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 7015946789420284337, guid: 42e5714479a74ed48b6f8ac95b1dfa26, type: 3}
     - target: {fileID: 5872468786583865907, guid: d17e90559a18f4148a21647faf905c37, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -288,6 +344,10 @@ PrefabInstance:
     - target: {fileID: 6778310355019173728, guid: d17e90559a18f4148a21647faf905c37, type: 3}
       propertyPath: LifeTime
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6864673795623352469, guid: d17e90559a18f4148a21647faf905c37, type: 3}
+      propertyPath: m_Name
+      value: Weapon
       objectReference: {fileID: 0}
     - target: {fileID: 7220173918255507538, guid: d17e90559a18f4148a21647faf905c37, type: 3}
       propertyPath: m_Name
@@ -380,7 +440,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 888591375509060304, guid: 06b82c76471bc0342beadba634d3c49f, type: 3}
       propertyPath: orthographic size
-      value: 8.90625
+      value: 11.25
       objectReference: {fileID: 0}
     - target: {fileID: 8300713037940672074, guid: 06b82c76471bc0342beadba634d3c49f, type: 3}
       propertyPath: m_LocalPosition.x
