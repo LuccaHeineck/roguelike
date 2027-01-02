@@ -798,7 +798,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &222148525409895334
 Transform:
   m_ObjectHideFlags: 0
@@ -1036,13 +1036,41 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 222148525409895334}
     m_Modifications:
+    - target: {fileID: 2504973754832569750, guid: 3697b02cef962bd4a826b82dddb076bf, type: 3}
+      propertyPath: Range
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2504973754832569750, guid: 3697b02cef962bd4a826b82dddb076bf, type: 3}
+      propertyPath: Speed
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2504973754832569750, guid: 3697b02cef962bd4a826b82dddb076bf, type: 3}
+      propertyPath: FireRate
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 2504973754832569750, guid: 3697b02cef962bd4a826b82dddb076bf, type: 3}
+      propertyPath: DamageMultiplier
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2504973754832569750, guid: 3697b02cef962bd4a826b82dddb076bf, type: 3}
+      propertyPath: ProjectilePrefab
+      value: 
+      objectReference: {fileID: -1504222428399560339, guid: 66ed59c43522cc147be8e509229c53d1, type: 3}
+    - target: {fileID: 2504973754832569750, guid: 3697b02cef962bd4a826b82dddb076bf, type: 3}
+      propertyPath: NumberOfProjectiles
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2504973754832569750, guid: 3697b02cef962bd4a826b82dddb076bf, type: 3}
+      propertyPath: AngleBetweenProjectiles
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 6969208052103854213, guid: 3697b02cef962bd4a826b82dddb076bf, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.408
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6969208052103854213, guid: 3697b02cef962bd4a826b82dddb076bf, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.315
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6969208052103854213, guid: 3697b02cef962bd4a826b82dddb076bf, type: 3}
       propertyPath: m_LocalPosition.z

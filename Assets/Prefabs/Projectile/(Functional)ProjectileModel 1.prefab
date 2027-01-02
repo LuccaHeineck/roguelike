@@ -12,10 +12,10 @@ GameObject:
   - component: {fileID: 7881822510144091174}
   - component: {fileID: 2956189951008794790}
   - component: {fileID: 7865974231785022884}
-  - component: {fileID: 4830224090144769960}
+  - component: {fileID: -1504222428399560339}
   - component: {fileID: 3173977905467503480}
   m_Layer: 0
-  m_Name: (Functional)ProjectileModel
+  m_Name: (Functional)ProjectileModel 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -112,7 +112,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 4584038428357148285, guid: 5614896276c62f34b867c545459e0222, type: 3}
+  m_Sprite: {fileID: -142760852647544145, guid: 5d4ccae92c9452b4ca57955e8d147d62, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -159,7 +159,7 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 4.6, y: 1}
   m_Direction: 1
---- !u!114 &4830224090144769960
+--- !u!114 &-1504222428399560339
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -168,9 +168,52 @@ MonoBehaviour:
   m_GameObject: {fileID: 1740877255393371399}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 400ae61c7b2e71f4ebeb2f0bee71bab5, type: 3}
+  m_Script: {fileID: 11500000, guid: d38a13975f171404da2643e8ee19358e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Projectile
+  m_EditorClassIdentifier: Assembly-CSharp::FunctionalProjectileModel
+  curve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 1.0238096
+      outSlope: 1.0238096
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.40113252
+    - serializedVersion: 3
+      time: 0.49858835
+      value: 0.009220451
+      inSlope: 1.0295597
+      outSlope: 1.0295597
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.3983012
+      outWeight: 0.16901274
+    - serializedVersion: 3
+      time: 0.7457965
+      value: 0.003589891
+      inSlope: -17.596634
+      outSlope: -17.596634
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.10098025
+      outWeight: 1
+    - serializedVersion: 3
+      time: 1
+      value: -0.014286041
+      inSlope: 0.86297226
+      outSlope: 0.86297226
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.8031622
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  amplitude: 1
 --- !u!114 &3173977905467503480
 MonoBehaviour:
   m_ObjectHideFlags: 0

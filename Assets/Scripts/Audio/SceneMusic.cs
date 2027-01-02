@@ -4,10 +4,12 @@ using UnityEngine;
 public class SceneMusic : MonoBehaviour
 {
     [SerializeField] private SoundData music;
+    [Tooltip("Segundos para a música subir ao começar. 0 = começa no volume cheio")]
+    [SerializeField, Min(0f)] private float fadeInTime = 0f;
 
     private void Start()
     {
-        AudioManager.Instance.PlayMusic(music);
+        AudioManager.Instance.PlayMusic(music, fadeInTime);
     }
 
     private void OnDestroy()

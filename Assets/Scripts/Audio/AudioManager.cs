@@ -27,7 +27,8 @@ public class AudioManager : MonoBehaviour
 
     // Fonte só da música, fora do rodízio dos efeitos
     private AudioSource musicSource;
-    private bool isMusicFadingOut;
+    // O Update leva o volume até aqui; alvo 0 para a música ao chegar
+    private float musicTargetVolume;
     private float musicFadeSpeed;
 
     // Cria o AudioManager antes da primeira cena, sem precisar de prefab
@@ -82,16 +83,17 @@ public class AudioManager : MonoBehaviour
     // O fade usa o tempo real, para funcionar também com o jogo pausado
     private void Update()
     {
-        if (!isMusicFadingOut)
+        if (!musicSource.isPlaying)
             return;
 
-        musicSource.volume = Mathf.MoveTowards(musicSource.volume, 0f, musicFadeSpeed * Time.unscaledDeltaTime);
-
-        if (musicSource.volume <= 0f)
+        if (musicSource.volume != musicTargetVolume)
         {
-            musicSource.Stop();
-            isMusicFadingOut = false;
+            musicSource.volume = Mathf.MoveTowards(musicSource.volume, musicTargetVolume,
+                musicFadeSpeed * Time.unscaledDeltaTime);
         }
+
+        if (musicTargetVolume <= 0f && musicSource.volume <= 0f)
+            musicSource.Stop();
     }
 
     public int GetVolume(string parameter)
@@ -158,7 +160,8 @@ public class AudioManager : MonoBehaviour
         Instance.Play(sound);
     }
 
-    public void PlayMusic(SoundData music)
+    // fadeInTime 0: começa direto no volume da música
+    public void PlayMusic(SoundData music, float fadeInTime = 0f)
     {
         if (music == null)
         {
@@ -173,20 +176,34 @@ public class AudioManager : MonoBehaviour
             return;
         }
 
-        isMusicFadingOut = false;
-
-        // A mesma música já está tocando: só cancela o fade, sem recomeçar
+        // A mesma música já está tocando: só sobe do volume atual, sem recomeçar
         if (musicSource.isPlaying && musicSource.clip == clip)
         {
-            musicSource.volume = music.Volume;
+            FadeMusicTo(music.Volume, fadeInTime);
             return;
         }
 
         musicSource.clip = clip;
-        musicSource.volume = music.Volume;
+        musicSource.volume = fadeInTime > 0f ? 0f : music.Volume;
         musicSource.pitch = 1f;
         musicSource.outputAudioMixerGroup = music.OutputGroup;
         musicSource.Play();
+        FadeMusicTo(music.Volume, fadeInTime);
+    }
+
+    // Leva o volume até o alvo em duration segundos; com 0, na hora
+    private void FadeMusicTo(float targetVolume, float duration)
+    {
+        musicTargetVolume = targetVolume;
+
+        if (duration <= 0f)
+        {
+            musicSource.volume = targetVolume;
+            musicFadeSpeed = 0f;
+            return;
+        }
+
+        musicFadeSpeed = Mathf.Abs(targetVolume - musicSource.volume) / duration;
     }
 
     // Abaixa a música até zero em MusicFadeDuration e depois para
@@ -195,8 +212,8 @@ public class AudioManager : MonoBehaviour
         if (!musicSource.isPlaying)
             return;
 
-        musicFadeSpeed = musicSource.volume / MusicFadeDuration;
-        isMusicFadingOut = true;
+        // Também no meio do fade in: desce do volume atual
+        FadeMusicTo(0f, MusicFadeDuration);
     }
 
     // Usa um AudioSource livre; se todos estiverem tocando, corta o próximo do rodízio

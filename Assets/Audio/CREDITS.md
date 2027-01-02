@@ -18,3 +18,5 @@ Os efeitos sonoros foram gravados ou criados no Audacity pelo grupo. A música f
 | Player/shadow_echoes | Ruído e tom grave criados no Audacity |
 | Player/step_grass | Ruído curto criado no Audacity, com fades e filtros |
 | Music/menu_theme | Composta no LMMS, com contrabaixo, cordas e harpa da VSCO 2 Community Edition (CC0): https://github.com/sgossner/VSCO-2-CE |
+| Music/safe_room_theme | Composta no LMMS, com contrabaixo, cordas e piano da VSCO 2 Community Edition (CC0): https://github.com/sgossner/VSCO-2-CE |
+| Music/forest_calm | Composta no LMMS, com harpa, piano e violoncelo da VSCO 2 Community Edition (CC0): https://github.com/sgossner/VSCO-2-CE |
