@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 711a327d983cd3d4ab57339acb8d01a8, type: 3}
+  m_Name: ForestFloor
+  m_EditorClassIdentifier: Assembly-CSharp::FloorData
+  layerCount: 10
+  minWidth: 2
+  maxWidth: 3
+  safeRoomChance: 0.15
+  visibleLayers: 2
+  combatRooms:
+  - {fileID: 11400000, guid: d8eb06d98ae69aa4eac62d7b7633d3db, type: 2}
+  - {fileID: 11400000, guid: c6d6aed438c53b14193650050ca002d1, type: 2}
+  safeRooms:
+  - {fileID: 11400000, guid: 384f136afc40c264ebc4f6397339308c, type: 2}
+  bossRooms:
+  - {fileID: 11400000, guid: c6d6aed438c53b14193650050ca002d1, type: 2}

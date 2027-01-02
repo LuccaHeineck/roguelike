@@ -7,6 +7,10 @@ public class RunState : ScriptableObject
 {
     [Tooltip("Sala onde toda run nova começa")]
     [SerializeField] private RoomData firstRoom;
+    [Tooltip("Regras e salas do andar")]
+    [SerializeField] private FloorData floor;
+
+    public FloorData Floor => floor;
 
     public RoomData CurrentRoom { get; private set; }
     public string ArrivalDoorId { get; private set; }
@@ -22,6 +26,17 @@ public class RunState : ScriptableObject
 
     public event Action<RoomData> OnRoomChanged;
 
+    // Mapa do andar atual e onde o player está nele
+    public FloorMap Map { get; private set; }
+    public FloorNode CurrentNode { get; private set; }
+    // Ponto escolhido para a próxima sala, antes de sair pela porta
+    public FloorNode NextNode { get; private set; }
+
+    public event Action OnNextNodeChosen;
+
+    // Salas já usadas neste andar, para o sorteio não repetir
+    private readonly HashSet<RoomData> visitedRooms = new HashSet<RoomData>();
+
     // Ofertas de itens da sala atual, para ela não sortear de novo ao reabrir
     private readonly Dictionary<string, ItemOffer> itemOffers = new Dictionary<string, ItemOffer>();
 
@@ -33,12 +48,14 @@ public class RunState : ScriptableObject
         RoomNumber = 0;
         ClearedRoomCount = 0;
         ClearRoomMemory();
+        ClearFloor();
     }
 
     public void StartNewRun()
     {
         RoomNumber = 0;
         ClearedRoomCount = 0;
+        ClearFloor();
         GoTo(firstRoom);
     }
 
@@ -46,6 +63,16 @@ public class RunState : ScriptableObject
 
     public void GoTo(RoomData room, string doorId = "")
     {
+        // Criar aqui faz o mapa existir também no Play direto numa sala
+        if (Map == null && floor != null)
+        {
+            Map = new FloorMap(floor);
+            CurrentNode = Map.Start;
+        }
+
+        NextNode = null;
+        visitedRooms.Add(room);
+
         ArrivalDoorId = doorId;
         CurrentRoom = room;
 
@@ -54,6 +81,27 @@ public class RunState : ScriptableObject
         LogProgress();
 
         OnRoomChanged?.Invoke(room);
+    }
+
+    // Só aceita um ponto ligado ao atual
+    public void ChooseNext(FloorNode node)
+    {
+        if (CurrentNode == null || node == null || !CurrentNode.Next.Contains(node)) return;
+
+        NextNode = node;
+        OnNextNodeChosen?.Invoke();
+    }
+
+    // Vai para o ponto escolhido, com uma sala sorteada do tipo dele
+    public void GoToNext()
+    {
+        if (NextNode == null) return;
+
+        RoomData room = floor.PickRoom(NextNode.Type, visitedRooms);
+        if (room == null) return;
+
+        CurrentNode = NextNode;
+        GoTo(room);
     }
 
     public void CountClearedRoom()
@@ -77,6 +125,14 @@ public class RunState : ScriptableObject
     {
         IsRewardClaimed = false;
         itemOffers.Clear();
+    }
+
+    private void ClearFloor()
+    {
+        Map = null;
+        CurrentNode = null;
+        NextNode = null;
+        visitedRooms.Clear();
     }
 
     // Provisório, até o mapa mostrar o progresso

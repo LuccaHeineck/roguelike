@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: RunState
   m_EditorClassIdentifier: Assembly-CSharp::RunState
   firstRoom: {fileID: 11400000, guid: d8eb06d98ae69aa4eac62d7b7633d3db, type: 2}
+  floor: {fileID: 11400000, guid: 3fa027f6b7246fa448f48e417e8f31e9, type: 2}
