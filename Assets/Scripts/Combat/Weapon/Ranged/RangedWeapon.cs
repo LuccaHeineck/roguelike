@@ -27,22 +27,21 @@ public class RangedWeapon : MonoBehaviour
     [Tooltip("Alcance maximo do projetil, em unidades.")]
     [SerializeField, Min(0.01f)] private float Range = 15f;
 
-    // ==================== Projectile Information ====================
+    // ==================== Multi-Projectile Information ====================
 
     [Header("Multi-projectile shot")]
 
     [Tooltip("Numeros de projeteis criados simultaneamente em um disparo.")]
     [SerializeField, Min(1)] private int NumberOfProjectiles = 1;
 
-    [Tooltip("Distancia em graus entre os projeteis.")]
-    [SerializeField] private float DistanceBetweenProjectiles = 15f;
+    [Tooltip("Angulo em graus entre os projeteis.")]
+    [SerializeField] private float AngleBetweenProjectiles = 15f;
 
     [Tooltip("Gira toda a dispersao, em graus: anti-horario(+) e horario(-).")]
     [SerializeField] private float Offset = 0f;
 
-
-    [Tooltip("Ignora a distancia acima e distribui igualmente em 360 graus.")]
-    [SerializeField] private bool MaximizeDistance = false;
+    [Tooltip("Ignora o angulo acima e distribui igualmente em 360 graus.")]
+    [SerializeField] private bool MaximizeAngle = false;
 
     // ==================== Owner Information ====================
     private DamageSource ownerDamage;
@@ -61,7 +60,7 @@ public class RangedWeapon : MonoBehaviour
 
         nextFireTime = Time.time + timeBetweenFires;
 
-        float angle = MaximizeDistance ? 360f / NumberOfProjectiles : Mathf.Min(DistanceBetweenProjectiles, 360f / NumberOfProjectiles);
+        float angle = MaximizeAngle ? 360f / NumberOfProjectiles : Mathf.Min(AngleBetweenProjectiles, 360f / NumberOfProjectiles);
 
         float spread = -NumberOfProjectiles / 2;
 
